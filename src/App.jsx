@@ -104,7 +104,7 @@ const ABOUT_CLI_CARDS = [
     counter: "01 / 04",
     artwork: "whoami",
     title: "Who Am I",
-    subtitle: "Achmad Faqihuddin, S.T.",
+    subtitle: "Informatics Graduate • Jakarta",
     accent: "#e2e8f0",
     summary:
       "Sarjana Teknik Informatika (UHAMKA, 2025) berbasis di Jakarta. Fokus membangun aplikasi web full-stack, desain antarmuka UI/UX, dan sistem administrasi operasional.",
@@ -253,14 +253,14 @@ const BRIEF_TOPICS = [
 ];
 
 // ============================================================================
-// CUSTOM AVANT-GARDE TEXT ANIMATION PRIMITIVES (ZERO FADE / ZOOM / SLIDE CLICHÉ)
+// CUSTOM TEXT ANIMATION PRIMITIVES (100% MOBILE CHROME GPU SAFE)
 // ============================================================================
 
 const GLYPH_POOL = "01/#ΞΔ■✦//<>";
 
 function CipherScrambleText({ text, className = "", trigger = true, duration = 560 }) {
   const ref = useRef(null);
-  const inView = useInView(ref, { once: true, amount: 0.25 });
+  const inView = useInView(ref, { once: true, amount: "some" });
   const shouldRun = trigger && inView;
   const [display, setDisplay] = useState(text);
   const hasPlayed = useRef(false);
@@ -304,30 +304,22 @@ function CipherScrambleText({ text, className = "", trigger = true, duration = 5
   );
 }
 
-function MechanicalHingeHeading({ children, className = "", delay = 0, trigger = true }) {
+// Baseline Slit + Skew Mask Reveal (Works reliably with background-clip: text on mobile)
+function SlitRevealHeading({ children, className = "", delay = 0 }) {
+  const ref = useRef(null);
+  const isInView = useInView(ref, { once: true, amount: "some" });
+
   return (
-    <div style={{ perspective: "1000px" }} className="overflow-hidden">
+    <div ref={ref} className="overflow-hidden py-0.5">
       <motion.div
-        initial={{
-          rotateX: -86,
-          clipPath: "inset(0 0 100% 0)",
-        }}
-        whileInView={
-          trigger
-            ? {
-                rotateX: 0,
-                clipPath: "inset(0 0 0% 0)",
-              }
-            : undefined
-        }
-        viewport={{ once: true, amount: 0.2 }}
+        initial={{ y: "105%", skewY: 3 }}
+        animate={isInView ? { y: "0%", skewY: 0 } : { y: "105%", skewY: 3 }}
         transition={{
-          duration: 0.72,
+          duration: 0.68,
           delay,
           ease: [0.19, 1, 0.22, 1],
         }}
-        style={{ transformOrigin: "50% 100%" }}
-        className={className}
+        className={`will-change-transform ${className}`}
       >
         {children}
       </motion.div>
@@ -495,8 +487,8 @@ function ArchitecturalAperturePreloader({ count, visible }) {
           </motion.div>
 
           <motion.div
-            exit={{ rotateX: 90, opacity: 0 }}
-            transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+            exit={{ scale: 0.88, opacity: 0 }}
+            transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
             className="relative z-10 flex flex-col items-center"
           >
             <div className="relative w-36 h-36 flex items-center justify-center">
@@ -540,8 +532,8 @@ function ArchitecturalAperturePreloader({ count, visible }) {
 }
 
 // ============================================================================
-// 00B. HERO — PURE MONUMENTAL TYPOGRAPHIC STAGE (ZERO CARDS, 3D GYRO TILT,
-//            OPTICAL SHEAR & CIPHER DECODER — ZERO FADE/ZOOM/SLIDE CLICHÉ)
+// 00B. HERO — MONUMENTAL DUAL-PLANE TYPOGRAPHIC STAGE (ZERO EXTRA CARDS,
+//            100% VISIBLE ON MOBILE CHROME, COUNTER-PARALLAX ECHO & SHEAR)
 // ============================================================================
 function HeroArchitecturalSection({ heroRef, loaded, scrollPct }) {
   const [coords, setCoords] = useState({ x: 512, y: 384 });
@@ -553,28 +545,35 @@ function HeroArchitecturalSection({ heroRef, loaded, scrollPct }) {
 
   const smoothScroll = useSpring(scrollYProgress, { stiffness: 175, damping: 28 });
 
-  // Scroll-Driven Diagonal Architectural Polygon Wipe + Optical Letter-Spacing Expansion
-  const diagonalBottomLeft = useTransform(smoothScroll, [0, 1], [100, 82]);
-  const diagonalClip = useMotionTemplate`polygon(0% 0%, 100% 0%, 100% 100%, 0% ${diagonalBottomLeft}%)`;
-  const scrollSkewX = useTransform(smoothScroll, [0, 1], [0, -7]);
-  const scrollTracking = useTransform(smoothScroll, [0, 1], ["-0.02em", "0.09em"]);
-  const dividerFill = useTransform(smoothScroll, [0, 0.7], ["28%", "100%"]);
+  // Scroll-Driven Dual-Plane Shear & Letter-Spacing Expansion
+  const scrollSkewX = useTransform(smoothScroll, [0, 1], [0, -6]);
+  const scrollTracking = useTransform(smoothScroll, [0, 1], ["-0.01em", "0.08em"]);
+  const ghostScrollX = useTransform(smoothScroll, [0, 1], ["0%", "14%"]);
+  const dividerFill = useTransform(smoothScroll, [0, 0.7], ["30%", "100%"]);
 
-  // Interactive Pointer / Touch 3D Gyro Perspective on Hero Typography
+  // Interactive Pointer / Touch Parallax Shift
   const normX = useMotionValue(0);
   const normY = useMotionValue(0);
   const lightX = useMotionValue(50);
   const lightY = useMotionValue(42);
 
-  const tiltX = useSpring(useTransform(normY, [-1, 1], [8, -8]), {
+  const fgX = useSpring(useTransform(normX, [-1, 1], [-12, 12]), {
     stiffness: 200,
-    damping: 22,
+    damping: 24,
   });
-  const tiltY = useSpring(useTransform(normX, [-1, 1], [-10, 10]), {
+  const fgY = useSpring(useTransform(normY, [-1, 1], [-8, 8]), {
     stiffness: 200,
-    damping: 22,
+    damping: 24,
   });
-  const pointerSkew = useSpring(useTransform(normX, [-1, 1], [-4, 4]), {
+  const bgGhostX = useSpring(useTransform(normX, [-1, 1], [22, -22]), {
+    stiffness: 180,
+    damping: 24,
+  });
+  const bgGhostY = useSpring(useTransform(normY, [-1, 1], [14, -14]), {
+    stiffness: 180,
+    damping: 24,
+  });
+  const pointerSkew = useSpring(useTransform(normX, [-1, 1], [-3.5, 3.5]), {
     stiffness: 220,
     damping: 24,
   });
@@ -603,10 +602,9 @@ function HeroArchitecturalSection({ heroRef, loaded, scrollPct }) {
   };
 
   return (
-    <motion.section
+    <section
       ref={heroRef}
       id="home"
-      style={{ clipPath: diagonalClip }}
       onMouseMove={(e) => handleInteraction(e.clientX, e.clientY, e.currentTarget)}
       onMouseLeave={resetInteraction}
       onTouchMove={(e) => {
@@ -615,7 +613,7 @@ function HeroArchitecturalSection({ heroRef, loaded, scrollPct }) {
         }
       }}
       onTouchEnd={resetInteraction}
-      className="relative w-full h-[100svh] min-h-[620px] bg-[#050507] overflow-hidden flex flex-col justify-between pt-20 pb-7 px-5 sm:px-10 select-none will-change-[clip-path]"
+      className="relative w-full h-[100svh] min-h-[620px] bg-[#050507] overflow-hidden flex flex-col justify-between pt-20 pb-7 px-5 sm:px-10 select-none"
     >
       {/* Architectural Grid + Interactive Laser Reticle Hairlines */}
       <div
@@ -639,13 +637,13 @@ function HeroArchitecturalSection({ heroRef, loaded, scrollPct }) {
         className="pointer-events-none absolute inset-0"
       />
 
-      {/* Top Architectural Frame Line with Cipher Decoder */}
+      {/* Top Architectural Frame Line (No Repetitive Full Name) */}
       <div className="relative z-10 max-w-6xl w-full mx-auto flex items-center justify-between gap-3 pb-4 border-b border-white/15 font-mono-tech text-[10px] sm:text-[11px] tracking-[0.2em] text-white/60 uppercase">
         <span className="truncate">
           <CipherScrambleText
-            text="[00] ACHMAD FAQIHUDDIN, S.T."
+            text="[00] DIGITAL ARCHITECTURE // JKT"
             trigger={loaded}
-            duration={680}
+            duration={640}
           />
         </span>
         <span className="inline-flex items-center gap-2 text-white/90 shrink-0">
@@ -654,60 +652,77 @@ function HeroArchitecturalSection({ heroRef, loaded, scrollPct }) {
         </span>
       </div>
 
-      {/* Center Monumental 3D-Tilting Typographic Stage (Zero Extra Cards) */}
-      <div
-        style={{ perspective: "1300px" }}
-        className="relative z-10 max-w-6xl w-full mx-auto my-auto flex flex-col justify-center"
-      >
-        <motion.div
-          style={{
-            rotateX: tiltX,
-            rotateY: tiltY,
-            skewX: scrollSkewX,
-          }}
-          className="will-change-transform"
-        >
-          {/* Role Discipline Badges with Cipher Decode */}
-          <div className="flex flex-wrap items-center gap-2 mb-5 sm:mb-7">
-            <span className="px-3.5 py-1 rounded-full bg-white text-[#050507] font-mono-tech text-[10px] sm:text-[11px] font-bold tracking-[0.18em] uppercase">
-              <CipherScrambleText
-                text="FULL-STACK DEVELOPER"
-                trigger={loaded}
-                duration={620}
-              />
-            </span>
-            <span className="px-3.5 py-1 rounded-full border border-white/25 text-white/85 font-mono-tech text-[10px] sm:text-[11px] tracking-[0.18em] uppercase">
-              <CipherScrambleText
-                text="UI/UX ARCHITECT"
-                trigger={loaded}
-                duration={620}
-              />
-            </span>
-          </div>
+      {/* Center Monumental Dual-Plane Typographic Stage (Zero Extra Cards) */}
+      <div className="relative z-10 max-w-6xl w-full mx-auto my-auto flex flex-col justify-center">
+        {/* Role Discipline Badges */}
+        <div className="flex flex-wrap items-center gap-2 mb-5 sm:mb-7">
+          <span className="px-3.5 py-1 rounded-full bg-white text-[#050507] font-mono-tech text-[10px] sm:text-[11px] font-bold tracking-[0.18em] uppercase">
+            <CipherScrambleText
+              text="FULL-STACK DEVELOPER"
+              trigger={loaded}
+              duration={620}
+            />
+          </span>
+          <span className="px-3.5 py-1 rounded-full border border-white/25 text-white/85 font-mono-tech text-[10px] sm:text-[11px] tracking-[0.18em] uppercase">
+            <CipherScrambleText
+              text="UI/UX ARCHITECT"
+              trigger={loaded}
+              duration={620}
+            />
+          </span>
+        </div>
 
-          {/* 3D Mechanical Flip-Flap Hinged Wordmark */}
-          <div className="space-y-1 sm:space-y-2">
-            <MechanicalHingeHeading trigger={loaded} delay={0.08}>
+        {/* Dual-Plane Wordmark: Wireframe Echo Layer + Chrome Foreground Layer */}
+        <div className="relative space-y-1 sm:space-y-2">
+          {/* Background Wireframe Counter-Parallax Echo */}
+          <motion.div
+            style={{ x: bgGhostX, y: bgGhostY }}
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-3 sm:-top-5 left-2 sm:left-4 opacity-30 will-change-transform"
+          >
+            <motion.span
+              style={{ x: ghostScrollX }}
+              className="block font-brutal font-extrabold text-[clamp(4.1rem,17vw,12.2rem)] leading-[0.84] uppercase text-stroke-chrome"
+            >
+              FAQIH.
+            </motion.span>
+          </motion.div>
+
+          {/* Line 1: FAQIH. (Baseline Slit + Skew Reveal tied directly to loaded) */}
+          <div className="overflow-hidden py-1">
+            <motion.div
+              initial={{ y: "105%", skewY: 4 }}
+              animate={loaded ? { y: "0%", skewY: 0 } : { y: "105%", skewY: 4 }}
+              transition={{ duration: 0.72, ease: [0.19, 1, 0.22, 1], delay: 0.08 }}
+              style={{ x: fgX, y: fgY, skewX: scrollSkewX }}
+              className="will-change-transform"
+            >
               <motion.h1
                 style={{ letterSpacing: scrollTracking, skewX: pointerSkew }}
-                className="font-brutal font-extrabold text-[clamp(4.1rem,17vw,12.2rem)] leading-[0.84] uppercase chrome-text will-change-transform"
+                className="font-brutal font-extrabold text-[clamp(4.1rem,17vw,12.2rem)] leading-[0.84] uppercase chrome-text"
               >
                 FAQIH<span className="text-white">.</span>
               </motion.h1>
-            </MechanicalHingeHeading>
-
-            <MechanicalHingeHeading trigger={loaded} delay={0.18}>
-              <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
-                <span className="font-sharp-metal text-[clamp(2.4rem,8.2vw,6.2rem)] leading-[0.94] text-white">
-                  Digital
-                </span>
-                <span className="font-brutal font-extrabold text-[clamp(1.9rem,7vw,5.6rem)] leading-[0.9] uppercase text-stroke-chrome">
-                  PORTFOLIO
-                </span>
-              </div>
-            </MechanicalHingeHeading>
+            </motion.div>
           </div>
-        </motion.div>
+
+          {/* Line 2: Digital PORTFOLIO */}
+          <div className="overflow-hidden py-1">
+            <motion.div
+              initial={{ y: "105%", skewY: -3 }}
+              animate={loaded ? { y: "0%", skewY: 0 } : { y: "105%", skewY: -3 }}
+              transition={{ duration: 0.72, ease: [0.19, 1, 0.22, 1], delay: 0.16 }}
+              className="flex flex-wrap items-baseline gap-x-4 gap-y-1 will-change-transform"
+            >
+              <span className="font-sharp-metal text-[clamp(2.4rem,8.2vw,6.2rem)] leading-[0.94] text-white">
+                Digital
+              </span>
+              <span className="font-brutal font-extrabold text-[clamp(1.9rem,7vw,5.6rem)] leading-[0.9] uppercase text-stroke-chrome">
+                PORTFOLIO
+              </span>
+            </motion.div>
+          </div>
+        </div>
 
         {/* Scroll-Driven Architectural Ruler Line */}
         <div className="my-6 sm:my-8 w-full h-[1px] bg-white/12 overflow-hidden">
@@ -717,12 +732,10 @@ function HeroArchitecturalSection({ heroRef, loaded, scrollPct }) {
           />
         </div>
 
-        {/* Personal Portfolio Statement & Clean Action Row */}
+        {/* Concise Portfolio Statement & Clean Action Row */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
           <p className="text-sm sm:text-base text-white/75 max-w-xl leading-relaxed">
-            Portofolio personal{" "}
-            <span className="text-white font-semibold">Achmad Faqihuddin, S.T.</span>{" "}
-            — merancang aplikasi web full-stack, sistem operasional berbasis data,
+            Merancang aplikasi web full-stack, sistem operasional berbasis data,
             dan antarmuka digital presisi dari Jakarta.
           </p>
 
@@ -751,7 +764,7 @@ function HeroArchitecturalSection({ heroRef, loaded, scrollPct }) {
         </span>
         <span className="text-white/80">SCROLL TO EXPLORE ↓</span>
       </div>
-    </motion.section>
+    </section>
   );
 }
 
@@ -1175,11 +1188,11 @@ function ExpandingAboutSection() {
             <span className="font-mono-tech text-[10px] sm:text-[11px] tracking-[0.22em] text-slate-400 uppercase block mb-1">
               <CipherScrambleText text="(02) ABOUT & PROFILE DIRECTORY" />
             </span>
-            <MechanicalHingeHeading>
-              <h2 className="font-brutal font-extrabold text-2xl sm:text-4xl uppercase chrome-text">
-                ACHMAD FAQIHUDDIN, S.T.
+            <SlitRevealHeading>
+              <h2 className="font-brutal font-extrabold text-2xl sm:text-5xl uppercase chrome-text">
+                PROFILE &amp; STACK
               </h2>
-            </MechanicalHingeHeading>
+            </SlitRevealHeading>
           </div>
           <span className="font-mono-tech text-[10px] text-white/55 uppercase">
             TAP CARD TO EXPAND • TAP ↗ FOR FULL VIEW
@@ -1324,7 +1337,6 @@ function ExpandingAboutSection() {
 
 // ============================================================================
 // 03. CREDENTIALS & EXPERIENCE — 3D FANNED ARC / ORBITAL ROLODEX STAGE
-//     (DISTINCT FROM WORK 3D DECK & ABOUT EXPANDING STRIPS; ZERO SCROLL-UP NEEDED)
 // ============================================================================
 function OrbitalFanDossierSection() {
   const [activeIdx, setActiveIdx] = useState(0);
@@ -1365,7 +1377,6 @@ function OrbitalFanDossierSection() {
     return <Layers size={17} />;
   };
 
-  // Compute shortest circular offset in [-2, -1, 0, 1, 2, 3] so all 6 cards fan gracefully
   const getSignedOffset = (idx) => {
     let diff = idx - activeIdx;
     if (diff > total / 2) diff -= total;
@@ -1378,31 +1389,28 @@ function OrbitalFanDossierSection() {
       id="credentials"
       className="relative z-20 bg-[#050507] border-t border-white/15 py-24 sm:py-32 px-4 sm:px-10 overflow-hidden select-none"
     >
-      {/* Subtle Radial Orbital Arc Guides in Background */}
       <div className="pointer-events-none absolute inset-0 flex items-center justify-center opacity-20">
         <div className="w-[580px] h-[580px] sm:w-[820px] sm:h-[820px] rounded-full border border-dashed border-white/20" />
         <div className="absolute w-[380px] h-[380px] sm:w-[540px] sm:h-[540px] rounded-full border border-white/10" />
       </div>
 
       <div className="relative z-10 max-w-5xl mx-auto">
-        {/* Header Row */}
         <div className="mb-10 sm:mb-12 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
           <div>
             <span className="font-mono-tech text-[10px] sm:text-[11px] tracking-[0.22em] text-slate-400 uppercase block mb-1">
               <CipherScrambleText text="(03) ORBITAL CREDENTIAL ARC" />
             </span>
-            <MechanicalHingeHeading>
+            <SlitRevealHeading>
               <h2 className="font-brutal font-extrabold text-2xl sm:text-5xl uppercase chrome-text">
                 CREDENTIALS &amp; EXPERIENCE
               </h2>
-            </MechanicalHingeHeading>
+            </SlitRevealHeading>
           </div>
           <span className="font-mono-tech text-[10px] text-white/55 uppercase">
             TAP SIDE CARD OR SWIPE TO ROTATE ARC
           </span>
         </div>
 
-        {/* 3D Fanned Arc Stage — Active Card Displays Full Content Directly In Place */}
         <div
           onTouchStart={handleTouchStart}
           onTouchEnd={handleTouchEnd}
@@ -1414,7 +1422,6 @@ function OrbitalFanDossierSection() {
             const absOffset = Math.abs(offset);
             const isCenter = offset === 0;
 
-            // Responsive 3D Arc Geometry
             const xSpread = isMobile ? offset * 34 : offset * 145;
             const yArc = absOffset * (isMobile ? 16 : 24);
             const rotZ = offset * (isMobile ? 6.5 : 8.5);
@@ -1454,7 +1461,6 @@ function OrbitalFanDossierSection() {
                     : "bg-[#090a0f] border-white/20 hover:border-white/40 cursor-pointer shadow-[0_20px_50px_rgba(0,0,0,0.85)]"
                 }`}
               >
-                {/* Top Telemetry Header (Always Visible on Peeking Side Spines Too!) */}
                 <div className="flex items-center justify-between gap-2 pb-3.5 border-b border-white/15">
                   <div className="flex items-center gap-2">
                     <span
@@ -1485,7 +1491,6 @@ function OrbitalFanDossierSection() {
                   </div>
                 </div>
 
-                {/* Main Card Body — Immediate Readout Without Scrolling */}
                 <div className="my-auto py-3 space-y-2.5">
                   <span className="font-mono-tech text-[10px] tracking-[0.18em] text-white/50 uppercase block">
                     {item.category}
@@ -1507,7 +1512,6 @@ function OrbitalFanDossierSection() {
                   </p>
                 </div>
 
-                {/* Bottom Verified Metrics & Badge Strip */}
                 <div className="pt-3.5 border-t border-white/15 space-y-2.5">
                   <div className="flex flex-wrap gap-1.5">
                     {item.metrics.map((m) => (
@@ -1530,7 +1534,6 @@ function OrbitalFanDossierSection() {
           })}
         </div>
 
-        {/* Bottom Tactile Dial Scrubber + Prev/Next Controls */}
         <div className="mt-8 flex flex-col sm:flex-row items-center justify-between gap-4 pt-5 border-t border-white/15">
           <div className="flex items-center gap-1.5 sm:gap-2 flex-wrap justify-center">
             {DOSSIER_ITEMS.map((item, idx) => {
@@ -1600,16 +1603,16 @@ function ContactSpotlightSection({ formData, setFormData, handleSubmit, sent }) 
             <CipherScrambleText text="(04) DIRECT DISPATCH & CHANNELS" />
           </span>
 
-          <MechanicalHingeHeading>
+          <SlitRevealHeading>
             <h2 className="font-brutal font-extrabold text-3xl sm:text-6xl uppercase chrome-text leading-[0.94]">
               INITIATE
             </h2>
-          </MechanicalHingeHeading>
-          <MechanicalHingeHeading delay={0.1}>
+          </SlitRevealHeading>
+          <SlitRevealHeading delay={0.08}>
             <h2 className="font-brutal font-extrabold text-3xl sm:text-6xl uppercase text-stroke-chrome leading-[0.94]">
               COLLABORATION.
             </h2>
-          </MechanicalHingeHeading>
+          </SlitRevealHeading>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
@@ -1815,7 +1818,7 @@ function KineticMonolithFooter() {
             <InstantLogoAsset className="w-11 h-11" />
             <div>
               <p className="font-brutal font-bold text-sm uppercase text-white">
-                ACHMAD FAQIHUDDIN, S.T.
+                FAQIH. // PORTFOLIO
               </p>
               <p className="font-mono-tech text-[10px] tracking-[0.16em] text-white/55 uppercase">
                 FULL-STACK DEVELOPER &amp; UI/UX ARCHITECT
@@ -1982,7 +1985,7 @@ export default function App() {
         </nav>
       </header>
 
-      {/* 00. Pure Monumental 3D-Tilting & Optical-Shear Hero */}
+      {/* 00. Dual-Plane Monumental Typographic Hero */}
       <HeroArchitecturalSection
         heroRef={heroRef}
         loaded={loaded}
@@ -1997,11 +2000,11 @@ export default function App() {
               <span className="font-mono-tech text-[10px] sm:text-[11px] tracking-[0.22em] text-slate-400 uppercase block mb-1">
                 <CipherScrambleText text="(01) DEPLOYED WEB ARCHIVE" />
               </span>
-              <MechanicalHingeHeading>
+              <SlitRevealHeading>
                 <h2 className="font-brutal font-extrabold text-2xl sm:text-5xl uppercase chrome-text">
                   LIVE WEBSITES
                 </h2>
-              </MechanicalHingeHeading>
+              </SlitRevealHeading>
             </div>
             <span className="font-mono-tech text-[10px] sm:text-xs text-white/60 uppercase">
               TAP / SWIPE CARD
