@@ -29,7 +29,7 @@
 
 .font-sharp-metal {
   font-family: "UnifrakturMaguntia", serif;
-  letter-spacing: 0.01em;
+  letter-spacing: 0.015em;
 }
 
 .font-mono-tech {
@@ -86,100 +86,101 @@
   animation: tapeScroll 20s linear infinite;
 }
 
-/* FAST GLITCH ANIMATIONS FOR FOOTER */
-@keyframes fastGlitchSkew {
-  0%, 70%, 100% {
+/* RAPID GLITCH FOR SHARP-METAL FOOTER */
+@keyframes rapidGlitchSkew {
+  0%, 66%, 100% {
     transform: skewX(0deg) translate3d(0, 0, 0);
   }
-  72% {
-    transform: skewX(-13deg) translate3d(-7px, 2px, 0);
+  68% {
+    transform: skewX(-15deg) translate3d(-8px, 2px, 0);
   }
-  75% {
-    transform: skewX(12deg) translate3d(7px, -2px, 0);
+  71% {
+    transform: skewX(14deg) translate3d(8px, -2px, 0);
   }
-  78% {
-    transform: skewX(-9deg) translate3d(-5px, 1px, 0);
+  74% {
+    transform: skewX(-11deg) translate3d(-6px, 2px, 0);
   }
-  81% {
-    transform: skewX(7deg) translate3d(4px, -1px, 0);
+  77% {
+    transform: skewX(9deg) translate3d(5px, -1px, 0);
   }
-  84% {
+  80% {
     transform: skewX(0deg) translate3d(0, 0, 0);
   }
 }
 
-@keyframes fastGlitchTop {
-  0%, 68%, 100% {
+@keyframes rapidGlitchCyan {
+  0%, 64%, 100% {
     clip-path: inset(0 0 0 0);
     transform: translate3d(0, 0, 0);
     opacity: 0;
   }
+  66% {
+    clip-path: inset(5% 0 68% 0);
+    transform: translate3d(-12px, -2px, 0);
+    opacity: 0.95;
+  }
   70% {
-    clip-path: inset(6% 0 68% 0);
-    transform: translate3d(-11px, -2px, 0);
+    clip-path: inset(30% 0 42% 0);
+    transform: translate3d(12px, 2px, 0);
     opacity: 0.95;
   }
   74% {
-    clip-path: inset(32% 0 40% 0);
-    transform: translate3d(11px, 2px, 0);
-    opacity: 0.95;
-  }
-  78% {
-    clip-path: inset(62% 0 10% 0);
-    transform: translate3d(-9px, 1px, 0);
+    clip-path: inset(60% 0 10% 0);
+    transform: translate3d(-10px, 1px, 0);
     opacity: 0.9;
   }
-  82% {
+  78% {
     clip-path: inset(0 0 0 0);
     transform: translate3d(0, 0, 0);
     opacity: 0;
   }
 }
 
-@keyframes fastGlitchBottom {
-  0%, 69%, 100% {
+@keyframes rapidGlitchRose {
+  0%, 65%, 100% {
     clip-path: inset(0 0 0 0);
     transform: translate3d(0, 0, 0);
     opacity: 0;
   }
+  67% {
+    clip-path: inset(48% 0 24% 0);
+    transform: translate3d(11px, 2px, 0);
+    opacity: 0.9;
+  }
   71% {
-    clip-path: inset(50% 0 24% 0);
-    transform: translate3d(10px, 2px, 0);
+    clip-path: inset(15% 0 58% 0);
+    transform: translate3d(-11px, -2px, 0);
     opacity: 0.9;
   }
   75% {
-    clip-path: inset(16% 0 58% 0);
-    transform: translate3d(-10px, -2px, 0);
-    opacity: 0.9;
-  }
-  79% {
-    clip-path: inset(42% 0 32% 0);
-    transform: translate3d(7px, 1px, 0);
+    clip-path: inset(40% 0 34% 0);
+    transform: translate3d(8px, 1px, 0);
     opacity: 0.85;
   }
-  83% {
+  79% {
     clip-path: inset(0 0 0 0);
     transform: translate3d(0, 0, 0);
     opacity: 0;
   }
 }
 
-.glitch-fast-master {
-  animation: fastGlitchSkew 1.5s infinite;
+.glitch-rapid-master {
+  animation: rapidGlitchSkew 1.35s infinite;
 }
 
-.glitch-fast-cyan {
+.glitch-rapid-cyan {
   color: #38bdf8;
-  animation: fastGlitchTop 1.5s infinite;
+  animation: rapidGlitchCyan 1.35s infinite;
 }
 
-.glitch-fast-rose {
+.glitch-rapid-rose {
   color: #f43f5e;
-  animation: fastGlitchBottom 1.5s infinite;
+  animation: rapidGlitchRose 1.35s infinite;
 }
 
 ::-webkit-scrollbar {
   width: 4px;
+  height: 4px;
 }
 ::-webkit-scrollbar-track {
   background: #040406;
