@@ -11,35 +11,30 @@ import {
   RotateCw,
   Check,
   Terminal,
-  Award,
-  Briefcase,
-  GraduationCap,
-  Sparkles,
+  Plus,
+  Minus,
   Globe,
-  ExternalLink,
   Play,
+  Eye,
 } from "lucide-react";
 
 const PROJECTS = [
   {
     id: "01",
-    code: "WEB // SPPG-01",
+    code: "SYS // 01",
     title: "SPPG DAPUR MBG BABALI",
     category: "OPERATIONAL SYSTEM & ANALYTICS",
     year: "2026",
     domain: "dapurbabali-demo.42web.io",
     url: "https://dapurbabali-demo.42web.io",
-    stack: ["PHP", "MySQL", "Data Charts", "Excel & PDF Export"],
+    stack: ["PHP", "MySQL", "Chart Analytics", "Excel & PDF Export"],
     summary:
-      "Aplikasi web manajemen operasional dapur SPPG Babali dengan antarmuka publik, dashboard admin, visualisasi data distribusi, serta ekspor laporan Excel & PDF terformat.",
-    accent: "#2dd4bf",
-    glow: "rgba(45, 212, 191, 0.28)",
-    bg: "linear-gradient(155deg, #0d2624 0%, #091313 55%, #050808 100%)",
-    uiType: "dashboard",
+      "Sistem informasi manajemen operasional dapur SPPG Babali dengan antarmuka publik, dashboard admin, visualisasi data distribusi, serta ekspor laporan Excel & PDF terformat.",
+    accent: "#ccff00",
   },
   {
     id: "02",
-    code: "WEB // NXS-02",
+    code: "STD // 02",
     title: "NEOXS CREATIVE",
     category: "WEB DEVELOPMENT & DESIGN STUDIO",
     year: "2026",
@@ -47,15 +42,12 @@ const PROJECTS = [
     url: "https://neoxscreative.netlify.app/",
     stack: ["HTML5 / CSS3", "JavaScript", "UI/UX Design", "Netlify"],
     summary:
-      "Website resmi studio kreatif independen untuk layanan pembuatan website UMKM, desain antarmuka modern, poster digital, dan identitas visual brand.",
-    accent: "#f472b6",
-    glow: "rgba(244, 114, 182, 0.28)",
-    bg: "linear-gradient(155deg, #281020 0%, #130810 55%, #070507 100%)",
-    uiType: "agency",
+      "Website resmi studio kreatif independen untuk layanan pengembangan website UMKM, desain antarmuka modern, poster digital, dan identitas visual brand.",
+    accent: "#38bdf8",
   },
   {
     id: "03",
-    code: "WEB // LUM-03",
+    code: "LOG // 03",
     title: "LUMEA DEPO",
     category: "MARITIME CONTAINER LOGISTICS",
     year: "2026",
@@ -65,13 +57,10 @@ const PROJECTS = [
     summary:
       "Platform korporat logistik depo kontainer maritim dengan struktur tata letak presisi, transisi scroll halus, dan visualisasi alur penyimpanan.",
     accent: "#fbbf24",
-    glow: "rgba(251, 191, 36, 0.26)",
-    bg: "linear-gradient(155deg, #271b09 0%, #130e06 55%, #070604 100%)",
-    uiType: "logistics",
   },
   {
     id: "04",
-    code: "WEB // FSH-04",
+    code: "STR // 04",
     title: "FASHIONABLE",
     category: "MODERN APPAREL STOREFRONT",
     year: "2026",
@@ -80,14 +69,11 @@ const PROJECTS = [
     stack: ["React", "Vite", "Tailwind CSS", "Vercel"],
     summary:
       "Katalog dan etalase fashion digital modern dengan tampilan editorial responsif, eksplorasi koleksi interaktif, dan performa cepat.",
-    accent: "#60a5fa",
-    glow: "rgba(96, 165, 250, 0.28)",
-    bg: "linear-gradient(155deg, #0f213d 0%, #08111f 55%, #05080e 100%)",
-    uiType: "fashion",
+    accent: "#f472b6",
   },
   {
     id: "05",
-    code: "WEB // NCT-05",
+    code: "LUX // 05",
     title: "NOCTIS PERFUME",
     category: "INTERACTIVE LUXURY SHOWCASE",
     year: "2026",
@@ -97,48 +83,33 @@ const PROJECTS = [
     summary:
       "Eksplorasi katalog parfum mewah berbasis web interaktif dengan koreografi transisi berlapis, tipografi besar, dan atmosfer gelap.",
     accent: "#c084fc",
-    glow: "rgba(192, 132, 252, 0.28)",
-    bg: "linear-gradient(155deg, #20123b 0%, #10091e 55%, #06050b 100%)",
-    uiType: "perfume",
   },
 ];
 
-const MANIFESTO_WORDS = [
-  "MEMBANGUN",
-  "SISTEM",
-  "WEB",
-  "PRESISI",
-  "YANG",
-  "MENYATUKAN",
-  "REKAYASA",
-  "DATA",
-  "DAN",
-  "ANTARMUKA",
-  "BERKARAKTER.",
+const ABOUT_LINES = [
+  "SAYA MERANCANG SISTEM WEB PRESISI",
+  "YANG MENYATUKAN REKAYASA DATA,",
+  "ARSITEKTUR FULL-STACK, DAN",
+  "ANTARMUKA DIGITAL BERKARAKTER.",
 ];
 
 const CLI_RESPONSES = {
   help: [
     "Available commands:",
     "  whoami          -> Profil singkat & spesialisasi",
-    "  skills          -> Daftar bahasa, framework & tools",
     "  projects        -> Daftar 5 website live demo",
+    "  skills          -> Bahasa, framework & tools",
     "  certifications  -> Sertifikasi resmi (MOS & TOEFL)",
     "  experience      -> Riwayat kerja & pendidikan",
     "  contact         -> WhatsApp, Email & GitHub",
     "  clear           -> Bersihkan layar terminal",
   ],
   whoami: [
-    "NAME     : Achmad Faqihuddin, S.T.",
+    "NAME     : Achmad Faqihuddin, S.T. (Faqih)",
     "DEGREE   : Sarjana Teknik Informatika — UHAMKA (2025)",
     "BASED IN : Jakarta, Indonesia",
     "ROLE     : Full-Stack Web Developer, UI/UX Designer & Operational Admin",
     "STUDIO   : NEOXS CREATIVE",
-  ],
-  skills: [
-    "[WEB & BACKEND]  PHP, MySQL, JavaScript (ES6+), React, TypeScript, Express.js, SQL, Supabase",
-    "[UI/UX & DESIGN] Figma, Tailwind CSS, Adobe Photoshop, Canva, Brand Identity",
-    "[OFFICE & TOOLS] Microsoft Excel (MOS Certified), Word, PowerPoint, Git, GitHub, Vercel, Netlify",
   ],
   projects: [
     "01. SPPG Dapur MBG   -> https://dapurbabali-demo.42web.io",
@@ -146,6 +117,11 @@ const CLI_RESPONSES = {
     "03. Lumea Depo       -> https://lumea-depo.netlify.app/",
     "04. Fashionable      -> https://fashionable-alpha.vercel.app/",
     "05. Noctis Perfume   -> https://noctis-perfume-pi.vercel.app/",
+  ],
+  skills: [
+    "[WEB & BACKEND]  PHP, MySQL, JavaScript (ES6+), React, TypeScript, Express.js, SQL, Supabase",
+    "[UI/UX & DESIGN] Figma, Tailwind CSS, Adobe Photoshop, Canva, Brand Identity",
+    "[OFFICE & TOOLS] Microsoft Excel (MOS Certified), Word, PowerPoint, Git, GitHub, Vercel, Netlify",
   ],
   certifications: [
     "1. Microsoft Office Specialist (MOS) — Excel® 2016 (Certiport)",
@@ -166,54 +142,54 @@ const CLI_RESPONSES = {
   ],
 };
 
-const TIMELINE_RECORDS = [
+const LEDGER_RECORDS = [
   {
-    type: "EDUCATION",
-    period: "2025",
+    index: "01",
+    tag: "DEGREE // 2025",
     title: "Sarjana Teknik (S.T.) — Teknik Informatika",
     org: "Universitas Muhammadiyah Prof. DR. HAMKA (UHAMKA)",
-    desc: "Fokus pada rekayasa web full-stack, perancangan sistem informasi, basis data, dan antarmuka pengguna.",
-    icon: GraduationCap,
+    metric: "FULL-STACK & UI/UX",
+    desc: "Fokus pada pengembangan aplikasi web full-stack, perancangan sistem informasi, manajemen basis data SQL/MySQL, dan rekayasa antarmuka pengguna.",
   },
   {
-    type: "CERTIFICATION",
-    period: "2024",
+    index: "02",
+    tag: "CERTIFIED // 2024",
     title: "Microsoft Office Specialist (MOS) — Excel® 2016",
-    org: "Microsoft / Certiport",
-    desc: "Sertifikasi resmi internasional untuk analisis data kompleks, formula tingkat lanjut, dan pelaporan.",
-    icon: Award,
+    org: "Microsoft / Certiport Official",
+    metric: "CERTIFIED SPECIALIST",
+    desc: "Sertifikasi internasional untuk pengolahan data skala besar, formula analitik tingkat lanjut, otomatisasi tabel, dan pelaporan operasional.",
   },
   {
-    type: "CERTIFICATION",
-    period: "2024",
+    index: "03",
+    tag: "LANGUAGE // 2024",
     title: "ITP TOEFL® Prediction — Skor 630",
     org: "Centre of Language Improvement",
-    desc: "Listening: 63 • Structure & Written Expression: 60 • Reading Comprehension: 66.",
-    icon: Award,
+    metric: "SCORE 630 / 677",
+    desc: "Capaian skor tinggi pada Listening Comprehension (63), Structure & Written Expression (60), dan Reading Comprehension (66).",
   },
   {
-    type: "EXPERIENCE",
-    period: "JUN – JUL 2026",
+    index: "04",
+    tag: "EXPERIENCE // 2026",
     title: "Administrasi SPPG Kayu Putih",
     org: "Dapur MBG Kayu Putih • Jakarta Timur",
-    desc: "Mengelola administrasi operasional harian, pendataan tenaga kerja, serta koordinasi rekrutmen unit.",
-    icon: Briefcase,
+    metric: "OPERATIONAL ADMIN",
+    desc: "Mengelola administrasi operasional unit, pendataan tenaga kerja, koordinasi rekrutmen, serta digitalisasi pelaporan harian.",
   },
   {
-    type: "EXPERIENCE",
-    period: "2022 – 2025",
+    index: "05",
+    tag: "EXPERIENCE // 2022–2025",
     title: "Staf Tata Usaha & Administrasi",
     org: "MTs Imadun Najah",
-    desc: "Pengelolaan arsip administrasi sekolah, pelaporan data institusi, dan operasional perkantoran.",
-    icon: Briefcase,
+    metric: "3 YEARS TENURE",
+    desc: "Bertanggung jawab atas pengelolaan arsip digital institusi, administrasi akademik, serta penyusunan laporan berkala.",
   },
   {
-    type: "INTERNSHIP",
-    period: "OKT 2021 – FEB 2022",
+    index: "06",
+    tag: "INTERNSHIP // 2021–2022",
     title: "MBKM IT Support & Layanan Informasi",
     org: "BPTI UHAMKA",
-    desc: "Magang Kampus Merdeka di Badan Pengembangan Teknologi Informasi UHAMKA dengan predikat Sangat Memuaskan.",
-    icon: Briefcase,
+    metric: "SANGAT MEMUASKAN",
+    desc: "Magang Kampus Merdeka di Badan Pengembangan Teknologi Informasi UHAMKA dalam dukungan teknis infrastruktur dan layanan digital kampus.",
   },
 ];
 
@@ -227,239 +203,62 @@ const SOCIALS = [
   { label: "INSTAGRAM", value: "@neoxs_creative", href: "https://www.instagram.com/neoxs_creative/" },
 ];
 
-// INTERACTIVE 3D WIREFRAME ORB CANVAS IN HERO
-function HeroWireframeCanvas() {
-  const canvasRef = useRef(null);
+// LIVE SCREENSHOT PREVIEW COMPONENT WITH MULTI-SOURCE FALLBACK
+function WebsiteScreenshot({ project }) {
+  const primaryShot = `https://s0.wp.com/mshots/v1/${encodeURIComponent(
+    project.url
+  )}?w=1000&h=720`;
+  const secondaryShot = `https://image.thum.io/get/width/1000/crop/720/${project.url}`;
 
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext("2d");
-    let animId;
-    let width = (canvas.width = window.innerWidth);
-    let height = (canvas.height = window.innerHeight);
+  const [imgSrc, setImgSrc] = useState(primaryShot);
+  const [imgLoaded, setImgLoaded] = useState(false);
+  const [failedAll, setFailedAll] = useState(false);
 
-    const handleResize = () => {
-      if (!canvas) return;
-      width = canvas.width = window.innerWidth;
-      height = canvas.height = window.innerHeight;
-    };
-    window.addEventListener("resize", handleResize);
-
-    const count = 88;
-    const points = [];
-    const goldenRatio = (1 + Math.sqrt(5)) / 2;
-    for (let i = 0; i < count; i++) {
-      const theta = (2 * Math.PI * i) / goldenRatio;
-      const phi = Math.acos(1 - (2 * (i + 0.5)) / count);
-      points.push({
-        x: Math.cos(theta) * Math.sin(phi),
-        y: Math.sin(theta) * Math.sin(phi),
-        z: Math.cos(phi),
-      });
+  const handleImgError = () => {
+    if (imgSrc === primaryShot) {
+      setImgSrc(secondaryShot);
+    } else {
+      setFailedAll(true);
     }
-
-    let angleY = 0;
-    let angleX = 0.25;
-    let targetPointerX = 0;
-    let targetPointerY = 0;
-
-    const onPointerMove = (e) => {
-      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
-      targetPointerX = (clientX / width - 0.5) * 0.9;
-      targetPointerY = (clientY / height - 0.5) * 0.9;
-    };
-
-    window.addEventListener("mousemove", onPointerMove, { passive: true });
-    window.addEventListener("touchmove", onPointerMove, { passive: true });
-
-    const render = () => {
-      ctx.clearRect(0, 0, width, height);
-      angleY += 0.0045 + targetPointerX * 0.015;
-      angleX += (0.25 + targetPointerY * 0.5 - angleX) * 0.04;
-
-      const radius = Math.min(width, height) * 0.34;
-      const cx = width / 2;
-      const cy = height / 2;
-
-      const sinY = Math.sin(angleY);
-      const cosY = Math.cos(angleY);
-      const sinX = Math.sin(angleX);
-      const cosX = Math.cos(angleX);
-
-      const projected = points.map((p) => {
-        const x1 = p.x * cosY - p.z * sinY;
-        const z1 = p.z * cosY + p.x * sinY;
-        const y2 = p.y * cosX - z1 * sinX;
-        const z2 = z1 * cosX + p.y * sinX;
-        const scale = 2.6 / (2.6 - z2);
-        return {
-          sx: cx + x1 * radius * scale,
-          sy: cy + y2 * radius * scale,
-          z: z2,
-          scale,
-        };
-      });
-
-      for (let i = 0; i < projected.length; i++) {
-        for (let j = i + 1; j < projected.length; j++) {
-          const dx = projected[i].sx - projected[j].sx;
-          const dy = projected[i].sy - projected[j].sy;
-          const dist = Math.hypot(dx, dy);
-          if (dist < radius * 0.44) {
-            const alpha = (1 - dist / (radius * 0.44)) * 0.22;
-            ctx.strokeStyle = `rgba(45, 212, 191, ${alpha})`;
-            ctx.lineWidth = 0.8;
-            ctx.beginPath();
-            ctx.moveTo(projected[i].sx, projected[i].sy);
-            ctx.lineTo(projected[j].sx, projected[j].sy);
-            ctx.stroke();
-          }
-        }
-      }
-
-      projected.forEach((pt) => {
-        const alpha = pt.z > 0 ? 0.65 : 0.18;
-        ctx.fillStyle = `rgba(45, 212, 191, ${alpha})`;
-        ctx.beginPath();
-        ctx.arc(pt.sx, pt.sy, Math.max(1.2, pt.scale * 1.45), 0, Math.PI * 2);
-        ctx.fill();
-      });
-
-      animId = requestAnimationFrame(render);
-    };
-
-    render();
-    return () => {
-      cancelAnimationFrame(animId);
-      window.removeEventListener("resize", handleResize);
-      window.removeEventListener("mousemove", onPointerMove);
-      window.removeEventListener("touchmove", onPointerMove);
-    };
-  }, []);
+  };
 
   return (
-    <canvas
-      ref={canvasRef}
-      className="pointer-events-none absolute inset-0 w-full h-full opacity-80"
-    />
-  );
-}
-
-// LIVE MINIATURE BROWSER FRAME FOR WEB PROJECTS
-function BrowserPreviewFrame({ project }) {
-  return (
-    <div className="w-full rounded-xl bg-black/50 border border-white/15 overflow-hidden">
-      <div className="px-3 py-2 bg-white/[0.04] border-b border-white/10 flex items-center justify-between gap-2">
-        <div className="flex items-center gap-1.5">
-          <span className="w-2 h-2 rounded-full bg-rose-400/80" />
-          <span className="w-2 h-2 rounded-full bg-amber-400/80" />
-          <span className="w-2 h-2 rounded-full bg-emerald-400/80" />
+    <div className="relative w-full h-full bg-[#0b0b0f] overflow-hidden select-none">
+      {/* Subtle Loading Shimmer */}
+      {!imgLoaded && !failedAll && (
+        <div className="absolute inset-0 flex flex-col items-center justify-center bg-[#0d0d12] animate-pulse">
+          <Globe size={24} style={{ color: project.accent }} className="mb-2 opacity-80" />
+          <span className="font-mono-tech text-[10px] tracking-[0.2em] text-white/50 uppercase">
+            LOADING LIVE SNAPSHOT...
+          </span>
         </div>
-        <div className="flex-1 mx-1 px-2.5 py-0.5 rounded bg-black/50 border border-white/10 font-mono-tech text-[9px] text-white/70 truncate flex items-center gap-1.5">
-          <Globe size={9} style={{ color: project.accent }} className="shrink-0" />
-          <span className="truncate">{project.domain}</span>
-        </div>
-        <a
-          href={project.url}
-          target="_blank"
-          rel="noopener noreferrer"
-          onClick={(e) => e.stopPropagation()}
-          style={{ color: project.accent }}
-          className="inline-flex items-center gap-1 font-mono-tech text-[9px] font-bold uppercase shrink-0 hover:underline"
-        >
-          DEMO <ExternalLink size={10} />
-        </a>
-      </div>
+      )}
 
-      <div className="p-3 h-24 flex flex-col justify-between relative overflow-hidden">
-        {project.uiType === "dashboard" && (
-          <div className="h-full flex items-end gap-2 pt-2">
-            {[42, 74, 58, 92, 68, 98, 76, 88].map((v, i) => (
-              <div
-                key={i}
-                style={{
-                  height: `${v}%`,
-                  backgroundColor: i % 2 === 0 ? project.accent : "rgba(255,255,255,0.2)",
-                }}
-                className="flex-1 rounded-t-sm"
-              />
-            ))}
-          </div>
-        )}
-        {project.uiType === "agency" && (
-          <div className="h-full flex items-center justify-between px-2">
-            <div className="space-y-1.5">
-              <span
-                style={{ color: project.accent }}
-                className="font-mono-tech text-[9px] tracking-[0.2em] uppercase block"
-              >
-                NEOXS.STUDIO
-              </span>
-              <div className="font-brutal font-extrabold text-base text-white leading-none">
-                WEB &amp; UI/UX
-              </div>
-              <div className="w-20 h-1.5 rounded bg-white/20" />
-            </div>
-            <div
-              style={{ borderColor: project.accent }}
-              className="w-14 h-14 rounded-full border border-dashed flex items-center justify-center font-mono-tech text-[9px] text-white/80"
-            >
-              LIVE
-            </div>
-          </div>
-        )}
-        {project.uiType === "logistics" && (
-          <div className="h-full grid grid-cols-4 gap-1.5 items-center">
-            {Array.from({ length: 8 }).map((_, i) => (
-              <div
-                key={i}
-                style={{
-                  backgroundColor:
-                    i === 1 || i === 6 ? project.accent : "rgba(255,255,255,0.08)",
-                }}
-                className="h-7 rounded-sm opacity-80"
-              />
-            ))}
-          </div>
-        )}
-        {project.uiType === "fashion" && (
-          <div className="h-full grid grid-cols-3 gap-2 items-center">
-            {["LOOK 01", "DROP 02", "EDIT 03"].map((tag, idx) => (
-              <div
-                key={tag}
-                style={{
-                  borderColor: idx === 1 ? project.accent : "rgba(255,255,255,0.14)",
-                }}
-                className="h-full rounded-lg border bg-white/[0.03] flex flex-col items-center justify-center font-mono-tech text-[9px] text-white/80"
-              >
-                <span style={{ color: idx === 1 ? project.accent : "#fff" }}>
-                  {tag}
-                </span>
-              </div>
-            ))}
-          </div>
-        )}
-        {project.uiType === "perfume" && (
-          <div className="h-full flex items-center justify-center gap-3">
-            {[1, 2, 3, 4].map((n) => (
-              <div
-                key={n}
-                style={{
-                  borderColor: n === 2 ? project.accent : "rgba(255,255,255,0.16)",
-                  height: n === 2 ? "66px" : "46px",
-                }}
-                className="w-8 rounded-md border bg-white/[0.03]"
-              />
-            ))}
-          </div>
-        )}
-      </div>
+      {!failedAll ? (
+        <img
+          src={imgSrc}
+          alt={`Preview ${project.title}`}
+          onLoad={() => setImgLoaded(true)}
+          onError={handleImgError}
+          className={`w-full h-full object-cover object-top transition-all duration-700 ${
+            imgLoaded ? "opacity-100 scale-100" : "opacity-0 scale-105"
+          }`}
+        />
+      ) : (
+        <div className="w-full h-full flex flex-col items-center justify-center p-6 text-center bg-[#0d0d12]">
+          <Globe size={28} style={{ color: project.accent }} className="mb-3" />
+          <p className="font-brutal font-bold text-xl text-white uppercase">{project.title}</p>
+          <p className="font-mono-tech text-xs text-white/50 mt-1">{project.domain}</p>
+        </div>
+      )}
+
+      {/* Dark Gradient Vignette so overlay text stays razor-sharp */}
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#050505] via-[#050505]/30 to-black/45" />
     </div>
   );
 }
 
+// 3D DECK CARD: FRONT = WEBSITE SCREENSHOT, CLICK/TAP = 180deg 3D FLIP TO DETAILS
 function DeckCard({ project, index, total, progress }) {
   const [flipped, setFlipped] = useState(false);
 
@@ -470,7 +269,7 @@ function DeckCard({ project, index, total, progress }) {
   const y = useTransform(
     progress,
     [Math.max(0, start - step), start, end, Math.min(1, end + step)],
-    [280, index * 8, -360, -540]
+    [290, index * 8, -370, -550]
   );
   const scale = useTransform(
     progress,
@@ -480,12 +279,12 @@ function DeckCard({ project, index, total, progress }) {
   const rotateZ = useTransform(
     progress,
     [Math.max(0, start - step), start, end],
-    [index % 2 === 0 ? 4.5 : -4.5, 0, index % 2 === 0 ? -10 : 10]
+    [index % 2 === 0 ? 4 : -4, 0, index % 2 === 0 ? -9 : 9]
   );
   const rotateX = useTransform(
     progress,
     [Math.max(0, start - step), start, end],
-    [15, 0, -16]
+    [14, 0, -15]
   );
   const opacity = useTransform(
     progress,
@@ -508,106 +307,94 @@ function DeckCard({ project, index, total, progress }) {
     >
       <motion.div
         animate={{ rotateY: flipped ? 180 : 0 }}
-        transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-        style={{ boxShadow: `0 28px 80px -18px ${project.glow}` }}
-        className="relative w-full max-w-xl h-[475px] sm:h-[500px] rounded-3xl preserve-3d"
+        transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+        className="relative w-full max-w-xl h-[470px] sm:h-[510px] rounded-3xl preserve-3d shadow-[0_30px_90px_rgba(0,0,0,0.9)]"
       >
-        {/* FRONT FACE */}
-        <div
-          style={{ background: project.bg }}
-          className="absolute inset-0 backface-hidden rounded-3xl card-glass-border p-5 sm:p-8 flex flex-col justify-between overflow-hidden"
-        >
-          <div
-            style={{ background: project.accent }}
-            className="pointer-events-none absolute -top-24 -right-24 w-60 h-60 rounded-full blur-3xl opacity-20"
-          />
+        {/* FRONT FACE: FULL-BLEED WEBSITE IMAGE + MINIMAL TITLE OVERLAY */}
+        <div className="absolute inset-0 backface-hidden rounded-3xl border border-white/20 overflow-hidden bg-[#08080a]">
+          <WebsiteScreenshot project={project} />
 
+          {/* Top Browser Pill */}
+          <div className="absolute top-4 inset-x-4 flex items-center justify-between gap-2">
+            <span
+              style={{ backgroundColor: project.accent }}
+              className="px-3 py-1 rounded-full text-[#050505] font-mono-tech text-[10px] font-bold tracking-[0.16em] uppercase"
+            >
+              {project.code}
+            </span>
+            <span className="px-3 py-1 rounded-full bg-black/75 backdrop-blur-md border border-white/15 font-mono-tech text-[10px] text-white/85 truncate max-w-[200px]">
+              {project.domain}
+            </span>
+          </div>
+
+          {/* Bottom Title + Tap to Flip Prompt */}
+          <div className="absolute bottom-0 inset-x-0 p-5 sm:p-7 flex flex-col justify-end">
+            <span
+              style={{ color: project.accent }}
+              className="font-mono-tech text-[10px] sm:text-[11px] tracking-[0.2em] uppercase mb-1"
+            >
+              {project.category}
+            </span>
+            <h3 className="font-brutal font-extrabold text-2xl sm:text-4xl uppercase text-white leading-[0.96] mb-4">
+              {project.title}
+            </h3>
+
+            <div className="pt-3.5 border-t border-white/20 flex items-center justify-between font-mono-tech text-[10px] sm:text-[11px] tracking-[0.16em] uppercase">
+              <span className="inline-flex items-center gap-1.5 text-white font-bold">
+                <RotateCw size={13} style={{ color: project.accent }} /> TAP CARD FOR DETAILS
+              </span>
+              <span className="text-white/60">{project.id} / 05</span>
+            </div>
+          </div>
+        </div>
+
+        {/* BACK FACE: FULL DESCRIPTION, TECH STACK & LIVE DEMO LINK */}
+        <div
+          style={{ transform: "rotateY(180deg)" }}
+          className="absolute inset-0 backface-hidden rounded-3xl border border-white/25 bg-[#09090c] p-6 sm:p-9 flex flex-col justify-between"
+        >
           <div className="flex items-center justify-between font-mono-tech text-[10px] sm:text-[11px] tracking-[0.2em] uppercase">
-            <span style={{ color: project.accent }}>{project.code}</span>
-            <span className="px-3 py-1 rounded-full bg-white/5 border border-white/15 text-white/80">
+            <span style={{ color: project.accent }}>PROJECT SPECIFICATION</span>
+            <span className="px-2.5 py-0.5 rounded bg-white/10 text-white/80">
               {project.year}
             </span>
           </div>
 
-          <div className="my-2">
-            <BrowserPreviewFrame project={project} />
-          </div>
-
-          <div>
-            <span
-              className="font-mono-tech text-[10px] sm:text-[11px] tracking-[0.2em] uppercase block mb-1"
-              style={{ color: project.accent }}
-            >
-              {project.category}
-            </span>
-            <h3 className="font-brutal font-extrabold text-2xl sm:text-4xl uppercase text-white leading-[0.98] mb-3">
+          <div className="my-auto py-3">
+            <h4 className="font-brutal font-extrabold text-2xl sm:text-3xl text-white uppercase leading-tight mb-3">
               {project.title}
-            </h3>
-            <div className="flex flex-wrap gap-1.5">
+            </h4>
+            <p className="text-sm sm:text-base text-white/80 leading-relaxed mb-5">
+              {project.summary}
+            </p>
+
+            <div className="flex flex-wrap gap-1.5 mb-6">
               {project.stack.map((tech) => (
                 <span
                   key={tech}
-                  className="px-2.5 py-1 rounded-md bg-black/45 border border-white/10 font-mono-tech text-[10px] text-white/80"
+                  className="px-2.5 py-1 rounded-md bg-white/[0.06] border border-white/15 font-mono-tech text-[10px] text-white/85"
                 >
                   {tech}
                 </span>
               ))}
             </div>
-          </div>
 
-          <div className="pt-3.5 border-t border-white/15 flex items-center justify-between font-mono-tech text-[10px] tracking-[0.14em] text-white/75 uppercase">
             <a
               href={project.url}
               target="_blank"
               rel="noopener noreferrer"
               onClick={(e) => e.stopPropagation()}
               style={{ backgroundColor: project.accent }}
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-[#050507] font-bold"
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-xl text-[#050505] font-mono-tech text-xs font-bold tracking-[0.15em] uppercase hover:opacity-90 transition-opacity"
             >
-              OPEN DEMO <ArrowUpRight size={13} />
-            </a>
-            <span className="inline-flex items-center gap-1.5 text-white font-semibold">
-              <RotateCw size={12} style={{ color: project.accent }} /> TAP CARD TO FLIP
-            </span>
-          </div>
-        </div>
-
-        {/* BACK FACE */}
-        <div
-          style={{
-            background: project.bg,
-            transform: "rotateY(180deg)",
-          }}
-          className="absolute inset-0 backface-hidden rounded-3xl card-glass-border p-6 sm:p-9 flex flex-col justify-between"
-        >
-          <div className="flex items-center justify-between font-mono-tech text-[10px] sm:text-[11px] tracking-[0.2em] uppercase">
-            <span style={{ color: project.accent }}>ARCHITECTURE &amp; DEMO</span>
-            <span className="text-white/60">#{project.id}</span>
-          </div>
-
-          <div className="my-auto">
-            <h4 className="font-brutal font-bold text-2xl sm:text-3xl text-white uppercase mb-3">
-              {project.title}
-            </h4>
-            <p className="text-sm sm:text-base text-white/85 leading-relaxed mb-6">
-              {project.summary}
-            </p>
-            <a
-              href={project.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={(e) => e.stopPropagation()}
-              style={{ backgroundColor: project.accent }}
-              className="inline-flex items-center gap-2 px-5 py-3 rounded-xl text-[#050507] font-mono-tech text-xs font-bold tracking-[0.14em] uppercase"
-            >
-              LAUNCH LIVE DEMO <ArrowUpRight size={15} />
+              VISIT LIVE WEBSITE <ArrowUpRight size={15} />
             </a>
           </div>
 
           <div className="pt-3.5 border-t border-white/15 flex items-center justify-between font-mono-tech text-[10px] tracking-[0.16em] text-white/60 uppercase">
-            <span>{project.domain}</span>
-            <span className="inline-flex items-center gap-1.5 text-white">
-              <RotateCw size={12} /> TAP TO RETURN
+            <span className="truncate max-w-[190px]">{project.domain}</span>
+            <span className="inline-flex items-center gap-1.5 text-white font-semibold">
+              <Eye size={13} style={{ color: project.accent }} /> TAP TO SEE PREVIEW
             </span>
           </div>
         </div>
@@ -616,23 +403,39 @@ function DeckCard({ project, index, total, progress }) {
   );
 }
 
-function ScrubWord({ word, index, total, progress }) {
-  const start = index / total;
-  const end = Math.min(1, start + 1 / total + 0.08);
-  const opacity = useTransform(progress, [start, end], [0.16, 1]);
-  const y = useTransform(progress, [start, end], [8, 0]);
+// LIQUID INK FILL LINE THAT FILLS 100% ON SCROLL
+function LiquidFillLine({ text, index, total, progress }) {
+  const step = 0.82 / total;
+  const start = index * step;
+  const end = Math.min(0.92, start + step * 1.35);
+
+  const bgSize = useTransform(progress, [start, end], ["0% 100%", "100% 100%"]);
 
   return (
-    <motion.span
-      style={{ opacity, y }}
-      className="inline-block mr-[0.24em] will-change-transform"
-    >
-      {word}
-    </motion.span>
+    <div className="relative block overflow-visible">
+      {/* Base Ghost Layer */}
+      <span className="block font-brutal font-extrabold text-[clamp(1.3rem,4.5vw,3.35rem)] uppercase leading-[1.15] text-white/15 select-none">
+        {text}
+      </span>
+      {/* Liquid Fill Layer */}
+      <motion.span
+        style={{
+          backgroundImage: "linear-gradient(90deg, #ccff00 0%, #ffffff 35%, #ffffff 100%)",
+          backgroundRepeat: "no-repeat",
+          backgroundSize: bgSize,
+          WebkitBackgroundClip: "text",
+          backgroundClip: "text",
+          color: "transparent",
+        }}
+        className="absolute inset-0 block font-brutal font-extrabold text-[clamp(1.3rem,4.5vw,3.35rem)] uppercase leading-[1.15] will-change-transform"
+      >
+        {text}
+      </motion.span>
+    </div>
   );
 }
 
-// INTERACTIVE CLI TERMINAL COMPONENT
+// INTERACTIVE CLI TERMINAL
 function InteractiveCliTerminal() {
   const [history, setHistory] = useState([
     {
@@ -665,22 +468,22 @@ function InteractiveCliTerminal() {
   }, [history]);
 
   return (
-    <div className="mt-14 rounded-3xl bg-[#09090d] border border-white/15 overflow-hidden shadow-2xl">
-      <div className="px-4 sm:px-6 py-3.5 bg-[#0f0f15] border-b border-white/10 flex flex-wrap items-center justify-between gap-2">
+    <div className="mt-14 rounded-2xl bg-[#08080a] border border-white/15 overflow-hidden">
+      <div className="px-4 sm:px-6 py-3 bg-[#101014] border-b border-white/10 flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2">
-          <span className="w-2.5 h-2.5 rounded-full bg-rose-400" />
-          <span className="w-2.5 h-2.5 rounded-full bg-amber-400" />
-          <span className="w-2.5 h-2.5 rounded-full bg-emerald-400" />
+          <span className="w-2.5 h-2.5 rounded-full bg-white/25" />
+          <span className="w-2.5 h-2.5 rounded-full bg-white/25" />
+          <span className="w-2.5 h-2.5 rounded-full bg-[#ccff00]" />
           <span className="ml-2 font-mono-tech text-[11px] text-white/60">
-            faqih@jakarta:~/profile — bash
+            faqih@jakarta:~/system — bash
           </span>
         </div>
-        <span className="font-mono-tech text-[10px] tracking-[0.16em] text-teal-300 uppercase flex items-center gap-1.5">
+        <span className="font-mono-tech text-[10px] tracking-[0.16em] text-[#ccff00] uppercase flex items-center gap-1.5">
           <Terminal size={12} /> INTERACTIVE CLI
         </span>
       </div>
 
-      <div className="px-4 sm:px-6 py-3 bg-[#0c0c12] border-b border-white/10 flex flex-wrap gap-2">
+      <div className="px-4 sm:px-6 py-3 bg-[#0b0b0f] border-b border-white/10 flex flex-wrap gap-2">
         {[
           "whoami",
           "projects",
@@ -694,7 +497,7 @@ function InteractiveCliTerminal() {
             key={cmd}
             type="button"
             onClick={() => runCommand(cmd)}
-            className="px-3 py-1.5 rounded-lg bg-white/[0.04] hover:bg-teal-300 hover:text-[#050507] border border-white/10 font-mono-tech text-[11px] text-teal-300 transition-colors inline-flex items-center gap-1.5"
+            className="px-3 py-1.5 rounded-md bg-white/[0.04] hover:bg-[#ccff00] hover:text-[#050505] border border-white/10 font-mono-tech text-[11px] text-[#ccff00] font-semibold transition-colors inline-flex items-center gap-1.5"
           >
             <Play size={10} /> {cmd}
           </button>
@@ -703,21 +506,21 @@ function InteractiveCliTerminal() {
 
       <div
         ref={scrollBoxRef}
-        className="p-4 sm:p-6 h-64 overflow-y-auto font-mono-tech text-xs sm:text-[13px] space-y-4"
+        className="p-4 sm:p-6 h-60 overflow-y-auto font-mono-tech text-xs sm:text-[13px] space-y-4"
       >
         {history.length === 0 && (
           <p className="text-white/40">
-            Terminal dibersihkan. Klik tombol perintah di atas atau ketik{" "}
-            <span className="text-teal-300">help</span>.
+            Terminal bersih. Klik perintah di atas atau ketik{" "}
+            <span className="text-[#ccff00]">help</span>.
           </p>
         )}
         {history.map((entry, idx) => (
           <div key={idx} className="space-y-1.5">
-            <div className="flex items-center gap-2 text-teal-300">
+            <div className="flex items-center gap-2 text-[#ccff00]">
               <span>faqih@jakarta:~$</span>
               <span className="text-white font-semibold">{entry.cmd}</span>
             </div>
-            <div className="pl-3 border-l border-teal-300/30 space-y-1 text-white/80">
+            <div className="pl-3 border-l border-[#ccff00]/40 space-y-1 text-white/85">
               {entry.lines.map((line, lIdx) => (
                 <p key={lIdx} className="leading-relaxed break-words">
                   {line}
@@ -733,9 +536,9 @@ function InteractiveCliTerminal() {
           e.preventDefault();
           runCommand(input);
         }}
-        className="px-4 sm:px-6 py-3 bg-[#0c0c12] border-t border-white/10 flex items-center gap-2 font-mono-tech text-xs"
+        className="px-4 sm:px-6 py-3 bg-[#0b0b0f] border-t border-white/10 flex items-center gap-2 font-mono-tech text-xs"
       >
-        <span className="text-teal-300 shrink-0">$</span>
+        <span className="text-[#ccff00] shrink-0">$</span>
         <input
           type="text"
           value={input}
@@ -745,7 +548,7 @@ function InteractiveCliTerminal() {
         />
         <button
           type="submit"
-          className="px-3 py-1 rounded bg-teal-300 text-[#050507] font-bold text-[10px] uppercase shrink-0"
+          className="px-3 py-1 rounded bg-[#ccff00] text-[#050505] font-bold text-[10px] uppercase shrink-0"
         >
           RUN
         </button>
@@ -754,34 +557,147 @@ function InteractiveCliTerminal() {
   );
 }
 
+// INTERACTIVE KINETIC LEDGER (REPLACES PLAIN COLORED CARDS)
+function KineticLedgerSection() {
+  const [openIndex, setOpenIndex] = useState(0);
+
+  return (
+    <div className="mt-20">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-8">
+        <div>
+          <span className="font-mono-tech text-[10px] sm:text-[11px] tracking-[0.22em] text-[#ccff00] uppercase block mb-1">
+            (03) VERIFIED DOSSIER &amp; TRACK RECORD
+          </span>
+          <h3 className="font-brutal font-extrabold text-2xl sm:text-4xl uppercase text-white">
+            CREDENTIALS &amp; EXPERIENCE
+          </h3>
+        </div>
+        <span className="font-mono-tech text-[10px] text-white/50 uppercase">
+          TAP ROW TO EXPAND DOSSIER
+        </span>
+      </div>
+
+      <div className="border-t border-white/15 divide-y divide-white/15">
+        {LEDGER_RECORDS.map((item, idx) => {
+          const isOpen = openIndex === idx;
+          return (
+            <motion.div
+              key={item.index}
+              initial={{ opacity: 0, y: 28, rotateX: -12 }}
+              whileInView={{ opacity: 1, y: 0, rotateX: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{
+                duration: 0.5,
+                delay: idx * 0.05,
+                ease: [0.22, 1, 0.36, 1],
+              }}
+              onClick={() => setOpenIndex(isOpen ? -1 : idx)}
+              className={`group cursor-pointer transition-colors duration-300 ${
+                isOpen ? "bg-[#ccff00] text-[#050505]" : "hover:bg-white/[0.04] text-white"
+              }`}
+            >
+              <div className="px-4 sm:px-6 py-5 sm:py-6 flex items-center justify-between gap-4">
+                <div className="flex items-baseline gap-4 sm:gap-7 min-w-0">
+                  <span
+                    className={`font-mono-tech text-xs sm:text-sm font-bold shrink-0 ${
+                      isOpen ? "text-[#050505]" : "text-[#ccff00]"
+                    }`}
+                  >
+                    /{item.index}
+                  </span>
+                  <div className="min-w-0">
+                    <span
+                      className={`font-mono-tech text-[10px] tracking-[0.18em] uppercase block mb-1 ${
+                        isOpen ? "text-[#050505]/75" : "text-white/45"
+                      }`}
+                    >
+                      {item.tag}
+                    </span>
+                    <h4 className="font-brutal font-extrabold text-lg sm:text-2xl uppercase leading-tight truncate">
+                      {item.title}
+                    </h4>
+                  </div>
+                </div>
+
+                <div className="flex items-center gap-3 shrink-0">
+                  <span
+                    className={`hidden md:inline-block px-3 py-1 rounded-full font-mono-tech text-[10px] font-bold uppercase ${
+                      isOpen
+                        ? "bg-[#050505] text-[#ccff00]"
+                        : "bg-white/10 text-white/75"
+                    }`}
+                  >
+                    {item.metric}
+                  </span>
+                  <span
+                    className={`w-8 h-8 rounded-full flex items-center justify-center border transition-transform ${
+                      isOpen
+                        ? "border-[#050505] bg-[#050505] text-[#ccff00]"
+                        : "border-white/20 text-white"
+                    }`}
+                  >
+                    {isOpen ? <Minus size={14} /> : <Plus size={14} />}
+                  </span>
+                </div>
+              </div>
+
+              <AnimatePresence initial={false}>
+                {isOpen && (
+                  <motion.div
+                    initial={{ height: 0, opacity: 0 }}
+                    animate={{ height: "auto", opacity: 1 }}
+                    exit={{ height: 0, opacity: 0 }}
+                    transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+                    className="overflow-hidden"
+                  >
+                    <div className="px-4 sm:px-6 pb-6 pt-1 sm:pl-16 border-t border-[#050505]/15">
+                      <p className="font-mono-tech text-xs font-bold uppercase tracking-[0.12em] text-[#050505]/80 mb-2">
+                        {item.org} — [{item.metric}]
+                      </p>
+                      <p className="text-sm sm:text-base font-medium text-[#050505]/90 max-w-3xl leading-relaxed">
+                        {item.desc}
+                      </p>
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </motion.div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
 export default function App() {
   const [count, setCount] = useState(0);
   const [loaded, setLoaded] = useState(false);
+  const [spot, setSpot] = useState({ x: 50, y: 45 });
   const [formData, setFormData] = useState({ name: "", email: "", message: "" });
   const [sent, setSent] = useState(false);
 
   const heroRef = useRef(null);
   const deckRef = useRef(null);
-  const manifestoRef = useRef(null);
-  const timelineRef = useRef(null);
+  const aboutRef = useRef(null);
   const footerRef = useRef(null);
 
+  // 1. 5-COLUMN ARCHITECTURAL PRELOADER
   useEffect(() => {
     document.body.style.overflow = "hidden";
     let current = 0;
     const timer = setInterval(() => {
-      current += Math.floor(Math.random() * 18) + 10;
+      current += Math.floor(Math.random() * 19) + 11;
       if (current >= 100) {
         setCount(100);
         clearInterval(timer);
         setTimeout(() => {
           setLoaded(true);
           document.body.style.overflow = "";
-        }, 260);
+        }, 280);
       } else {
         setCount(current);
       }
-    }, 38);
+    }, 36);
 
     return () => {
       clearInterval(timer);
@@ -789,16 +705,18 @@ export default function App() {
     };
   }, []);
 
+  // 2. HERO SCROLL CHOREOGRAPHY
   const { scrollYProgress: heroScroll } = useScroll({
     target: heroRef,
     offset: ["start start", "end start"],
   });
   const smoothHero = useSpring(heroScroll, { stiffness: 160, damping: 26 });
-  const topWordX = useTransform(smoothHero, [0, 1], ["0%", "-22%"]);
-  const bottomWordX = useTransform(smoothHero, [0, 1], ["0%", "22%"]);
-  const heroFade = useTransform(smoothHero, [0, 0.85], [1, 0]);
-  const heroScale = useTransform(smoothHero, [0, 1], [1, 1.12]);
+  const heroSkew = useTransform(smoothHero, [0, 1], [0, -6]);
+  const heroLeftX = useTransform(smoothHero, [0, 1], ["0%", "-18%"]);
+  const heroRightX = useTransform(smoothHero, [0, 1], ["0%", "18%"]);
+  const heroOpacity = useTransform(smoothHero, [0, 0.85], [1, 0]);
 
+  // 3. 3D CARD DECK SCROLL
   const { scrollYProgress: deckScroll } = useScroll({
     target: deckRef,
     offset: ["start start", "end end"],
@@ -809,26 +727,36 @@ export default function App() {
     mass: 0.25,
   });
 
-  const { scrollYProgress: manifestoScroll } = useScroll({
-    target: manifestoRef,
-    offset: ["start 80%", "end 40%"],
+  // 4. ABOUT LIQUID FILL PROGRESS (REACHES 100% BEFORE LEAVING VIEWPORT)
+  const { scrollYProgress: aboutScroll } = useScroll({
+    target: aboutRef,
+    offset: ["start 85%", "center 40%"],
   });
+  const smoothAbout = useSpring(aboutScroll, { stiffness: 140, damping: 24 });
 
-  const { scrollYProgress: timelineScroll } = useScroll({
-    target: timelineRef,
-    offset: ["start 75%", "end 60%"],
-  });
-  const spineScaleY = useSpring(timelineScroll, { stiffness: 140, damping: 26 });
-
+  // 5. FOOTER 3-LAYER SCULPTURE PARALLAX
   const { scrollYProgress: footerScroll } = useScroll({
     target: footerRef,
     offset: ["start end", "end end"],
   });
-  const footerX = useTransform(footerScroll, [0, 1], ["-6%", "0%"]);
+  const layer1X = useTransform(footerScroll, [0, 1], ["-8%", "0%"]);
+  const layer2X = useTransform(footerScroll, [0, 1], ["8%", "0%"]);
+  const layer3Y = useTransform(footerScroll, [0, 1], [24, 0]);
+
+  const handleHeroPointer = (e) => {
+    if (!heroRef.current) return;
+    const rect = heroRef.current.getBoundingClientRect();
+    const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+    const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+    setSpot({
+      x: ((clientX - rect.left) / rect.width) * 100,
+      y: ((clientY - rect.top) / rect.height) * 100,
+    });
+  };
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    const subject = encodeURIComponent(`Portfolio Inquiry — ${formData.name}`);
+    const subject = encodeURIComponent(`Project Inquiry — ${formData.name}`);
     const body = encodeURIComponent(
       `Nama: ${formData.name}\nEmail: ${formData.email}\n\n${formData.message}`
     );
@@ -839,58 +767,66 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#050507] text-white selection:bg-teal-300 selection:text-[#050507]">
-      {/* SPLIT-SHUTTER PRELOADER */}
+    <div className="min-h-screen bg-[#050505] text-[#f5f5f7] selection:bg-[#ccff00] selection:text-[#050505]">
+      {/* 5-COLUMN STAGGERED ARCHITECTURAL PRELOADER */}
       <AnimatePresence>
         {!loaded && (
           <motion.div
-            key="loader"
+            key="stagger-loader"
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.35 }}
-            className="fixed inset-0 z-[100] flex flex-col justify-between"
+            transition={{ duration: 0.45 }}
+            className="fixed inset-0 z-[100] pointer-events-auto flex"
           >
+            {[0, 1, 2, 3, 4].map((col) => (
+              <motion.div
+                key={col}
+                exit={{ y: col % 2 === 0 ? "-100%" : "100%" }}
+                transition={{
+                  duration: 0.72,
+                  delay: col * 0.055,
+                  ease: [0.76, 0, 0.24, 1],
+                }}
+                className="flex-1 h-full bg-[#08080a] border-r border-white/10 last:border-r-0"
+              />
+            ))}
+
+            {/* Centered Kinetic Emblem Over Columns */}
             <motion.div
-              exit={{ y: "-100%" }}
-              transition={{ duration: 0.68, ease: [0.76, 0, 0.24, 1] }}
-              className="w-full h-1/2 bg-[#030305] border-b border-white/15 px-5 pt-6 flex justify-between items-start"
+              exit={{ scale: 0.85, opacity: 0 }}
+              transition={{ duration: 0.3 }}
+              className="absolute inset-0 flex flex-col items-center justify-center px-6 text-center"
             >
-              <span className="font-mono-tech text-[10px] tracking-[0.22em] text-white/50 uppercase">
-                ACHMAD FAQIHUDDIN // 2026
+              <span className="font-mono-tech text-[10px] tracking-[0.28em] text-[#ccff00] uppercase mb-3">
+                SYSTEM CALIBRATION
               </span>
-              <span className="font-mono-tech text-[10px] tracking-[0.22em] text-teal-300">
-                BOOTING WORKSPACE
-              </span>
-            </motion.div>
-            <motion.div
-              exit={{ y: "100%" }}
-              transition={{ duration: 0.68, ease: [0.76, 0, 0.24, 1] }}
-              className="w-full h-1/2 bg-[#030305] px-5 pb-8 flex justify-between items-end"
-            >
-              <div className="w-32 sm:w-56 h-[2px] bg-white/15 overflow-hidden">
+              <div className="font-brutal font-extrabold text-5xl sm:text-8xl tracking-tighter text-white">
+                FAQIH<span className="text-[#ccff00]">.</span>
+              </div>
+              <div className="mt-5 w-48 sm:w-64 h-[2px] bg-white/15 overflow-hidden">
                 <div
                   style={{ width: `${count}%` }}
-                  className="h-full bg-teal-300 transition-all duration-75"
+                  className="h-full bg-[#ccff00] transition-all duration-75"
                 />
               </div>
-              <span className="font-brutal font-extrabold text-5xl sm:text-8xl leading-none text-white">
-                {String(count).padStart(3, "0")}%
+              <span className="mt-2.5 font-mono-tech text-xs text-white/60">
+                [{String(count).padStart(3, "0")}%]
               </span>
             </motion.div>
           </motion.div>
         )}
       </AnimatePresence>
 
-      {/* FLOATING DOCK NAVBAR */}
+      {/* FLOATING BRUTALIST CAPSULE NAVBAR */}
       <header className="fixed top-4 inset-x-0 z-50 px-3 flex justify-center pointer-events-none">
-        <nav className="pointer-events-auto flex items-center gap-4 sm:gap-7 px-4 sm:px-6 py-2.5 rounded-full bg-[#0c0c10]/85 backdrop-blur-md border border-white/15 font-mono-tech text-[10px] sm:text-[11px] tracking-[0.16em] uppercase shadow-xl">
-          <a href="#home" className="font-bold text-teal-300">
+        <nav className="pointer-events-auto flex items-center gap-4 sm:gap-7 px-5 py-2.5 rounded-full bg-[#0c0c0f]/90 backdrop-blur-md border border-white/15 font-mono-tech text-[10px] sm:text-[11px] tracking-[0.16em] uppercase shadow-2xl">
+          <a href="#home" className="font-bold text-[#ccff00]">
             FAQIH.
           </a>
           <a href="#work" className="text-white/75 hover:text-white transition-colors">
             WORK
           </a>
           <a href="#about" className="text-white/75 hover:text-white transition-colors">
-            TERMINAL
+            ABOUT
           </a>
           <a href="#contact" className="text-white/75 hover:text-white transition-colors">
             CONTACT
@@ -898,108 +834,110 @@ export default function App() {
         </nav>
       </header>
 
-      {/* 1. HERO STAGE */}
+      {/* 1. AVANT-GARDE SWISS-BRUTALIST POSTER HERO WITH INTERACTIVE SPOTLIGHT REVEAL */}
       <section
         ref={heroRef}
         id="home"
-        className="relative w-full h-[100svh] overflow-hidden studio-grid flex flex-col justify-between pt-20 pb-5"
+        onMouseMove={handleHeroPointer}
+        onTouchMove={handleHeroPointer}
+        className="relative w-full h-[100svh] overflow-hidden brutal-grid flex flex-col justify-between pt-20 pb-0"
       >
-        <HeroWireframeCanvas />
+        {/* Interactive Radial Acid-Lime Reveal Glow */}
+        <div
+          style={{
+            background: `radial-gradient(circle 260px at ${spot.x}% ${spot.y}%, rgba(204, 255, 0, 0.16), transparent 75%)`,
+          }}
+          className="pointer-events-none absolute inset-0 transition-opacity duration-300"
+        />
 
-        <div className="relative z-10 px-4 sm:px-10 flex items-center justify-between font-mono-tech text-[10px] sm:text-[11px] tracking-[0.18em] text-white/50 uppercase">
-          <span>S.T. INFORMATICS // FULLSTACK</span>
-          <span>JAKARTA, ID</span>
+        {/* Top Architectural Metadata Bar */}
+        <div className="relative z-10 px-4 sm:px-10 flex items-center justify-between font-mono-tech text-[10px] sm:text-[11px] tracking-[0.18em] text-white/55 uppercase">
+          <span>[00] ACHMAD FAQIHUDDIN, S.T.</span>
+          <span className="text-[#ccff00]">JKT // 2026</span>
         </div>
 
+        {/* Asymmetric Kinetic Poster Typography */}
         <motion.div
-          style={{ opacity: heroFade, scale: heroScale }}
-          className="relative z-10 my-auto px-4 text-center will-change-transform"
+          style={{ opacity: heroOpacity, skewY: heroSkew }}
+          className="relative z-10 my-auto px-4 sm:px-10 max-w-6xl w-full mx-auto will-change-transform"
         >
-          <motion.div
-            initial={{ opacity: 0, y: 14 }}
-            animate={loaded ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.6, delay: 0.1 }}
-            className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-teal-300/30 bg-[#050507]/80 backdrop-blur-sm font-mono-tech text-[10px] tracking-[0.2em] text-teal-300 uppercase mb-4"
-          >
-            <Sparkles size={11} /> WEB ENGINEER &amp; UI/UX DESIGNER
-          </motion.div>
+          <div className="flex flex-wrap items-center gap-2 mb-4">
+            <span className="px-3 py-1 bg-[#ccff00] text-[#050505] font-mono-tech text-[10px] font-bold tracking-[0.18em] uppercase">
+              FULL-STACK DEVELOPER
+            </span>
+            <span className="px-3 py-1 border border-white/20 text-white/80 font-mono-tech text-[10px] tracking-[0.18em] uppercase">
+              UI/UX ARCHITECT
+            </span>
+          </div>
 
           <div className="overflow-hidden">
             <motion.h1
               initial={{ y: "100%" }}
               animate={loaded ? { y: "0%" } : {}}
-              transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1], delay: 0.15 }}
-              style={{ x: topWordX }}
-              className="font-brutal font-extrabold text-[clamp(2.45rem,11.5vw,10rem)] leading-[0.9] uppercase text-white drop-shadow-[0_10px_30px_rgba(0,0,0,0.8)]"
+              transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1], delay: 0.15 }}
+              style={{ x: heroLeftX }}
+              className="font-brutal font-extrabold text-[clamp(3.2rem,14vw,11.5rem)] leading-[0.86] uppercase text-white"
             >
-              ACHMAD
+              FAQIH<span className="text-[#ccff00]">.</span>
             </motion.h1>
           </div>
 
-          <motion.div
-            initial={{ scaleX: 0, opacity: 0 }}
-            animate={loaded ? { scaleX: 1, opacity: 1 } : {}}
-            transition={{ duration: 0.7, delay: 0.28 }}
-            className="my-2.5 flex items-center justify-center gap-3 max-w-3xl mx-auto"
-          >
-            <span className="h-[1px] flex-1 bg-gradient-to-r from-transparent via-teal-300/70 to-white/30" />
-            <span className="font-mono-tech text-[9px] sm:text-[11px] tracking-[0.22em] text-white/75 uppercase">
-              NEOXS CREATIVE
-            </span>
-            <span className="h-[1px] flex-1 bg-gradient-to-l from-transparent via-teal-300/70 to-white/30" />
-          </motion.div>
-
-          <div className="overflow-hidden">
+          <div className="overflow-hidden mt-1">
             <motion.p
               initial={{ y: "100%" }}
               animate={loaded ? { y: "0%" } : {}}
-              transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1], delay: 0.22 }}
-              style={{ x: bottomWordX }}
-              className="font-brutal font-extrabold text-[clamp(1.7rem,8.1vw,7.4rem)] leading-[0.94] uppercase text-outline-hero"
+              transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1], delay: 0.24 }}
+              style={{ x: heroRightX }}
+              className="font-brutal font-extrabold text-[clamp(1.65rem,7.2vw,6.2rem)] leading-[0.94] uppercase text-stroke-white"
             >
-              FAQIHUDDIN
+              DIGITAL SYSTEMS
             </motion.p>
+          </div>
+
+          <div className="mt-7 pt-5 border-t border-white/15 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <p className="text-xs sm:text-sm text-white/70 max-w-md leading-relaxed">
+              Membangun aplikasi web full-stack, sistem operasional berbasis data, dan
+              pengalaman antarmuka modern di bawah{" "}
+              <span className="text-white font-semibold">NEOXS CREATIVE</span>.
+            </p>
+            <a
+              href="#work"
+              className="self-start sm:self-auto inline-flex items-center gap-2 px-5 py-3 bg-white text-[#050505] font-mono-tech text-[11px] font-bold tracking-[0.16em] uppercase hover:bg-[#ccff00] transition-colors"
+            >
+              EXPLORE 05 LIVE WEBSITES <ArrowUpRight size={15} />
+            </a>
           </div>
         </motion.div>
 
-        <div className="relative z-10 space-y-1.5 overflow-hidden border-y border-white/10 py-2.5 bg-[#050507]/75 backdrop-blur-sm select-none">
-          <div className="animate-marquee-fast font-mono-tech text-[10px] sm:text-xs tracking-[0.22em] text-white/75 uppercase">
+        {/* High-Contrast Brutalist Hazard Ribbon */}
+        <div className="relative z-10 bg-[#ccff00] text-[#050505] py-2.5 overflow-hidden select-none border-t border-black">
+          <div className="animate-tape font-mono-tech text-[11px] font-bold tracking-[0.2em] uppercase">
             <span className="mx-4">
               SPPG DAPUR MBG • NEOXS CREATIVE • LUMEA DEPO • FASHIONABLE • NOCTIS
-              PERFUME • FULLSTACK WEB ENGINEERING •
+              PERFUME • TAP ANY 3D CARD TO FLIP •
             </span>
             <span className="mx-4">
               SPPG DAPUR MBG • NEOXS CREATIVE • LUMEA DEPO • FASHIONABLE • NOCTIS
-              PERFUME • FULLSTACK WEB ENGINEERING •
-            </span>
-          </div>
-          <div className="animate-marquee-reverse font-mono-tech text-[10px] sm:text-xs tracking-[0.22em] text-teal-300 uppercase">
-            <span className="mx-4">
-              SCROLL DOWN TO DEAL 05 LIVE WEB DEMOS ↓ • TOUCH OR MOVE TO ROTATE
-              SPHERE • TAP CARD TO FLIP •
-            </span>
-            <span className="mx-4">
-              SCROLL DOWN TO DEAL 05 LIVE WEB DEMOS ↓ • TOUCH OR MOVE TO ROTATE
-              SPHERE • TAP CARD TO FLIP •
+              PERFUME • TAP ANY 3D CARD TO FLIP •
             </span>
           </div>
         </div>
       </section>
 
-      {/* 2. PINNED 3D INTERACTIVE CARD DECK (05 DEPLOYED WEBSITES) */}
-      <section ref={deckRef} id="work" className="relative w-full h-[430svh] bg-[#050507]">
-        <div className="sticky top-0 w-full h-[100svh] overflow-hidden studio-grid flex flex-col justify-between py-20">
+      {/* 2. PINNED 3D INTERACTIVE CARD DECK (SCREENSHOT FRONT + 3D FLIP BACK) */}
+      <section ref={deckRef} id="work" className="relative w-full h-[430svh] bg-[#050505]">
+        <div className="sticky top-0 w-full h-[100svh] overflow-hidden brutal-grid flex flex-col justify-between py-20">
           <div className="max-w-5xl w-full mx-auto px-4 sm:px-8 flex items-end justify-between">
             <div>
-              <span className="font-mono-tech text-[10px] sm:text-[11px] tracking-[0.22em] text-teal-300 uppercase block mb-1">
+              <span className="font-mono-tech text-[10px] sm:text-[11px] tracking-[0.22em] text-[#ccff00] uppercase block mb-1">
                 (01) DEPLOYED WEB ARCHIVE
               </span>
               <h2 className="font-brutal font-extrabold text-2xl sm:text-5xl uppercase text-white">
                 LIVE WEBSITES
               </h2>
             </div>
-            <span className="font-mono-tech text-[10px] sm:text-xs text-white/55 uppercase">
-              05 LIVE DEMOS
+            <span className="font-mono-tech text-[10px] sm:text-xs text-white/60 uppercase">
+              TAP CARD TO FLIP 3D
             </span>
           </div>
 
@@ -1015,110 +953,77 @@ export default function App() {
             ))}
           </div>
 
-          <div className="text-center font-mono-tech text-[10px] tracking-[0.2em] text-white/45 uppercase">
-            TAP &ldquo;OPEN DEMO&rdquo; ON ANY CARD TO VISIT WEBSITE
+          <div className="text-center font-mono-tech text-[10px] tracking-[0.2em] text-white/50 uppercase">
+            SCROLL TO CYCLE • TAP CARD TO VIEW SPECS &amp; DEMO LINK
           </div>
         </div>
       </section>
 
-      {/* 3. MANIFESTO + INTERACTIVE CLI TERMINAL + SCROLL-LINKED TIMELINE */}
+      {/* 3. ABOUT: 100% LIQUID TEXT FILL + CLI TERMINAL + INTERACTIVE KINETIC LEDGER */}
       <section
-        ref={manifestoRef}
+        ref={aboutRef}
         id="about"
-        className="relative z-20 bg-[#07070a] border-y border-white/10 py-24 sm:py-32 px-4 sm:px-10"
+        className="relative z-20 bg-[#08080a] border-y border-white/15 py-24 sm:py-32 px-4 sm:px-10"
       >
         <div className="max-w-5xl mx-auto">
-          <span className="font-mono-tech text-[10px] sm:text-[11px] tracking-[0.22em] text-teal-300 uppercase block mb-6">
-            (02) ENGINEERING &amp; SYSTEM TERMINAL
+          <span className="font-mono-tech text-[10px] sm:text-[11px] tracking-[0.22em] text-[#ccff00] uppercase block mb-6">
+            (02) ABOUT &amp; ENGINEERING DISCIPLINE
           </span>
 
-          <p className="font-brutal font-extrabold text-[clamp(1.32rem,4.6vw,3.4rem)] uppercase leading-[1.16] text-white">
-            {MANIFESTO_WORDS.map((word, idx) => (
-              <ScrubWord
+          {/* TRUE LIQUID INK FILL LINES (REACHES 100% FILL CLEANLY) */}
+          <div className="space-y-1">
+            {ABOUT_LINES.map((line, idx) => (
+              <LiquidFillLine
                 key={idx}
-                word={word}
+                text={line}
                 index={idx}
-                total={MANIFESTO_WORDS.length}
-                progress={manifestoScroll}
+                total={ABOUT_LINES.length}
+                progress={smoothAbout}
               />
             ))}
-          </p>
+          </div>
 
+          {/* INTERACTIVE CLI TERMINAL */}
           <InteractiveCliTerminal />
 
-          <div ref={timelineRef} className="mt-16 relative pl-6 sm:pl-10">
-            <div className="absolute left-1.5 sm:left-3 top-2 bottom-2 w-[2px] bg-white/10 rounded-full" />
-            <motion.div
-              style={{ scaleY: spineScaleY, transformOrigin: "top" }}
-              className="absolute left-1.5 sm:left-3 top-2 bottom-2 w-[2px] bg-gradient-to-b from-teal-300 via-cyan-300 to-purple-400 rounded-full"
-            />
-
-            <div className="space-y-5">
-              {TIMELINE_RECORDS.map((rec, idx) => {
-                const Icon = rec.icon;
-                return (
-                  <motion.div
-                    key={rec.title}
-                    initial={{ opacity: 0, x: 24 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    viewport={{ once: true, amount: 0.25 }}
-                    transition={{
-                      duration: 0.5,
-                      delay: (idx % 2) * 0.08,
-                      ease: [0.22, 1, 0.36, 1],
-                    }}
-                    className="relative p-5 sm:p-6 rounded-2xl bg-[#0c0c11] border border-white/10 hover:border-teal-300/40 transition-colors"
-                  >
-                    <span className="absolute -left-[23px] sm:-left-[33px] top-7 w-3 h-3 rounded-full bg-[#050507] border-2 border-teal-300 shadow-[0_0_12px_rgba(45,212,191,0.8)]" />
-
-                    <div className="flex flex-wrap items-center justify-between gap-2 font-mono-tech text-[10px] tracking-[0.18em] text-teal-300 mb-2.5">
-                      <span className="inline-flex items-center gap-1.5">
-                        <Icon size={13} /> {rec.type}
-                      </span>
-                      <span className="px-2.5 py-0.5 rounded-full bg-white/5 text-white/65">
-                        {rec.period}
-                      </span>
-                    </div>
-                    <h3 className="font-brutal font-bold text-lg sm:text-xl text-white mb-1">
-                      {rec.title}
-                    </h3>
-                    <p className="font-mono-tech text-xs text-white/50 mb-2.5">{rec.org}</p>
-                    <p className="text-sm text-white/75 leading-relaxed">{rec.desc}</p>
-                  </motion.div>
-                );
-              })}
-            </div>
-          </div>
+          {/* INTERACTIVE KINETIC LEDGER (REPLACES PLAIN COLORED CARDS) */}
+          <KineticLedgerSection />
         </div>
       </section>
 
-      {/* 4. CONTACT & GIANT WORDMARK FOOTER */}
+      {/* 4. CONTACT & MONUMENTAL 3-LAYER "FAQIH" TYPOGRAPHY FOOTER */}
       <footer
         id="contact"
         ref={footerRef}
-        className="relative z-20 bg-[#050507] pt-20 pb-10 px-4 sm:px-10 overflow-hidden"
+        className="relative z-20 bg-[#050505] pt-20 pb-10 px-4 sm:px-10 overflow-hidden"
       >
-        <div className="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 pb-16">
+        <div className="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 pb-20">
           <div className="lg:col-span-6">
-            <span className="font-mono-tech text-[10px] sm:text-[11px] tracking-[0.22em] text-teal-300 uppercase block mb-2">
-              (03) DIRECT CONNECTION
+            <span className="font-mono-tech text-[10px] sm:text-[11px] tracking-[0.22em] text-[#ccff00] uppercase block mb-2">
+              (04) INITIATE PROJECT
             </span>
-            <h2 className="font-brutal font-extrabold text-3xl sm:text-5xl uppercase text-white leading-[0.98] mb-7">
-              LET&apos;S BUILD YOUR NEXT SYSTEM.
+            <h2 className="font-brutal font-extrabold text-3xl sm:text-5xl uppercase text-white leading-[0.96] mb-7">
+              LET&apos;S BUILD YOUR NEXT WEB SYSTEM.
             </h2>
 
-            <div className="divide-y divide-white/10 border-y border-white/10">
+            <div className="divide-y divide-white/15 border-y border-white/15">
               {SOCIALS.map((s) => (
                 <a
                   key={s.label}
                   href={s.href}
                   target={s.href.startsWith("http") ? "_blank" : undefined}
                   rel={s.href.startsWith("http") ? "noopener noreferrer" : undefined}
-                  className="py-3.5 flex items-center justify-between hover:px-2.5 hover:bg-white/[0.02] transition-all"
+                  className="py-3.5 flex items-center justify-between hover:px-2.5 hover:bg-[#ccff00] hover:text-[#050505] transition-all group"
                 >
-                  <span className="font-mono-tech text-[11px] text-white/45">{s.label}</span>
-                  <span className="inline-flex items-center gap-1.5 text-sm text-white">
-                    {s.value} <ArrowUpRight size={14} className="text-teal-300" />
+                  <span className="font-mono-tech text-[11px] text-white/50 group-hover:text-[#050505]/75">
+                    {s.label}
+                  </span>
+                  <span className="inline-flex items-center gap-1.5 text-sm font-medium">
+                    {s.value}{" "}
+                    <ArrowUpRight
+                      size={14}
+                      className="text-[#ccff00] group-hover:text-[#050505]"
+                    />
                   </span>
                 </a>
               ))}
@@ -1128,10 +1033,10 @@ export default function App() {
           <div className="lg:col-span-6 flex flex-col justify-end">
             <form
               onSubmit={handleSubmit}
-              className="p-6 rounded-2xl bg-[#0c0c11] border border-white/15 space-y-3.5 shadow-2xl"
+              className="p-6 rounded-2xl bg-[#0c0c10] border border-white/15 space-y-3.5"
             >
-              <span className="font-mono-tech text-[11px] tracking-[0.18em] text-white/55 uppercase block">
-                SEND BRIEF
+              <span className="font-mono-tech text-[11px] tracking-[0.18em] text-[#ccff00] uppercase block">
+                DIRECT DISPATCH
               </span>
               <input
                 type="text"
@@ -1139,7 +1044,7 @@ export default function App() {
                 placeholder="Nama / Perusahaan"
                 value={formData.name}
                 onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                className="w-full px-4 py-3 rounded-xl bg-[#050507] border border-white/15 text-sm text-white focus:outline-none focus:border-teal-300"
+                className="w-full px-4 py-3 rounded-xl bg-[#050505] border border-white/15 text-sm text-white focus:outline-none focus:border-[#ccff00]"
               />
               <input
                 type="email"
@@ -1147,25 +1052,25 @@ export default function App() {
                 placeholder="Email Anda"
                 value={formData.email}
                 onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                className="w-full px-4 py-3 rounded-xl bg-[#050507] border border-white/15 text-sm text-white focus:outline-none focus:border-teal-300"
+                className="w-full px-4 py-3 rounded-xl bg-[#050505] border border-white/15 text-sm text-white focus:outline-none focus:border-[#ccff00]"
               />
               <textarea
                 rows="3"
                 required
-                placeholder="Detail proyek, website, desain, atau kolaborasi..."
+                placeholder="Detail proyek website, UI/UX, atau kolaborasi..."
                 value={formData.message}
                 onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                className="w-full px-4 py-3 rounded-xl bg-[#050507] border border-white/15 text-sm text-white focus:outline-none focus:border-teal-300"
+                className="w-full px-4 py-3 rounded-xl bg-[#050505] border border-white/15 text-sm text-white focus:outline-none focus:border-[#ccff00]"
               />
               <motion.button
                 whileTap={{ scale: 0.98 }}
                 type="submit"
-                className="w-full py-3.5 rounded-xl bg-teal-300 text-[#050507] font-mono-tech text-xs font-bold tracking-[0.16em] uppercase hover:bg-teal-200 transition-colors"
+                className="w-full py-3.5 rounded-xl bg-[#ccff00] text-[#050505] font-mono-tech text-xs font-bold tracking-[0.16em] uppercase hover:opacity-90 transition-opacity"
               >
-                DISPATCH MESSAGE
+                SEND INQUIRY
               </motion.button>
               {sent && (
-                <p className="flex items-center gap-2 font-mono-tech text-xs text-teal-300">
+                <p className="flex items-center gap-2 font-mono-tech text-xs text-[#ccff00]">
                   <Check size={14} /> Membuka aplikasi email...
                 </p>
               )}
@@ -1173,15 +1078,38 @@ export default function App() {
           </div>
         </div>
 
-        <div className="max-w-5xl mx-auto pt-8 border-t border-white/10 overflow-hidden select-none">
-          <motion.div
-            style={{ x: footerX }}
-            className="font-brutal font-extrabold text-[clamp(2rem,10.5vw,7.5rem)] leading-[0.88] uppercase whitespace-nowrap text-white/90 will-change-transform"
-          >
-            FAQIHUDDIN
-          </motion.div>
-          <div className="mt-6 flex flex-col sm:flex-row items-center justify-between gap-2 font-mono-tech text-[10px] tracking-[0.18em] text-white/45 uppercase">
-            <span>ACHMAD FAQIHUDDIN</span>
+        {/* MONUMENTAL 3-LAYER KINETIC "FAQIH" TYPOGRAPHIC SCULPTURE */}
+        <div className="max-w-5xl mx-auto pt-10 border-t border-white/15 overflow-hidden select-none">
+          <div className="relative py-2 flex flex-col items-center justify-center">
+            {/* Layer 1: Lime Wireframe Stroke (Shifts Left) */}
+            <motion.div
+              style={{ x: layer1X }}
+              aria-hidden="true"
+              className="font-brutal font-extrabold text-[clamp(4.8rem,23vw,18rem)] leading-[0.82] uppercase text-stroke-lime opacity-45 will-change-transform"
+            >
+              FAQIH
+            </motion.div>
+
+            {/* Layer 2: Solid Stark White Core (Overlapping Center) */}
+            <motion.div
+              style={{ y: layer3Y }}
+              className="-mt-[0.58em] font-brutal font-extrabold text-[clamp(4.8rem,23vw,18rem)] leading-[0.82] uppercase text-white will-change-transform"
+            >
+              FAQIH<span className="text-[#ccff00]">.</span>
+            </motion.div>
+
+            {/* Layer 3: White Outline Echo (Shifts Right) */}
+            <motion.div
+              style={{ x: layer2X }}
+              aria-hidden="true"
+              className="-mt-[0.56em] font-brutal font-extrabold text-[clamp(4.8rem,23vw,18rem)] leading-[0.82] uppercase text-stroke-white opacity-30 will-change-transform"
+            >
+              FAQIH
+            </motion.div>
+          </div>
+
+          <div className="mt-8 flex flex-col sm:flex-row items-center justify-between gap-2 font-mono-tech text-[10px] tracking-[0.18em] text-white/50 uppercase">
+            <span>ACHMAD FAQIHUDDIN • NEOXS CREATIVE</span>
             <span>JAKARTA, ID — ©2026</span>
           </div>
         </div>
