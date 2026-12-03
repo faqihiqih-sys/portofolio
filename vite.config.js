@@ -1,4 +1,4 @@
-import { defineConfig } from "vite";
+Import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 
 export default defineConfig({
