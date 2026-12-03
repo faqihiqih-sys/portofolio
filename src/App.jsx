@@ -17,6 +17,8 @@ import {
   Zap,
   Copy,
   ChevronDown,
+  Layers,
+  Cpu,
 } from "lucide-react";
 
 const BASE_PATH = import.meta.env.BASE_URL || "/";
@@ -97,6 +99,24 @@ const ABOUT_LINES = [
   "ESTETIKA DIGITAL BERKARAKTER.",
 ];
 
+const CORE_PILLARS = [
+  {
+    tag: "01 / FULL-STACK",
+    title: "Web Apps & Databases",
+    detail: "PHP, MySQL, React, TypeScript, Express.js, Supabase",
+  },
+  {
+    tag: "02 / DATA & OPS",
+    title: "Structured Reporting",
+    detail: "MOS Excel 2016 Certified, Operational Admin & Workflows",
+  },
+  {
+    tag: "03 / VISUAL UI",
+    title: "Editorial & Brand Craft",
+    detail: "UI/UX Architecture, NEOXS CREATIVE & FQH Studio",
+  },
+];
+
 const CLI_RESPONSES = {
   help: [
     "Available commands:",
@@ -144,6 +164,77 @@ const CLI_RESPONSES = {
     "GITHUB   : https://github.com/faqihiqih-sys",
     "STUDIO   : https://neoxscreative.netlify.app/",
   ],
+};
+
+const INSPECTOR_PRESETS = {
+  whoami: {
+    badge: "IDENTITY NODE",
+    heading: "Achmad Faqihuddin, S.T.",
+    sub: "S1 Teknik Informatika UHAMKA • Jakarta",
+    points: [
+      "Full-stack web developer & UI/UX designer",
+      "Founder / operator NEOXS CREATIVE & FQH Studio",
+      "Berpengalaman di sistem informasi & administrasi operasional",
+    ],
+  },
+  projects: {
+    badge: "LIVE DEPLOYMENTS",
+    heading: "5 Production Web Demos",
+    sub: "SPPG Dapur MBG • NEOXS • Lumea • Fashionable • Noctis",
+    points: [
+      "dapurbabali-demo.42web.io (PHP & MySQL + Excel/PDF)",
+      "neoxscreative.netlify.app & lumea-depo.netlify.app",
+      "fashionable-alpha.vercel.app & noctis-perfume-pi.vercel.app",
+    ],
+  },
+  skills: {
+    badge: "TECH & DATA STACK",
+    heading: "Engineering & Design Stack",
+    sub: "Web, Backend, Database & Office Automation",
+    points: [
+      "PHP, MySQL, JavaScript, React, TypeScript, Express.js, Supabase",
+      "Figma, Tailwind CSS, Adobe Photoshop, Canva, Git/GitHub",
+      "Microsoft Excel (MOS Certified), Word, PowerPoint",
+    ],
+  },
+  certifications: {
+    badge: "VERIFIED CREDENTIALS",
+    heading: "MOS Excel 2016 & ITP TOEFL 630",
+    sub: "Certiport Official & Centre of Language Improvement",
+    points: [
+      "Microsoft Office Specialist — Excel® 2016",
+      "ITP TOEFL® Prediction Score 630 (L:63 | S:60 | R:66)",
+    ],
+  },
+  experience: {
+    badge: "FIELD & INSTITUTIONAL LOG",
+    heading: "Operational & IT Track Record",
+    sub: "Dapur MBG Kayu Putih • PT Maersk • MTs Imadun Najah • BPTI",
+    points: [
+      "Administrasi SPPG Kayu Putih (2026) & Picker PT Maersk (2026)",
+      "Staf Tata Usaha MTs Imadun Najah (2022–2025)",
+      "MBKM IT Support BPTI UHAMKA (2021–2022)",
+    ],
+  },
+  contact: {
+    badge: "DIRECT CHANNELS",
+    heading: "Fast Response & Studio Links",
+    sub: "Jakarta, Indonesia",
+    points: [
+      "WA: +62 859-3041-1943 | Telp: 0896-0912-9926",
+      "Email: faqihiqih@gmail.com",
+      "GitHub: github.com/faqihiqih-sys",
+    ],
+  },
+  help: {
+    badge: "CLI COMMAND INDEX",
+    heading: "Interactive Shell Commands",
+    sub: "Klik tombol perintah atau ketik manual",
+    points: [
+      "Gunakan whoami, projects, skills, certifications, experience, contact",
+      "Ketik clear untuk mengosongkan log terminal",
+    ],
+  },
 };
 
 const DOSSIER_ITEMS = [
@@ -447,7 +538,6 @@ function WebsiteScreenshot({ project }) {
   );
 }
 
-// WORK 3D CARD DECK (KEPT AS ACCEPTED)
 function DeckCard({ project, index, total, progress }) {
   const [flipped, setFlipped] = useState(false);
   const [isInteractable, setIsInteractable] = useState(index === 0);
@@ -633,32 +723,41 @@ function DeckCard({ project, index, total, progress }) {
   );
 }
 
-// CLIP-PATH REVEAL ABOUT LINE (NO FADE, NO TILT/ZOOM)
-function ClipRevealAboutLine({ text, index, total, progress }) {
-  const step = 0.85 / total;
-  const start = index * step;
-  const end = Math.min(0.95, start + step * 1.25);
-
-  const revealVal = useTransform(progress, [start, end], [100, 0]);
-  const clipPath = useTransform(revealVal, (v) => `inset(0 0 ${v}% 0)`);
+// STAGGERED WORD-MASK SCROLL LINE (NOT SIMPLE BLOCK FADE OR TILT)
+function StaggeredWordAboutLine({ line, lineIdx, totalLines, progress }) {
+  const words = line.split(" ");
+  const lineStart = (lineIdx / totalLines) * 0.72;
+  const lineSpan = 0.28;
 
   return (
-    <div className="relative block overflow-hidden">
-      <span className="block font-brutal font-extrabold text-[clamp(1.2rem,4.3vw,3.2rem)] uppercase leading-[1.15] text-white/15 select-none">
-        {text}
-      </span>
-      <motion.span
-        style={{ clipPath }}
-        className="absolute inset-0 block font-brutal font-extrabold text-[clamp(1.2rem,4.3vw,3.2rem)] uppercase leading-[1.15] chrome-text will-change-[clip-path]"
-      >
-        {text}
-      </motion.span>
+    <div className="flex flex-wrap gap-x-2.5 sm:gap-x-3.5 gap-y-1">
+      {words.map((word, wIdx) => {
+        const wStart = lineStart + (wIdx / words.length) * lineSpan;
+        const wEnd = Math.min(0.98, wStart + lineSpan * 0.65);
+        const maskTop = useTransform(progress, [wStart, wEnd], [100, 0]);
+        const clipPath = useTransform(maskTop, (v) => `inset(${v}% 0 0 0)`);
+
+        return (
+          <span key={wIdx} className="relative inline-block">
+            <span className="font-brutal font-extrabold text-[clamp(1.25rem,4.4vw,3.1rem)] uppercase leading-[1.12] text-white/15 select-none">
+              {word}
+            </span>
+            <motion.span
+              style={{ clipPath }}
+              className="absolute inset-0 font-brutal font-extrabold text-[clamp(1.25rem,4.4vw,3.1rem)] uppercase leading-[1.12] chrome-text will-change-[clip-path]"
+            >
+              {word}
+            </motion.span>
+          </span>
+        );
+      })}
     </div>
   );
 }
 
-// INTERACTIVE CLI WITH CLIP-UNFOLD REVEAL (NO FADE/TILT)
-function InteractiveCliTerminal({ scrollProgress }) {
+// DUAL-PANE CLI + LIVE STRUCTURED INSPECTOR (NON-FLAT)
+function InteractiveCliAndInspector({ scrollProgress }) {
+  const [activeTopic, setActiveTopic] = useState("whoami");
   const [history, setHistory] = useState([
     {
       cmd: "whoami",
@@ -668,8 +767,8 @@ function InteractiveCliTerminal({ scrollProgress }) {
   const [input, setInput] = useState("");
   const scrollBoxRef = useRef(null);
 
-  const cliReveal = useTransform(scrollProgress, [0.15, 0.5], [100, 0]);
-  const cliClip = useTransform(cliReveal, (v) => `inset(${v}% 0 0 0)`);
+  const panelReveal = useTransform(scrollProgress, [0.15, 0.55], [100, 0]);
+  const panelClip = useTransform(panelReveal, (v) => `inset(0 ${v}% 0 0)`);
 
   const runCommand = (rawCmd) => {
     const clean = rawCmd.trim().toLowerCase();
@@ -679,8 +778,11 @@ function InteractiveCliTerminal({ scrollProgress }) {
       setInput("");
       return;
     }
+    if (INSPECTOR_PRESETS[clean]) {
+      setActiveTopic(clean);
+    }
     const output = CLI_RESPONSES[clean] || [
-      `Command not found: '${clean}'. Ketik 'help' atau klik tombol perintah di atas.`,
+      `Command not found: '${clean}'. Ketik 'help' atau klik tombol perintah.`,
     ];
     setHistory((prev) => [...prev, { cmd: clean, lines: output }]);
     setInput("");
@@ -692,100 +794,151 @@ function InteractiveCliTerminal({ scrollProgress }) {
     }
   }, [history]);
 
+  const inspectorData = INSPECTOR_PRESETS[activeTopic] || INSPECTOR_PRESETS.whoami;
+
   return (
     <motion.div
-      style={{ clipPath: cliClip }}
-      className="mt-14 chrome-bevel border border-white/20 overflow-hidden will-change-[clip-path]"
+      style={{ clipPath: panelClip }}
+      className="mt-14 grid grid-cols-1 lg:grid-cols-12 gap-5 will-change-[clip-path]"
     >
-      <div className="px-4 sm:px-6 py-3 bg-white/[0.03] border-b border-white/10 flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-2">
-          <span className="w-2.5 h-2.5 bg-white/30 rotate-45" />
-          <span className="w-2.5 h-2.5 bg-white/60 rotate-45" />
-          <span className="w-2.5 h-2.5 bg-white rotate-45" />
-          <span className="ml-2 font-mono-tech text-[11px] text-white/60">
-            faqih@jakarta:~/system — bash
-          </span>
-        </div>
-        <span className="font-mono-tech text-[10px] tracking-[0.16em] text-slate-300 uppercase flex items-center gap-1.5">
-          <Terminal size={12} /> INTERACTIVE CLI
-        </span>
-      </div>
-
-      <div className="px-4 sm:px-6 py-3 bg-[#07080b] border-b border-white/10 flex flex-wrap gap-2">
-        {[
-          "whoami",
-          "projects",
-          "skills",
-          "certifications",
-          "experience",
-          "contact",
-          "clear",
-        ].map((cmd) => (
-          <button
-            key={cmd}
-            type="button"
-            onClick={() => runCommand(cmd)}
-            className="px-3 py-1.5 bg-white/[0.04] hover:bg-white hover:text-[#050507] border border-white/15 font-mono-tech text-[11px] text-slate-200 font-semibold transition-colors inline-flex items-center gap-1.5"
-          >
-            <Play size={10} /> {cmd}
-          </button>
-        ))}
-      </div>
-
-      <div
-        ref={scrollBoxRef}
-        className="p-4 sm:p-6 h-60 overflow-y-auto font-mono-tech text-xs sm:text-[13px] space-y-4"
-      >
-        {history.length === 0 && (
-          <p className="text-white/40">
-            Terminal bersih. Klik perintah di atas atau ketik{" "}
-            <span className="text-white">help</span>.
-          </p>
-        )}
-        {history.map((entry, idx) => (
-          <div key={idx} className="space-y-1.5">
-            <div className="flex items-center gap-2 text-slate-300">
-              <span>faqih@jakarta:~$</span>
-              <span className="text-white font-semibold">{entry.cmd}</span>
+      {/* Left / Main Shell Pane */}
+      <div className="lg:col-span-7 chrome-bevel border border-white/20 overflow-hidden flex flex-col justify-between">
+        <div>
+          <div className="px-4 sm:px-5 py-3 bg-white/[0.03] border-b border-white/10 flex items-center justify-between gap-2">
+            <div className="flex items-center gap-2">
+              <span className="w-2.5 h-2.5 bg-white rotate-45" />
+              <span className="font-mono-tech text-[11px] text-white/75">
+                faqih@jakarta:~/core-shell
+              </span>
             </div>
-            <div className="pl-3 border-l border-white/30 space-y-1 text-white/85">
-              {entry.lines.map((line, lIdx) => (
-                <p key={lIdx} className="leading-relaxed break-words">
-                  {line}
-                </p>
-              ))}
-            </div>
+            <span className="font-mono-tech text-[10px] tracking-[0.16em] text-slate-300 uppercase inline-flex items-center gap-1">
+              <Terminal size={12} /> SHELL
+            </span>
           </div>
-        ))}
+
+          <div className="px-4 sm:px-5 py-2.5 bg-[#07080b] border-b border-white/10 flex flex-wrap gap-1.5">
+            {[
+              "whoami",
+              "projects",
+              "skills",
+              "certifications",
+              "experience",
+              "contact",
+              "clear",
+            ].map((cmd) => {
+              const isSelected = activeTopic === cmd;
+              return (
+                <button
+                  key={cmd}
+                  type="button"
+                  onClick={() => runCommand(cmd)}
+                  className={`px-2.5 py-1 border font-mono-tech text-[10.5px] font-semibold transition-colors inline-flex items-center gap-1 ${
+                    isSelected
+                      ? "bg-white text-[#050507] border-white"
+                      : "bg-white/[0.04] text-slate-200 border-white/15 hover:border-white/40"
+                  }`}
+                >
+                  <Play size={9} /> {cmd}
+                </button>
+              );
+            })}
+          </div>
+
+          <div
+            ref={scrollBoxRef}
+            className="p-4 sm:p-5 h-52 overflow-y-auto font-mono-tech text-xs space-y-3.5"
+          >
+            {history.length === 0 && (
+              <p className="text-white/40">
+                Log dibersihkan. Pilih perintah di atas atau ketik{" "}
+                <span className="text-white">help</span>.
+              </p>
+            )}
+            {history.map((entry, idx) => (
+              <div key={idx} className="space-y-1">
+                <div className="flex items-center gap-2 text-slate-300">
+                  <span>$</span>
+                  <span className="text-white font-bold">{entry.cmd}</span>
+                </div>
+                <div className="pl-3 border-l border-white/25 space-y-0.5 text-white/80">
+                  {entry.lines.map((line, lIdx) => (
+                    <p key={lIdx} className="leading-relaxed break-words">
+                      {line}
+                    </p>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <form
+          onSubmit={(e) => {
+            e.preventDefault();
+            runCommand(input);
+          }}
+          className="px-4 sm:px-5 py-3 bg-[#07080b] border-t border-white/10 flex items-center gap-2 font-mono-tech text-xs"
+        >
+          <span className="text-white shrink-0">✦</span>
+          <input
+            type="text"
+            value={input}
+            onChange={(e) => setInput(e.target.value)}
+            placeholder="Ketik perintah lalu tekan RUN..."
+            className="w-full bg-transparent text-white focus:outline-none placeholder:text-white/30"
+          />
+          <button
+            type="submit"
+            className="px-3 py-1 bg-white text-[#050507] font-bold text-[10px] uppercase shrink-0"
+          >
+            RUN
+          </button>
+        </form>
       </div>
 
-      <form
-        onSubmit={(e) => {
-          e.preventDefault();
-          runCommand(input);
-        }}
-        className="px-4 sm:px-6 py-3 bg-[#07080b] border-t border-white/10 flex items-center gap-2 font-mono-tech text-xs"
-      >
-        <span className="text-white shrink-0">✦</span>
-        <input
-          type="text"
-          value={input}
-          onChange={(e) => setInput(e.target.value)}
-          placeholder="Ketik perintah (help, projects, skills)..."
-          className="w-full bg-transparent text-white focus:outline-none placeholder:text-white/30"
-        />
-        <button
-          type="submit"
-          className="px-3 py-1 bg-white text-[#050507] font-bold text-[10px] uppercase shrink-0"
-        >
-          RUN
-        </button>
-      </form>
+      {/* Right / Live Inspector Card (Synced With Active Command) */}
+      <div className="lg:col-span-5 bg-[#090b10] border border-white/20 p-5 sm:p-6 flex flex-col justify-between">
+        <div>
+          <div className="flex items-center justify-between gap-2 pb-3 border-b border-white/15">
+            <span className="px-2.5 py-0.5 bg-white text-[#050507] font-mono-tech text-[9.5px] font-bold uppercase">
+              {inspectorData.badge}
+            </span>
+            <span className="font-mono-tech text-[10px] text-slate-400 uppercase inline-flex items-center gap-1">
+              <Cpu size={11} /> {activeTopic}
+            </span>
+          </div>
+
+          <h4 className="font-brutal font-extrabold text-xl sm:text-2xl uppercase text-white mt-4 leading-tight">
+            {inspectorData.heading}
+          </h4>
+          <p className="font-mono-tech text-[11px] text-slate-300 mt-1">
+            {inspectorData.sub}
+          </p>
+
+          <ul className="mt-4 space-y-2.5 text-xs sm:text-sm text-white/80">
+            {inspectorData.points.map((pt, i) => (
+              <li
+                key={i}
+                className="pl-3 border-l-2 border-white/40 leading-relaxed"
+              >
+                {pt}
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="pt-4 mt-6 border-t border-white/10 flex items-center justify-between font-mono-tech text-[10px] text-white/50 uppercase">
+          <span className="inline-flex items-center gap-1">
+            <Layers size={11} /> NEOXS CREATIVE
+          </span>
+          <span>SYNCED WITH SHELL</span>
+        </div>
+      </div>
     </motion.div>
   );
 }
 
-// EXPANDABLE INDEX ROWS WITH SHARED LAYOUTID (NO BOX STACK, NO FADE/TILT)
+// EXPANDABLE INDEX ROWS WITH SHARED LAYOUTID
 function ExpandableDossierList() {
   const [openIndex, setOpenIndex] = useState("01");
 
@@ -1105,7 +1258,6 @@ export default function App() {
     };
   }, []);
 
-  // HERO CLIP-CURTAIN ON SCROLL (NO FADE, NO ZOOM/TILT)
   const { scrollYProgress: heroScroll } = useScroll({
     target: heroRef,
     offset: ["start start", "end start"],
@@ -1148,7 +1300,6 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-[#050507] text-[#f4f4f6] selection:bg-white selection:text-[#050507]">
-      {/* PRELOADER STARFIELD + LOGO + CLIP-UP CURTAIN EXIT */}
       <AnimatePresence>
         {!loaded && (
           <motion.div
@@ -1176,7 +1327,6 @@ export default function App() {
         )}
       </AnimatePresence>
 
-      {/* FLOATING CAPSULE NAVBAR */}
       <header className="fixed top-4 inset-x-0 z-50 px-3 flex justify-center pointer-events-none">
         <nav
           className={`pointer-events-auto flex items-center gap-4 sm:gap-7 px-5 py-2.5 rounded-full backdrop-blur-md border font-mono-tech text-[10px] sm:text-[11px] tracking-[0.16em] uppercase transition-all duration-300 ${
@@ -1203,7 +1353,6 @@ export default function App() {
         </nav>
       </header>
 
-      {/* 1. HERO WITH CLIP-CURTAIN SCROLL */}
       <section
         ref={heroRef}
         id="home"
@@ -1293,7 +1442,6 @@ export default function App() {
         </div>
       </section>
 
-      {/* 2. PINNED 3D INTERACTIVE CARD DECK */}
       <section ref={deckRef} id="work" className="relative w-full h-[430svh] bg-[#050507]">
         <div className="sticky top-0 w-full h-[100svh] overflow-hidden obsidian-mesh flex flex-col justify-between py-20">
           <div className="max-w-5xl w-full mx-auto px-4 sm:px-8 flex items-end justify-between">
@@ -1328,7 +1476,6 @@ export default function App() {
         </div>
       </section>
 
-      {/* 3. ABOUT + CLI + EXPANDABLE DOSSIER INDEX */}
       <section
         ref={aboutRef}
         id="about"
@@ -1339,25 +1486,43 @@ export default function App() {
             (02) ABOUT &amp; ENGINEERING DISCIPLINE
           </span>
 
-          <div className="space-y-1">
+          <div className="space-y-2">
             {ABOUT_LINES.map((line, idx) => (
-              <ClipRevealAboutLine
+              <StaggeredWordAboutLine
                 key={idx}
-                text={line}
-                index={idx}
-                total={ABOUT_LINES.length}
+                line={line}
+                lineIdx={idx}
+                totalLines={ABOUT_LINES.length}
                 progress={smoothAbout}
               />
             ))}
           </div>
 
-          <InteractiveCliTerminal scrollProgress={smoothAbout} />
+          <div className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-3">
+            {CORE_PILLARS.map((pillar) => (
+              <div
+                key={pillar.tag}
+                className="px-4 py-3.5 bg-[#090b10] border-l-2 border-white/50 flex flex-col justify-between"
+              >
+                <span className="font-mono-tech text-[10px] text-slate-400 uppercase">
+                  {pillar.tag}
+                </span>
+                <p className="font-brutal font-bold text-base uppercase text-white mt-1">
+                  {pillar.title}
+                </p>
+                <p className="font-mono-tech text-[11px] text-white/65 mt-1 leading-snug">
+                  {pillar.detail}
+                </p>
+              </div>
+            ))}
+          </div>
+
+          <InteractiveCliAndInspector scrollProgress={smoothAbout} />
 
           <ExpandableDossierList />
         </div>
       </section>
 
-      {/* 4. EDITORIAL CONTACT & SHARP-METAL GLITCH FOOTER */}
       <footer
         id="contact"
         className="relative z-20 bg-[#050507] pt-20 pb-10 px-4 sm:px-10 overflow-hidden"
