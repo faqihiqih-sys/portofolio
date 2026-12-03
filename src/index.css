@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap");
 
 @tailwind base;
 @tailwind components;
@@ -9,52 +9,43 @@
     color-scheme: dark;
   }
 
-  html {
-    max-width: 100%;
-    overflow-x: clip;
-    background-color: #0e0e10;
-    color: #ffffff;
-    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  }
-
+  html,
   body,
   #root {
     max-width: 100%;
     overflow-x: clip;
-    background-color: #0e0e10 !important;
-    color: #ffffff;
+    background-color: #08080a !important;
+    color: #f4f4f5;
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
     -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
   }
 }
 
-.font-display {
-  font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+.font-brutal {
+  font-family: "Syne", sans-serif;
   letter-spacing: -0.04em;
 }
 
-.font-mono-editorial {
-  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+.font-mono-tech {
+  font-family: "JetBrains Mono", monospace;
 }
 
-.hero-editorial-grid {
-  background-color: #141417;
-  background-image:
-    radial-gradient(ellipse 75% 60% at 50% 45%, #232329 0%, #141417 68%, #0e0e10 100%),
-    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
-  background-size: 100% 100%, 72px 72px, 72px 72px;
+.noise-overlay {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 0);
+  background-size: 28px 28px;
+}
+
+.text-outline {
+  color: transparent;
+  -webkit-text-stroke: 1.25px rgba(255, 255, 255, 0.78);
 }
 
 ::-webkit-scrollbar {
-  width: 5px;
+  width: 4px;
 }
-
 ::-webkit-scrollbar-track {
-  background: #0e0e10;
+  background: #08080a;
 }
-
 ::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.2);
-  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.25);
 }

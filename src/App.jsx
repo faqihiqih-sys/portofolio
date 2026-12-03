@@ -1,708 +1,549 @@
 import React, { useState, useEffect, useRef } from "react";
 import {
   motion,
+  AnimatePresence,
   useScroll,
   useTransform,
   useSpring,
-  useMotionTemplate,
 } from "framer-motion";
 import { ArrowUpRight, Check } from "lucide-react";
 
 const PROJECTS = [
   {
     id: "01",
-    title: "SPPG Dapur MBG",
-    category: "OPERATIONAL SYSTEM",
-    stack: "PHP • MySQL • Analytics",
+    title: "SPPG DAPUR MBG",
+    role: "OPERATIONAL SYSTEM • PHP / MYSQL",
     year: "2026",
-    accent: "#5eead4",
-    bg: "linear-gradient(135deg, #132a29 0%, #0d1918 100%)",
+    desc: "Sistem manajemen operasional dapur skala besar dengan dashboard analitik real-time dan ekspor laporan terformat.",
+    accent: "#2dd4bf",
+    surface: "radial-gradient(circle at 80% 20%, #134e4a 0%, #091514 70%)",
   },
   {
     id: "02",
-    title: "NeoXS Creative",
-    category: "STUDIO & WEB DIRECTION",
-    stack: "React • Editorial UI",
+    title: "NEOXS CREATIVE",
+    role: "STUDIO & BRAND ARCHITECTURE",
     year: "2026",
+    desc: "Identitas visual, arahan kreatif digital, dan sistem antarmuka web modern untuk agensi kreatif independen.",
     accent: "#f472b6",
-    bg: "linear-gradient(135deg, #2d1424 0%, #160c13 100%)",
+    surface: "radial-gradient(circle at 20% 80%, #50173a 0%, #12080e 70%)",
   },
   {
     id: "03",
-    title: "LUMEA Depot",
-    category: "MARITIME LOGISTICS",
-    stack: "Fullstack Web • Tracking",
+    title: "LUMEA DEPOT",
+    role: "MARITIME CONTAINER LOGISTICS",
     year: "2025",
-    accent: "#e2ddd0",
-    bg: "linear-gradient(135deg, #282621 0%, #141311 100%)",
+    desc: "Platform logistik depo kontainer maritim dengan animasi scroll sinematik dan pelacakan inventaris terpadu.",
+    accent: "#fbbf24",
+    surface: "radial-gradient(circle at 80% 70%, #452c0c 0%, #120d06 70%)",
   },
   {
     id: "04",
-    title: "Fashionable",
-    category: "APPAREL STOREFRONT",
-    stack: "E-Commerce • UMKM",
-    year: "2025",
-    accent: "#fb7185",
-    bg: "linear-gradient(135deg, #311218 0%, #170a0d 100%)",
+    title: "NOCTIS PERFUME",
+    role: "INTERACTIVE LUXURY EXPERIENCE",
+    year: "2026",
+    desc: "Eksplorasi produk parfum mewah berbasis web interaktif dengan koreografi scroll presisi dan atmosfer gelap.",
+    accent: "#a78bfa",
+    surface: "radial-gradient(circle at 30% 20%, #2e1d59 0%, #0c0914 70%)",
   },
   {
     id: "05",
-    title: "Noctis Perfume",
-    category: "INTERACTIVE LUXURY",
-    stack: "Three.js • Motion UI",
+    title: "FQH STUDIO",
+    role: "3D STREETWEAR & ARCHIVE",
     year: "2026",
-    accent: "#fbbf24",
-    bg: "linear-gradient(135deg, #2b2010 0%, #151009 100%)",
-  },
-  {
-    id: "06",
-    title: "FQH Studio",
-    category: "STREETWEAR ARCHIVE",
-    stack: "3D Rack • Vite • Brand",
-    year: "2026",
-    accent: "#93c5fd",
-    bg: "linear-gradient(135deg, #162033 0%, #0c111b 100%)",
+    desc: "Etalase streetwear interaktif dengan rak pakaian 3D Three.js, tipografi gothic-modern, dan katalog digital.",
+    accent: "#60a5fa",
+    surface: "radial-gradient(circle at 75% 30%, #17335c 0%, #080d17 70%)",
   },
 ];
 
-const CAPABILITIES = [
+const MANIFESTO_WORDS = [
+  "MEMBANGUN",
+  "SISTEM",
+  "DIGITAL",
+  "PRESISI",
+  "YANG",
+  "MENYATUKAN",
+  "LOGIKA",
+  "REKAYASA",
+  "DAN",
+  "KARAKTER",
+  "TIPOGRAFI",
+  "EKSPERIMENTAL.",
+];
+
+const CREDENTIALS = [
   {
-    index: "01",
-    title: "Programming & Web Stack",
-    items: [
-      { label: "Frontend", value: "HTML5, CSS3, JavaScript, React" },
-      { label: "Styling", value: "Tailwind CSS" },
-      { label: "Backend", value: "PHP, Java, C++" },
-      { label: "Database", value: "MySQL / SQL" },
-      { label: "Deployment", value: "Netlify, Vercel, GitHub Pages" },
-    ],
+    code: "DEG // 2025",
+    title: "S.T. Teknik Informatika",
+    org: "Universitas Muhammadiyah Prof. DR. HAMKA",
+    note: "Full-Stack Web Engineering, Sistem Informasi & UI/UX",
   },
   {
-    index: "02",
-    title: "Development & System Tools",
-    items: [
-      { label: "Version Control", value: "Git & GitHub" },
-      { label: "Environment", value: "VS Code, Termux, XAMPP" },
-      { label: "API & Testing", value: "Postman, REST API" },
-      { label: "Network & OS", value: "Terminal / CLI, TCP/IP" },
-      { label: "Exploring", value: ".NET Framework & Three.js" },
-    ],
+    code: "MOS // 2024",
+    title: "Microsoft Office Specialist — Excel®",
+    org: "Microsoft / Certiport",
+    note: "Sertifikasi Internasional Analisis Data & Otomasi",
   },
   {
-    index: "03",
-    title: "Design & Productivity Suite",
-    items: [
-      { label: "UI/UX & Visual", value: "Figma, Adobe Photoshop, Canva" },
-      { label: "Brand & Apparel", value: "Visual Identity & Streetwear" },
-      { label: "MS Office", value: "Excel (MOS Certified), Word, PPT" },
-      { label: "Workspace", value: "Google Sheets & Docs" },
-      { label: "Direction", value: "Editorial & Kinetic Typography" },
-    ],
+    code: "EXP // 2022–2025",
+    title: "Staf Administrasi & Tata Usaha",
+    org: "MTs Imadun Najah",
+    note: "Manajemen Data Operasional & Administrasi Institusi",
+  },
+  {
+    code: "MBKM // 2022",
+    title: "IT Call Center & Layanan Informasi",
+    org: "BPTI UHAMKA",
+    note: "Magang Kampus Merdeka — Predikat Sangat Memuaskan",
   },
 ];
 
-const CERTIFICATES = [
-  {
-    year: "2025",
-    tag: "DEGREE",
-    title: "Sarjana Teknik (S.T.) — Teknik Informatika",
-    issuer: "Universitas Muhammadiyah Prof. DR. HAMKA (UHAMKA)",
-    description:
-      "Lulusan Teknik Informatika dengan fokus pada pengembangan web full-stack, sistem informasi, dan rekayasa antarmuka.",
-  },
-  {
-    year: "2024",
-    tag: "CERTIFIED",
-    title: "Microsoft Office Specialist (MOS) — Excel® 2016",
-    issuer: "Microsoft / Certiport",
-    description:
-      "Sertifikasi internasional resmi Microsoft untuk analisis data tingkat lanjut, formula kompleks, dan otomasi spreadsheet.",
-  },
-  {
-    year: "2024",
-    tag: "SCORE: 630",
-    title: "ITP TOEFL® Prediction Test",
-    issuer: "Centre of Language Improvement",
-    description:
-      "Kecakapan Bahasa Inggris profesional (Listening: 63, Structure & Written: 60, Reading: 66).",
-  },
-  {
-    year: "2022 – 2025",
-    tag: "EXPERIENCE",
-    title: "Staf Tata Usaha (Pakelaring Resmi)",
-    issuer: "MTs Imadun Najah",
-    description:
-      "Administrasi operasional sekolah dan pengelolaan data institusi (Januari 2022 – Juni 2025) dengan predikat 'Baik'.",
-  },
-  {
-    year: "2022",
-    tag: "INTERNSHIP",
-    title: "MBKM Praktek Kerja / Magang",
-    issuer: "BPTI UHAMKA • Divisi Call Center & Layanan Informasi",
-    description:
-      "Program Magang Kampus Merdeka di Badan Pengembangan Teknologi Informasi UHAMKA dengan predikat 'Sangat Memuaskan'.",
-  },
-  {
-    year: "2021 – 2022",
-    tag: "SEMINAR",
-    title: "Webinar & Seminar Nasional",
-    issuer: "Indosat Ooredoo Hutchison & LPKN Litera",
-    description:
-      "Peserta 'GWS Education & Learning Upgrade' & 'Understanding Human Learning & Managing 4.0'.",
-  },
-];
-
-const SOCIAL_LINKS = [
+const SOCIALS = [
   { label: "WHATSAPP", value: "+62 859-3041-1943", href: "https://wa.me/6285930411943" },
   { label: "EMAIL", value: "faqihiqih@gmail.com", href: "mailto:faqihiqih@gmail.com" },
+  { label: "GITHUB", value: "@faqihiqih-sys", href: "https://github.com/faqihiqih-sys" },
   { label: "LINKEDIN", value: "achmad-faqihuddin", href: "https://www.linkedin.com/in/achmad-faqihuddin-117336386/" },
   { label: "FASTWORK", value: "FQH Studio", href: "https://fastwork.id/user/fqh.qih" },
-  { label: "GITHUB", value: "@faqihiqih-sys", href: "https://github.com/faqihiqih-sys" },
   { label: "INSTAGRAM", value: "@neoxs_creative", href: "https://www.instagram.com/neoxs_creative/" },
 ];
 
-const EASE = [0.16, 1, 0.3, 1];
+function ScrubWord({ word, index, total, progress }) {
+  const start = index / total;
+  const end = Math.min(1, start + 1 / total + 0.08);
+  const opacity = useTransform(progress, [start, end], [0.16, 1]);
+  const y = useTransform(progress, [start, end], [10, 0]);
+
+  return (
+    <motion.span
+      style={{ opacity, y }}
+      className="inline-block mr-[0.28em] will-change-transform"
+    >
+      {word}
+    </motion.span>
+  );
+}
+
+function EditorialProjectRow({ project, index }) {
+  const rowRef = useRef(null);
+  const { scrollYProgress } = useScroll({
+    target: rowRef,
+    offset: ["start end", "end start"],
+  });
+
+  const smooth = useSpring(scrollYProgress, { stiffness: 140, damping: 24 });
+  const cardScale = useTransform(smooth, [0, 0.45, 1], [0.9, 1, 0.96]);
+  const numberX = useTransform(smooth, [0, 1], [40, -40]);
+
+  return (
+    <motion.article
+      ref={rowRef}
+      style={{ scale: cardScale, background: project.surface }}
+      className="relative rounded-3xl border border-white/15 overflow-hidden p-6 sm:p-12 min-h-[68svh] flex flex-col justify-between will-change-transform"
+    >
+      {/* GIANT PARALLAX INDEX NUMBER */}
+      <motion.span
+        style={{ x: numberX, color: project.accent }}
+        className="pointer-events-none select-none absolute -right-4 -bottom-10 font-brutal font-extrabold text-[11rem] sm:text-[18rem] leading-none opacity-15"
+      >
+        {project.id}
+      </motion.span>
+
+      <div className="relative z-10 flex items-center justify-between font-mono-tech text-[11px] tracking-[0.2em] uppercase">
+        <span style={{ color: project.accent }}>
+          PROJECT // {project.id}
+        </span>
+        <span className="px-3 py-1 rounded-full border border-white/15 text-white/75">
+          {project.year}
+        </span>
+      </div>
+
+      <div className="relative z-10 my-10 max-w-3xl">
+        <p
+          className="font-mono-tech text-xs tracking-[0.18em] uppercase mb-3"
+          style={{ color: project.accent }}
+        >
+          {project.role}
+        </p>
+        <h3 className="font-brutal font-extrabold text-4xl sm:text-7xl uppercase text-white leading-[0.94] mb-5">
+          {project.title}
+        </h3>
+        <p className="text-sm sm:text-lg text-white/75 max-w-xl leading-relaxed">
+          {project.desc}
+        </p>
+      </div>
+
+      <div className="relative z-10 flex items-center justify-between pt-5 border-t border-white/15">
+        <span className="font-mono-tech text-[11px] tracking-[0.16em] text-white/55 uppercase">
+          CASE ARCHIVE #{index + 1}
+        </span>
+        <a
+          href="#contact"
+          className="inline-flex items-center gap-2 font-mono-tech text-xs font-semibold uppercase tracking-[0.15em] text-white hover:opacity-70 transition-opacity"
+        >
+          REQUEST DEMO <ArrowUpRight size={16} />
+        </a>
+      </div>
+    </motion.article>
+  );
+}
 
 export default function App() {
-  const [introDone, setIntroDone] = useState(false);
-  const [activeProject, setActiveProject] = useState(PROJECTS[0]);
+  const [count, setCount] = useState(0);
+  const [loaded, setLoaded] = useState(false);
   const [formData, setFormData] = useState({ name: "", email: "", message: "" });
-  const [formSent, setFormSent] = useState(false);
+  const [sent, setSent] = useState(false);
 
-  const heroTrackRef = useRef(null);
-  const workTrackRef = useRef(null);
+  const stageRef = useRef(null);
+  const manifestoRef = useRef(null);
+  const footerRef = useRef(null);
 
+  // 1. BRUTALIST COUNTER PRELOADER (0 -> 100%)
   useEffect(() => {
-    const t = setTimeout(() => setIntroDone(true), 650);
-    return () => clearTimeout(t);
+    document.body.style.overflow = "hidden";
+    let current = 0;
+    const timer = setInterval(() => {
+      current += Math.floor(Math.random() * 14) + 7;
+      if (current >= 100) {
+        current = 100;
+        setCount(100);
+        clearInterval(timer);
+        setTimeout(() => {
+          setLoaded(true);
+          document.body.style.overflow = "";
+        }, 320);
+      } else {
+        setCount(current);
+      }
+    }, 45);
+
+    return () => {
+      clearInterval(timer);
+      document.body.style.overflow = "";
+    };
   }, []);
 
-  // 1. KINETIC TYPOGRAPHY + APERTURE SHUTTER WIPE ON SCROLL
-  const { scrollYProgress: heroProgress } = useScroll({
-    target: heroTrackRef,
+  // 2. SCROLL ZOOM-THROUGH HERO STAGE
+  const { scrollYProgress: stageProgress } = useScroll({
+    target: stageRef,
     offset: ["start start", "end end"],
   });
 
-  const smoothHero = useSpring(heroProgress, {
-    stiffness: 180,
-    damping: 28,
+  const smoothStage = useSpring(stageProgress, {
+    stiffness: 160,
+    damping: 26,
     mass: 0.25,
   });
 
-  // Baris 1 geser kiri + miring, Baris 2 geser kanan + miring berlawanan
-  const topWordX = useTransform(smoothHero, [0, 0.75], ["0%", "-28%"]);
-  const topWordSkew = useTransform(smoothHero, [0, 0.5, 0.8], [0, -8, 0]);
-  const bottomWordX = useTransform(smoothHero, [0, 0.75], ["0%", "28%"]);
-  const bottomWordSkew = useTransform(smoothHero, [0, 0.5, 0.8], [0, 8, 0]);
-  const heroTextOpacity = useTransform(smoothHero, [0.45, 0.85], [1, 0]);
-  const heroScale = useTransform(smoothHero, [0, 0.85], [1, 1.12]);
+  const heroScale = useTransform(smoothStage, [0, 0.65], [1, 3.6]);
+  const heroOpacity = useTransform(smoothStage, [0.35, 0.62], [1, 0]);
+  const layer2Scale = useTransform(smoothStage, [0.42, 0.85], [0.82, 1]);
+  const layer2Opacity = useTransform(smoothStage, [0.42, 0.68], [0, 1]);
 
-  // Celah aperture horizontal membuka tirai konten dari tengah (inset top/bottom 50% -> 0%)
-  const shutterInset = useTransform(smoothHero, [0.18, 0.88], [50, 0]);
-  const shutterClip = useMotionTemplate`inset(${shutterInset}% 0% ${shutterInset}% 0%)`;
-  const shutterLineOpacity = useTransform(smoothHero, [0.12, 0.24, 0.78, 0.9], [0, 1, 1, 0]);
-
-  // 2. KINETIC MARQUEE VELOCITY SHIFT ON WORK SECTION
-  const { scrollYProgress: workProgress } = useScroll({
-    target: workTrackRef,
-    offset: ["start end", "end start"],
+  // 3. MANIFESTO WORD-BY-WORD SCRUB
+  const { scrollYProgress: manifestoProgress } = useScroll({
+    target: manifestoRef,
+    offset: ["start 75%", "end 35%"],
   });
-  const marqueeLeft = useTransform(workProgress, [0, 1], ["6%", "-18%"]);
-  const marqueeRight = useTransform(workProgress, [0, 1], ["-18%", "6%"]);
 
-  const handleFormSubmit = (e) => {
+  // 4. GIANT FOOTER WORDMARK SCROLL SHIFT
+  const { scrollYProgress: footerProgress } = useScroll({
+    target: footerRef,
+    offset: ["start end", "end end"],
+  });
+  const footerX = useTransform(footerProgress, [0, 1], ["-14%", "0%"]);
+
+  const handleSubmit = (e) => {
     e.preventDefault();
-    const subject = encodeURIComponent(`Portfolio Inquiry dari ${formData.name}`);
+    const subject = encodeURIComponent(`Project Inquiry — ${formData.name}`);
     const body = encodeURIComponent(
-      `Nama: ${formData.name}\nEmail: ${formData.email}\n\nPesan:\n${formData.message}`
+      `Nama: ${formData.name}\nEmail: ${formData.email}\n\n${formData.message}`
     );
     window.open(`mailto:faqihiqih@gmail.com?subject=${subject}&body=${body}`, "_blank");
-    setFormSent(true);
+    setSent(true);
     setFormData({ name: "", email: "", message: "" });
-    setTimeout(() => setFormSent(false), 4000);
+    setTimeout(() => setSent(false), 4000);
   };
 
   return (
-    <div className="min-h-screen bg-[#0e0e10] text-white selection:bg-white selection:text-[#0e0e10]">
-      {/* EDITORIAL FIXED HEADER */}
-      <motion.header
-        initial={{ opacity: 0, y: -10 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.7, ease: EASE }}
-        className="fixed top-0 inset-x-0 z-50 px-5 md:px-10 py-5 grid grid-cols-2 sm:grid-cols-3 items-center mix-blend-difference"
-      >
-        <a
-          href="#home"
-          className="justify-self-start font-display text-[11px] sm:text-[12px] font-bold tracking-[0.04em] text-white uppercase"
-        >
-          ACHMAD FAQIHUDDIN
-        </a>
+    <div className="min-h-screen bg-[#08080a] text-white selection:bg-white selection:text-[#08080a]">
+      {/* SPLIT-CURTAIN COUNTER PRELOADER */}
+      <AnimatePresence>
+        {!loaded && (
+          <motion.div
+            key="preloader"
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.45 }}
+            className="fixed inset-0 z-[100] pointer-events-auto flex flex-col justify-between"
+          >
+            {/* TOP SHUTTER */}
+            <motion.div
+              exit={{ y: "-100%" }}
+              transition={{ duration: 0.75, ease: [0.76, 0, 0.24, 1] }}
+              className="w-full h-1/2 bg-[#050507] border-b border-white/15 px-6 pt-6 flex items-start justify-between"
+            >
+              <span className="font-mono-tech text-[11px] tracking-[0.22em] text-white/50 uppercase">
+                ACHMAD FAQIHUDDIN // SYSTEM BOOT
+              </span>
+              <span className="font-mono-tech text-[11px] tracking-[0.22em] text-white/50">
+                JKT — 2026
+              </span>
+            </motion.div>
 
-        <nav className="justify-self-end sm:justify-self-center flex items-center gap-5 sm:gap-8 font-display text-[11px] sm:text-[12px] font-bold tracking-[0.04em] text-white uppercase">
-          <a href="#work" className="hover:opacity-60 transition-opacity">
+            {/* BOTTOM SHUTTER WITH GIANT COUNTER */}
+            <motion.div
+              exit={{ y: "100%" }}
+              transition={{ duration: 0.75, ease: [0.76, 0, 0.24, 1] }}
+              className="w-full h-1/2 bg-[#050507] px-6 pb-8 flex items-end justify-between"
+            >
+              <div className="w-40 sm:w-64 h-[2px] bg-white/15 overflow-hidden">
+                <div
+                  style={{ width: `${count}%` }}
+                  className="h-full bg-white transition-all duration-75"
+                />
+              </div>
+              <span className="font-brutal font-extrabold text-6xl sm:text-9xl leading-none tracking-tighter text-white">
+                {String(count).padStart(3, "0")}%
+              </span>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* FLOATING MINIMAL DOCK NAVBAR */}
+      <header className="fixed top-4 inset-x-0 z-50 px-4 flex justify-center pointer-events-none">
+        <nav className="pointer-events-auto flex items-center gap-5 sm:gap-8 px-5 py-2.5 rounded-full bg-[#111115]/85 backdrop-blur-md border border-white/15 font-mono-tech text-[11px] tracking-[0.16em] uppercase">
+          <a href="#home" className="font-bold text-white">
+            FAQIH.
+          </a>
+          <a href="#work" className="text-white/65 hover:text-white transition-colors">
             WORK
           </a>
-          <a href="#about" className="hover:opacity-60 transition-opacity">
-            ABOUT
+          <a href="#manifesto" className="text-white/65 hover:text-white transition-colors">
+            PROFILE
           </a>
-          <a href="#contact" className="hover:opacity-60 transition-opacity">
+          <a href="#contact" className="text-white/65 hover:text-white transition-colors">
             CONTACT
           </a>
         </nav>
+      </header>
 
-        <span className="justify-self-end hidden sm:inline-block font-mono-editorial text-[11px] text-white/90">
-          JKT // ©2026
-        </span>
-      </motion.header>
-
-      {/* HERO SECTION: KINETIC SPLIT TYPOGRAPHY + APERTURE SHUTTER */}
-      <div ref={heroTrackRef} id="home" className="relative w-full h-[210svh]">
-        <section className="sticky top-0 w-full h-[100svh] overflow-hidden select-none hero-editorial-grid flex flex-col justify-between">
-          {/* TOP EDITORIAL TELEMETRY */}
-          <div className="pt-20 px-5 md:px-10 flex items-center justify-between font-mono-editorial text-[10px] sm:text-[11px] tracking-[0.18em] text-white/45 uppercase">
-            <span>INDEX — 00 / STUDIO ARCHIVE</span>
-            <span className="hidden sm:inline">SCROLL TO UNLOCK SHUTTER ↓</span>
-            <span>6.2088° S, 106.8456° E</span>
-          </div>
-
-          {/* CENTER KINETIC SPLIT-TYPOGRAPHY */}
+      {/* 1. PINNED SCROLL ZOOM-THROUGH HERO (240SVH) */}
+      <div ref={stageRef} id="home" className="relative w-full h-[230svh]">
+        <section className="sticky top-0 w-full h-[100svh] overflow-hidden noise-overlay flex items-center justify-center">
+          {/* LAYER 1: GIANT TYPOGRAPHY THAT ZOOMS THROUGH VIEWPORT */}
           <motion.div
-            style={{ scale: heroScale, opacity: heroTextOpacity }}
-            className="relative z-10 px-4 md:px-10 flex flex-col items-center justify-center will-change-transform"
+            style={{ scale: heroScale, opacity: heroOpacity }}
+            className="relative z-20 text-center px-4 will-change-transform pointer-events-none"
           >
-            {/* LINE 1: ACHMAD (SLIDES LEFT + SKEW) */}
-            <div className="overflow-hidden py-1">
-              <motion.div
-                initial={{ y: "105%" }}
-                animate={{ y: "0%" }}
-                transition={{ duration: 0.85, ease: EASE }}
-                style={{ x: topWordX, skewX: topWordSkew }}
-                className="will-change-transform"
-              >
-                <span className="block font-display font-extrabold text-[clamp(3.35rem,14.5vw,13.5rem)] leading-[0.86] tracking-[-0.045em] uppercase text-white">
-                  ACHMAD
-                </span>
-              </motion.div>
-            </div>
-
-            {/* CENTER APERTURE HAIRLINE */}
-            <div className="w-full max-w-5xl my-2 sm:my-3 flex items-center gap-3">
-              <span className="font-mono-editorial text-[9px] sm:text-[10px] tracking-[0.22em] text-white/50 uppercase whitespace-nowrap">
-                FULLSTACK DEV
-              </span>
-              <motion.div
-                initial={{ scaleX: 0 }}
-                animate={{ scaleX: 1 }}
-                transition={{ duration: 0.9, delay: 0.15, ease: EASE }}
-                className="h-[1px] flex-1 bg-white/25 origin-left"
-              />
-              <span className="font-mono-editorial text-[9px] sm:text-[10px] tracking-[0.22em] text-white/50 uppercase whitespace-nowrap">
-                UI/UX &amp; BRAND
-              </span>
-            </div>
-
-            {/* LINE 2: FAQIHUDDIN (SLIDES RIGHT + COUNTER-SKEW) */}
-            <div className="overflow-hidden py-1">
-              <motion.div
-                initial={{ y: "105%" }}
-                animate={{ y: "0%" }}
-                transition={{ duration: 0.85, delay: 0.08, ease: EASE }}
-                style={{ x: bottomWordX, skewX: bottomWordSkew }}
-                className="will-change-transform"
-              >
-                <span className="block font-display font-extrabold text-[clamp(2.55rem,11.2vw,10.5rem)] leading-[0.88] tracking-[-0.045em] uppercase text-transparent [-webkit-text-stroke:1.25px_rgba(255,255,255,0.92)]">
-                  FAQIHUDDIN
-                </span>
-              </motion.div>
-            </div>
-          </motion.div>
-
-          {/* BOTTOM STATEMENT */}
-          <motion.div
-            initial={{ opacity: 0, y: 12 }}
-            animate={introDone ? { opacity: 1, y: 0 } : { opacity: 0, y: 12 }}
-            transition={{ duration: 0.7, ease: EASE }}
-            style={{ opacity: heroTextOpacity }}
-            className="pb-8 sm:pb-10 px-5 md:px-10 flex flex-col sm:flex-row items-start sm:items-end justify-between gap-4"
-          >
-            <p className="max-w-md font-display text-[11px] sm:text-xs font-semibold uppercase tracking-[0.02em] text-white/85 leading-relaxed">
-              JAKARTA-BASED FULLSTACK DEVELOPER &amp; CREATIVE DESIGNER BUILDING
-              EXPRESSIVE WEB SYSTEMS &amp; DIGITAL IDENTITIES.
+            <p className="font-mono-tech text-[10px] sm:text-xs tracking-[0.28em] text-white/50 uppercase mb-4">
+              FULLSTACK ENGINEER &amp; VISUAL ARCHITECT
             </p>
-            <div className="font-mono-editorial text-[10px] tracking-[0.18em] text-white/50 uppercase">
-              [ SCROLL ↓ ]
-            </div>
+            <h1 className="font-brutal font-extrabold text-[clamp(3.1rem,13vw,12rem)] leading-[0.86] uppercase text-white">
+              ACHMAD
+              <span className="block text-outline">FAQIHUDDIN</span>
+            </h1>
+            <p className="mt-6 font-mono-tech text-[10px] sm:text-xs tracking-[0.24em] text-white/60 uppercase">
+              [ SCROLL TO ENTER ARCHIVE ↓ ]
+            </p>
           </motion.div>
 
-          {/* GLOWING HORIZONTAL APERTURE LINE AT CENTER */}
+          {/* LAYER 2: REVEALED BEHIND ZOOM-THROUGH */}
           <motion.div
-            aria-hidden="true"
-            style={{ opacity: shutterLineOpacity }}
-            className="pointer-events-none absolute inset-x-0 top-1/2 -translate-y-1/2 z-20 h-[1px] bg-white/75 shadow-[0_0_24px_rgba(255,255,255,0.85)]"
-          />
-
-          {/* APERTURE CURTAIN LAYER THAT SPLITS OPEN FROM CENTER */}
-          <motion.div
-            aria-hidden="true"
-            style={{ clipPath: shutterClip }}
-            className="pointer-events-none absolute inset-0 z-30 bg-[#0e0e10] flex items-center justify-center"
+            style={{ scale: layer2Scale, opacity: layer2Opacity }}
+            className="absolute inset-0 z-10 flex flex-col items-center justify-center px-6 text-center will-change-transform pointer-events-none"
           >
-            <div className="text-center px-4">
-              <span className="font-mono-editorial text-[10px] sm:text-xs tracking-[0.28em] text-white/50 uppercase block mb-2">
-                (01) SELECTED ARCHIVE
-              </span>
-              <p className="font-display text-2xl sm:text-5xl font-bold tracking-tight text-white uppercase">
-                DIGITAL SYSTEMS &amp; CRAFT
-              </p>
+            <span className="font-mono-tech text-xs tracking-[0.26em] text-teal-300 uppercase mb-4">
+              // JAKARTA, INDONESIA
+            </span>
+            <h2 className="font-brutal font-extrabold text-3xl sm:text-6xl uppercase max-w-4xl leading-[0.98] text-white">
+              CRAFTING HIGH-IMPACT WEB SYSTEMS &amp; BOLD DIGITAL IDENTITIES.
+            </h2>
+            <div className="mt-8 flex flex-wrap justify-center gap-2 font-mono-tech text-[11px] text-white/70">
+              <span className="px-3 py-1 rounded-full border border-white/15">REACT</span>
+              <span className="px-3 py-1 rounded-full border border-white/15">PHP &amp; MYSQL</span>
+              <span className="px-3 py-1 rounded-full border border-white/15">UI/UX DESIGN</span>
+              <span className="px-3 py-1 rounded-full border border-white/15">THREE.JS</span>
             </div>
           </motion.div>
         </section>
       </div>
 
-      {/* MAIN CONTENT */}
-      <main className="relative z-40 bg-[#0e0e10]">
-        {/* KINETIC TYPOGRAPHY RIBBON */}
-        <div
-          ref={workTrackRef}
-          className="border-y border-white/10 py-6 overflow-hidden select-none bg-[#111114]"
-        >
-          <motion.div
-            style={{ x: marqueeLeft }}
-            className="whitespace-nowrap font-display font-extrabold text-3xl sm:text-5xl uppercase tracking-tight text-white/90 will-change-transform"
-          >
-            FULLSTACK ENGINEERING — EDITORIAL UI/UX — BRAND ARCHITECTURE —
-            INTERACTIVE WEB — FULLSTACK ENGINEERING — EDITORIAL UI/UX —
-          </motion.div>
-          <motion.div
-            style={{ x: marqueeRight }}
-            className="mt-1 whitespace-nowrap font-display font-extrabold text-3xl sm:text-5xl uppercase tracking-tight text-transparent [-webkit-text-stroke:1px_rgba(255,255,255,0.38)] will-change-transform"
-          >
-            REACT • PHP • MYSQL • TAILWIND • THREE.JS • FIGMA — REACT • PHP •
-            MYSQL • TAILWIND • THREE.JS • FIGMA —
-          </motion.div>
+      {/* 2. SCROLL-SCRUBBED KINETIC MANIFESTO */}
+      <section
+        id="manifesto"
+        ref={manifestoRef}
+        className="relative z-30 bg-[#08080a] border-y border-white/10 py-28 sm:py-36 px-5 md:px-12"
+      >
+        <div className="max-w-6xl mx-auto">
+          <span className="font-mono-tech text-[11px] tracking-[0.24em] text-white/45 uppercase block mb-8">
+            (01) DESIGN &amp; ENGINEERING PHILOSOPHY
+          </span>
+          <p className="font-brutal font-extrabold text-3xl sm:text-6xl uppercase leading-[1.06] text-white">
+            {MANIFESTO_WORDS.map((word, idx) => (
+              <ScrubWord
+                key={idx}
+                word={word}
+                index={idx}
+                total={MANIFESTO_WORDS.length}
+                progress={manifestoProgress}
+              />
+            ))}
+          </p>
         </div>
+      </section>
 
-        {/* 01. INTERACTIVE INDEX WORK SHOWCASE */}
-        <section id="work" className="w-full max-w-6xl mx-auto px-5 md:px-10 py-24">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
+      {/* 3. ASYMMETRIC EDITORIAL WORK SHOWCASE */}
+      <section id="work" className="relative z-30 bg-[#08080a] py-24 px-5 md:px-12">
+        <div className="max-w-6xl mx-auto">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-14">
             <div>
-              <span className="font-mono-editorial text-[11px] tracking-[0.2em] text-white/45 uppercase block mb-2">
-                (01) SELECTED WORK
+              <span className="font-mono-tech text-[11px] tracking-[0.24em] text-white/45 uppercase block mb-3">
+                (02) SELECTED ARCHIVE
               </span>
-              <h2 className="font-display text-3xl sm:text-5xl font-bold text-white">
-                Featured Projects
+              <h2 className="font-brutal font-extrabold text-4xl sm:text-6xl uppercase text-white">
+                FEATURED WORK
               </h2>
             </div>
-            <p className="font-mono-editorial text-xs text-white/50 uppercase">
-              TAP OR HOVER INDEX TO INSPECT
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            {/* INTERACTIVE PROJECT LIST */}
-            <div className="lg:col-span-7 divide-y divide-white/10 border-y border-white/10">
-              {PROJECTS.map((proj) => {
-                const isSelected = activeProject.id === proj.id;
-                return (
-                  <button
-                    key={proj.id}
-                    type="button"
-                    onMouseEnter={() => setActiveProject(proj)}
-                    onClick={() => setActiveProject(proj)}
-                    className="w-full text-left py-5 px-2 flex items-center justify-between gap-4 group transition-colors hover:bg-white/[0.02]"
-                  >
-                    <div className="flex items-baseline gap-4 sm:gap-6">
-                      <span
-                        className="font-mono-editorial text-xs transition-colors"
-                        style={{ color: isSelected ? proj.accent : "rgba(255,255,255,0.4)" }}
-                      >
-                        {proj.id}
-                      </span>
-                      <div>
-                        <h3
-                          className={`font-display text-xl sm:text-3xl font-bold transition-transform duration-300 ${
-                            isSelected
-                              ? "text-white translate-x-2"
-                              : "text-white/65 group-hover:text-white"
-                          }`}
-                        >
-                          {proj.title}
-                        </h3>
-                        <span className="block sm:hidden font-mono-editorial text-[10px] text-white/45 mt-1">
-                          {proj.category} • {proj.stack}
-                        </span>
-                      </div>
-                    </div>
-
-                    <div className="flex items-center gap-3">
-                      <span className="hidden sm:inline font-mono-editorial text-[11px] tracking-wider text-white/45 uppercase">
-                        {proj.category}
-                      </span>
-                      <ArrowUpRight
-                        size={18}
-                        className={`transition-transform duration-300 ${
-                          isSelected
-                            ? "text-white translate-x-0.5 -translate-y-0.5"
-                            : "text-white/30"
-                        }`}
-                      />
-                    </div>
-                  </button>
-                );
-              })}
-            </div>
-
-            {/* LIVE PREVIEW STAGE CARD */}
-            <div className="lg:col-span-5 lg:sticky lg:top-24">
-              <div
-                style={{ background: activeProject.bg }}
-                className="rounded-2xl border border-white/15 p-6 sm:p-8 min-h-[290px] flex flex-col justify-between transition-all duration-500"
-              >
-                <div className="flex items-center justify-between font-mono-editorial text-[11px] tracking-[0.18em] uppercase">
-                  <span style={{ color: activeProject.accent }}>
-                    ARCHIVE // {activeProject.id}
-                  </span>
-                  <span className="text-white/60">{activeProject.year}</span>
-                </div>
-
-                <div className="my-8">
-                  <p
-                    className="font-mono-editorial text-[11px] uppercase tracking-[0.16em] mb-2"
-                    style={{ color: activeProject.accent }}
-                  >
-                    {activeProject.category}
-                  </p>
-                  <h4 className="font-display text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
-                    {activeProject.title}
-                  </h4>
-                </div>
-
-                <div className="pt-4 border-t border-white/15 flex items-center justify-between font-mono-editorial text-xs text-white/80">
-                  <span>{activeProject.stack}</span>
-                  <span style={{ color: activeProject.accent }}>ACTIVE ●</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* 02. ABOUT & CAPABILITIES */}
-        <section
-          id="about"
-          className="w-full max-w-6xl mx-auto px-5 md:px-10 py-24 border-t border-white/10"
-        >
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-            <div className="lg:col-span-5">
-              <span className="font-mono-editorial text-[11px] tracking-[0.2em] text-white/45 uppercase block mb-3">
-                (02) PROFILE &amp; DISCIPLINE
-              </span>
-              <h2 className="font-display text-3xl sm:text-4xl font-bold text-white leading-tight">
-                Engineering logic meets visual precision.
-              </h2>
-
-              <div className="mt-8 pt-6 border-t border-white/10 space-y-3 font-mono-editorial text-xs text-white/60">
-                <div className="flex justify-between">
-                  <span className="text-white/40">DEGREE</span>
-                  <span className="text-white">S.T. Teknik Informatika</span>
-                </div>
-                <div className="flex justify-between">
-                  <span className="text-white/40">LOCATION</span>
-                  <span className="text-white">Jakarta, Indonesia (UTC+7)</span>
-                </div>
-                <div className="flex justify-between">
-                  <span className="text-white/40">AVAILABILITY</span>
-                  <span className="text-white">Full-Time / Remote / Hybrid</span>
-                </div>
-              </div>
-            </div>
-
-            <div className="lg:col-span-7 space-y-6">
-              <p className="text-base sm:text-lg text-white/80 leading-relaxed">
-                Lulusan Sarjana Teknik Informatika (UHAMKA) dengan spesialisasi
-                pada pengembangan aplikasi web{" "}
-                <span className="text-white font-semibold">
-                  Full-Stack (PHP, MySQL, React)
-                </span>{" "}
-                dan perancangan identitas visual{" "}
-                <span className="text-white font-semibold">
-                  (UI/UX &amp; Brand Design)
-                </span>
-                . Berfokus membangun sistem digital yang terstruktur, cepat, dan
-                memiliki karakter tipografi yang kuat.
-              </p>
-
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-4">
-                {CAPABILITIES.map((group) => (
-                  <div
-                    key={group.index}
-                    className="p-5 rounded-xl bg-white/[0.02] border border-white/10 hover:border-white/25 transition-colors"
-                  >
-                    <span className="font-mono-editorial text-[11px] text-white/40 block mb-2">
-                      {group.index}
-                    </span>
-                    <h3 className="font-display text-base font-bold text-white mb-4">
-                      {group.title}
-                    </h3>
-                    <ul className="space-y-3">
-                      {group.items.map((skill) => (
-                        <li key={skill.label}>
-                          <span className="block font-mono-editorial text-[10px] uppercase tracking-wider text-white/40">
-                            {skill.label}
-                          </span>
-                          <span className="text-xs text-white/85 font-medium">
-                            {skill.value}
-                          </span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* 03. CREDENTIALS & EXPERIENCE */}
-        <section
-          id="credentials"
-          className="w-full max-w-6xl mx-auto px-5 md:px-10 py-24 border-t border-white/10"
-        >
-          <div className="mb-12">
-            <span className="font-mono-editorial text-[11px] tracking-[0.2em] text-white/45 uppercase block mb-3">
-              (03) CREDENTIALS &amp; RECORD
+            <span className="font-mono-tech text-xs text-white/50 uppercase">
+              05 CURATED SYSTEMS
             </span>
-            <h2 className="font-display text-3xl sm:text-4xl font-bold text-white">
-              Certificates &amp; Experience
-            </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-            {CERTIFICATES.map((cert) => (
+          <div className="space-y-10">
+            {PROJECTS.map((project, index) => (
+              <EditorialProjectRow
+                key={project.id}
+                project={project}
+                index={index}
+              />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 4. CREDENTIALS STRIP */}
+      <section className="relative z-30 bg-[#0c0c0f] border-y border-white/10 py-24 px-5 md:px-12">
+        <div className="max-w-6xl mx-auto">
+          <span className="font-mono-tech text-[11px] tracking-[0.24em] text-white/45 uppercase block mb-3">
+            (03) VERIFIED RECORD
+          </span>
+          <h2 className="font-brutal font-extrabold text-3xl sm:text-5xl uppercase text-white mb-12">
+            EDUCATION &amp; CREDENTIALS
+          </h2>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {CREDENTIALS.map((item) => (
               <div
-                key={cert.title}
-                className="p-6 rounded-xl bg-white/[0.02] border border-white/10 hover:border-white/25 transition-colors flex flex-col justify-between"
+                key={item.title}
+                className="p-6 rounded-2xl bg-[#08080a] border border-white/10 hover:border-white/30 transition-colors"
               >
-                <div>
-                  <div className="flex items-center justify-between font-mono-editorial text-[10px] tracking-widest text-white/45 mb-5">
-                    <span>{cert.tag}</span>
-                    <span>{cert.year}</span>
-                  </div>
-                  <h3 className="font-display text-lg font-bold text-white leading-snug mb-1.5">
-                    {cert.title}
-                  </h3>
-                  <p className="text-xs text-white/55 mb-4">{cert.issuer}</p>
-                  <p className="text-xs sm:text-sm text-white/70 leading-relaxed">
-                    {cert.description}
-                  </p>
-                </div>
+                <span className="font-mono-tech text-[11px] tracking-[0.18em] text-teal-300 block mb-3">
+                  {item.code}
+                </span>
+                <h3 className="font-brutal font-bold text-xl sm:text-2xl text-white mb-1">
+                  {item.title}
+                </h3>
+                <p className="font-mono-tech text-xs text-white/50 mb-3">{item.org}</p>
+                <p className="text-sm text-white/75">{item.note}</p>
               </div>
             ))}
           </div>
-        </section>
+        </div>
+      </section>
 
-        {/* 04. CONTACT */}
-        <section
-          id="contact"
-          className="w-full max-w-6xl mx-auto px-5 md:px-10 py-24 border-t border-white/10"
-        >
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
-            <div className="lg:col-span-6">
-              <span className="font-mono-editorial text-[11px] tracking-[0.2em] text-white/45 uppercase block mb-3">
-                (04) GET IN TOUCH
-              </span>
-              <h2 className="font-display text-3xl sm:text-5xl font-bold text-white leading-tight mb-8">
-                Let’s build something remarkable.
-              </h2>
+      {/* 5. CONTACT & GIANT KINETIC FOOTER */}
+      <footer
+        id="contact"
+        ref={footerRef}
+        className="relative z-30 bg-[#08080a] pt-24 pb-10 px-5 md:px-12 overflow-hidden"
+      >
+        <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 pb-20">
+          <div className="lg:col-span-6">
+            <span className="font-mono-tech text-[11px] tracking-[0.24em] text-white/45 uppercase block mb-3">
+              (04) INITIATE COLLABORATION
+            </span>
+            <h2 className="font-brutal font-extrabold text-4xl sm:text-6xl uppercase leading-[0.95] text-white mb-8">
+              LET&apos;S BUILD NEXT.
+            </h2>
 
-              <div className="divide-y divide-white/10 border-y border-white/10">
-                {SOCIAL_LINKS.map((item) => (
-                  <a
-                    key={item.label}
-                    href={item.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="py-4 flex items-center justify-between group hover:px-2 transition-all duration-300"
-                  >
-                    <span className="font-mono-editorial text-xs tracking-widest text-white/45 group-hover:text-white transition-colors">
-                      {item.label}
-                    </span>
-                    <span className="flex items-center gap-2 text-sm text-white/85 group-hover:text-white">
-                      {item.value}
-                      <ArrowUpRight
-                        size={15}
-                        className="text-white/40 group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"
-                      />
-                    </span>
-                  </a>
-                ))}
-              </div>
-            </div>
-
-            <div className="lg:col-span-6 flex flex-col justify-end">
-              <form
-                onSubmit={handleFormSubmit}
-                className="p-6 sm:p-8 rounded-xl bg-white/[0.02] border border-white/10 space-y-4"
-              >
-                <span className="font-mono-editorial text-[11px] tracking-[0.16em] text-white/50 uppercase block mb-2">
-                  DIRECT INQUIRY
-                </span>
-
-                <input
-                  type="text"
-                  required
-                  placeholder="Nama Anda / Perusahaan"
-                  value={formData.name}
-                  onChange={(e) =>
-                    setFormData({ ...formData, name: e.target.value })
-                  }
-                  className="w-full px-4 py-3.5 rounded-lg bg-[#0e0e10] border border-white/15 text-sm text-white placeholder-white/35 focus:outline-none focus:border-white/50 transition-colors"
-                />
-
-                <input
-                  type="email"
-                  required
-                  placeholder="Alamat Email"
-                  value={formData.email}
-                  onChange={(e) =>
-                    setFormData({ ...formData, email: e.target.value })
-                  }
-                  className="w-full px-4 py-3.5 rounded-lg bg-[#0e0e10] border border-white/15 text-sm text-white placeholder-white/35 focus:outline-none focus:border-white/50 transition-colors"
-                />
-
-                <textarea
-                  rows="4"
-                  required
-                  placeholder="Detail proyek, kolaborasi, atau tawaran posisi..."
-                  value={formData.message}
-                  onChange={(e) =>
-                    setFormData({ ...formData, message: e.target.value })
-                  }
-                  className="w-full px-4 py-3.5 rounded-lg bg-[#0e0e10] border border-white/15 text-sm text-white placeholder-white/35 focus:outline-none focus:border-white/50 transition-colors"
-                />
-
-                <button
-                  type="submit"
-                  className="w-full py-3.5 rounded-lg bg-white text-[#0e0e10] font-mono-editorial text-xs font-bold tracking-[0.16em] uppercase hover:bg-white/90 transition-colors"
+            <div className="divide-y divide-white/10 border-y border-white/10">
+              {SOCIALS.map((s) => (
+                <a
+                  key={s.label}
+                  href={s.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="py-3.5 flex items-center justify-between hover:px-2 transition-all"
                 >
-                  SEND MESSAGE
-                </button>
-
-                {formSent && (
-                  <div className="pt-2 flex items-center gap-2 font-mono-editorial text-xs text-white/75">
-                    <Check size={15} />
-                    <span>Membuka aplikasi email Anda...</span>
-                  </div>
-                )}
-              </form>
+                  <span className="font-mono-tech text-xs text-white/45">{s.label}</span>
+                  <span className="inline-flex items-center gap-1.5 text-sm text-white">
+                    {s.value} <ArrowUpRight size={14} />
+                  </span>
+                </a>
+              ))}
             </div>
           </div>
-        </section>
-      </main>
 
-      {/* FOOTER */}
-      <footer className="relative z-40 bg-[#0e0e10] w-full max-w-6xl mx-auto px-5 md:px-10 py-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 font-display text-[11px] font-bold tracking-[0.04em] text-white/50 uppercase">
-        <span>ACHMAD FAQIHUDDIN</span>
-        <span>JAKARTA, ID — ©2026</span>
+          <div className="lg:col-span-6 flex flex-col justify-end">
+            <form
+              onSubmit={handleSubmit}
+              className="p-6 sm:p-8 rounded-2xl bg-[#0e0e12] border border-white/15 space-y-4"
+            >
+              <span className="font-mono-tech text-[11px] tracking-[0.18em] text-white/55 uppercase block">
+                DIRECT DISPATCH
+              </span>
+              <input
+                type="text"
+                required
+                placeholder="Nama / Perusahaan"
+                value={formData.name}
+                onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                className="w-full px-4 py-3.5 rounded-xl bg-[#08080a] border border-white/15 text-sm text-white focus:outline-none focus:border-white"
+              />
+              <input
+                type="email"
+                required
+                placeholder="Email Anda"
+                value={formData.email}
+                onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                className="w-full px-4 py-3.5 rounded-xl bg-[#08080a] border border-white/15 text-sm text-white focus:outline-none focus:border-white"
+              />
+              <textarea
+                rows="3"
+                required
+                placeholder="Detail proyek atau kebutuhan..."
+                value={formData.message}
+                onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                className="w-full px-4 py-3.5 rounded-xl bg-[#08080a] border border-white/15 text-sm text-white focus:outline-none focus:border-white"
+              />
+              <button
+                type="submit"
+                className="w-full py-3.5 rounded-xl bg-white text-[#08080a] font-mono-tech text-xs font-bold tracking-[0.18em] uppercase hover:bg-white/90 transition-colors"
+              >
+                SEND INQUIRY
+              </button>
+              {sent && (
+                <p className="flex items-center gap-2 font-mono-tech text-xs text-teal-300">
+                  <Check size={14} /> Membuka aplikasi email...
+                </p>
+              )}
+            </form>
+          </div>
+        </div>
+
+        {/* GIANT SCROLL-LINKED WORDMARK */}
+        <div className="border-t border-white/10 pt-8 overflow-hidden select-none">
+          <motion.div
+            style={{ x: footerX }}
+            className="font-brutal font-extrabold text-[15vw] leading-[0.82] uppercase whitespace-nowrap text-white/90 will-change-transform"
+          >
+            FAQIHUDDIN —
+          </motion.div>
+          <div className="mt-6 flex items-center justify-between font-mono-tech text-[10px] tracking-[0.18em] text-white/45 uppercase">
+            <span>ACHMAD FAQIHUDDIN</span>
+            <span>JAKARTA, ID • ©2026</span>
+          </div>
+        </div>
       </footer>
     </div>
   );
