@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect, useRef, useMemo } from "react";
 import {
   motion,
   AnimatePresence,
@@ -26,10 +26,48 @@ import {
   Radio,
   ChevronLeft,
   ChevronRight,
+  Terminal,
+  FileText,
+  Download,
+  Search,
 } from "lucide-react";
 
 const BASE_PATH = import.meta.env.BASE_URL || "/";
 const PRIMARY_LOGO_SRC = `${BASE_PATH}assets/img/Logo.png`;
+const CV_PDF_SRC = `${BASE_PATH}assets/CV-Achmad-Faqihuddin.pdf`;
+
+const HR_SUMMARY_TEXT = [
+  "Achmad Faqihuddin, S.T. — Sarjana Teknik Informatika (UHAMKA, 2025)",
+  "Role: Full-Stack Web Developer, UI/UX Designer & Operational Admin",
+  "Tech & Tools: PHP, MySQL, JavaScript, React, TypeScript, Express.js, Supabase, Figma, Tailwind CSS, Excel (MOS Certified)",
+  "Credentials: Microsoft Office Specialist (MOS) Excel 2016 & ITP TOEFL Score 630/677",
+  "Live Portfolio: 5 Deployed Production Web Apps",
+  "WhatsApp: +62 859-3041-1943 | Email: faqihiqih@gmail.com | GitHub: github.com/faqihiqih-sys",
+].join("\n");
+
+const ROLE_LENSES = [
+  {
+    id: "all",
+    label: "VIEW: ALL",
+    badge: "HYBRID ENGINEER & OPS",
+    statement:
+      "Merancang aplikasi web full-stack, sistem operasional berbasis data, dan antarmuka digital presisi dari Jakarta.",
+  },
+  {
+    id: "web",
+    label: "WEB & UI/UX",
+    badge: "FULL-STACK & INTERFACE",
+    statement:
+      "Fokus pada pengembangan web interaktif modern menggunakan React, TypeScript, Vite, Tailwind CSS, dan arsitektur UI/UX responsif.",
+  },
+  {
+    id: "ops",
+    label: "IT & OPS",
+    badge: "SYSTEMS & DATA ADMIN",
+    statement:
+      "Fokus pada sistem informasi operasional, database SQL/MySQL, pelaporan terstruktur (MOS Excel 2016), dan dukungan teknis IT.",
+  },
+];
 
 const PROJECTS = [
   {
@@ -44,6 +82,16 @@ const PROJECTS = [
     summary:
       "Sistem informasi manajemen operasional dapur SPPG Babali dengan antarmuka publik, dashboard admin, visualisasi data distribusi, serta ekspor laporan Excel & PDF terformat.",
     accent: "#38bdf8",
+    webRank: 4,
+    opsRank: 1,
+    xray: {
+      problem:
+        "Pencatatan distribusi harian dan rekap administrasi dapur SPPG membutuhkan ketelitian tinggi namun sebelumnya memakan waktu lama saat menyusun laporan berkala.",
+      architecture:
+        "Membangun sistem web berbasis PHP & MySQL dengan pemisahan antarmuka publik dan dashboard admin, grafik analitik distribusi, serta modul ekspor otomatis ke format Excel & PDF.",
+      impact:
+        "Mempercepat penyusunan laporan operasional harian yang terstandarisasi, meminimalkan selisih pencatatan, dan memudahkan pemantauan data secara terpusat.",
+    },
   },
   {
     id: "02",
@@ -57,6 +105,16 @@ const PROJECTS = [
     summary:
       "Website resmi studio kreatif independen untuk layanan pengembangan website UMKM, desain antarmuka modern, poster digital, dan identitas visual brand.",
     accent: "#e2e8f0",
+    webRank: 3,
+    opsRank: 3,
+    xray: {
+      problem:
+        "Klien UMKM dan brand independen membutuhkan etalase jasa digital yang memuat katalog layanan web, UI/UX, dan portofolio desain dalam satu alur komunikasi cepat.",
+      architecture:
+        "Merancang arsitektur front-end ringan berbasis HTML5, CSS3, dan JavaScript modular dengan optimasi aset visual serta deployment berkelanjutan di Netlify.",
+      impact:
+        "Meningkatkan kejelasan penawaran layanan digital dan mempercepat konversi konsultasi klien langsung melalui kanal WhatsApp dan Fastwork.",
+    },
   },
   {
     id: "03",
@@ -70,6 +128,16 @@ const PROJECTS = [
     summary:
       "Platform korporat logistik depo kontainer maritim dengan struktur tata letak presisi, transisi scroll halus, dan visualisasi alur penyimpanan.",
     accent: "#fbbf24",
+    webRank: 5,
+    opsRank: 2,
+    xray: {
+      problem:
+        "Layanan logistik dan penyimpanan kontainer membutuhkan tampilan profil perusahaan yang modern dan mudah dipahami mitra bisnis secara visual.",
+      architecture:
+        "Mengembangkan antarmuka korporat menggunakan Vite dengan grid struktural presisi, transisi parallax terkontrol, dan hierarki informasi layanan yang ringkas.",
+      impact:
+        "Menyajikan alur operasional depo kontainer secara jelas dan responsif di berbagai ukuran layar perangkat.",
+    },
   },
   {
     id: "04",
@@ -83,6 +151,16 @@ const PROJECTS = [
     summary:
       "Katalog dan etalase fashion digital modern dengan tampilan editorial responsif, eksplorasi koleksi interaktif, dan performa cepat.",
     accent: "#f472b6",
+    webRank: 2,
+    opsRank: 4,
+    xray: {
+      problem:
+        "Etalase katalog pakaian membutuhkan navigasi koleksi yang cepat, ringan di perangkat mobile, dan menonjolkan detail produk tanpa gangguan visual.",
+      architecture:
+        "Dibangun dengan komponen React + Vite dan Tailwind CSS menggunakan struktur kartu produk modular serta state filtering yang responsif.",
+      impact:
+        "Menghasilkan pengalaman menjelajah katalog fashion yang mulus dengan waktu muat cepat di Vercel Edge Network.",
+    },
   },
   {
     id: "05",
@@ -96,6 +174,16 @@ const PROJECTS = [
     summary:
       "Eksplorasi katalog parfum mewah berbasis web interaktif dengan koreografi transisi berlapis, tipografi besar, dan atmosfer gelap.",
     accent: "#c084fc",
+    webRank: 1,
+    opsRank: 5,
+    xray: {
+      problem:
+        "Produk parfum premium memerlukan pengalaman penceritaan visual (*visual storytelling*) berbasis scroll yang terasa imersif namun tetap stabil di layar ponsel.",
+      architecture:
+        "Mengimplementasikan koreografi transisi berbasis progres scroll, lapisan kedalaman visual gelap, dan kontrol viewport yang terkalibrasi untuk perangkat sentuh.",
+      impact:
+        "Menciptakan presentasi produk interaktif berkarakter kuat yang menunjukkan penguasaan animasi front-end modern.",
+    },
   },
 ];
 
@@ -304,7 +392,6 @@ function CipherScrambleText({ text, className = "", trigger = true, duration = 5
   );
 }
 
-// Baseline Slit + Skew Mask Reveal (Works reliably with background-clip: text on mobile)
 function SlitRevealHeading({ children, className = "", delay = 0 }) {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, amount: "some" });
@@ -532,11 +619,19 @@ function ArchitecturalAperturePreloader({ count, visible }) {
 }
 
 // ============================================================================
-// 00B. HERO — MONUMENTAL DUAL-PLANE TYPOGRAPHIC STAGE (ZERO EXTRA CARDS,
-//            100% VISIBLE ON MOBILE CHROME, COUNTER-PARALLAX ECHO & SHEAR)
+// 00B. HERO — MONUMENTAL DUAL-PLANE STAGE + ROLE-LENS SWITCHER & RECRUITER KIT
 // ============================================================================
-function HeroArchitecturalSection({ heroRef, loaded, scrollPct }) {
+function HeroArchitecturalSection({
+  heroRef,
+  loaded,
+  scrollPct,
+  roleLens,
+  setRoleLens,
+  onCopySummary,
+  hrCopied,
+}) {
   const [coords, setCoords] = useState({ x: 512, y: 384 });
+  const activeLens = ROLE_LENSES.find((r) => r.id === roleLens) || ROLE_LENSES[0];
 
   const { scrollYProgress } = useScroll({
     target: heroRef,
@@ -545,13 +640,11 @@ function HeroArchitecturalSection({ heroRef, loaded, scrollPct }) {
 
   const smoothScroll = useSpring(scrollYProgress, { stiffness: 175, damping: 28 });
 
-  // Scroll-Driven Dual-Plane Shear & Letter-Spacing Expansion
   const scrollSkewX = useTransform(smoothScroll, [0, 1], [0, -6]);
   const scrollTracking = useTransform(smoothScroll, [0, 1], ["-0.01em", "0.08em"]);
   const ghostScrollX = useTransform(smoothScroll, [0, 1], ["0%", "14%"]);
   const dividerFill = useTransform(smoothScroll, [0, 0.7], ["30%", "100%"]);
 
-  // Interactive Pointer / Touch Parallax Shift
   const normX = useMotionValue(0);
   const normY = useMotionValue(0);
   const lightX = useMotionValue(50);
@@ -613,7 +706,7 @@ function HeroArchitecturalSection({ heroRef, loaded, scrollPct }) {
         }
       }}
       onTouchEnd={resetInteraction}
-      className="relative w-full h-[100svh] min-h-[620px] bg-[#050507] overflow-hidden flex flex-col justify-between pt-20 pb-7 px-5 sm:px-10 select-none"
+      className="relative w-full min-h-[100svh] bg-[#050507] overflow-hidden flex flex-col justify-between pt-20 pb-7 px-5 sm:px-10 select-none"
     >
       {/* Architectural Grid + Interactive Laser Reticle Hairlines */}
       <div
@@ -637,7 +730,7 @@ function HeroArchitecturalSection({ heroRef, loaded, scrollPct }) {
         className="pointer-events-none absolute inset-0"
       />
 
-      {/* Top Architectural Frame Line (No Repetitive Full Name) */}
+      {/* Top Architectural Frame Line */}
       <div className="relative z-10 max-w-6xl w-full mx-auto flex items-center justify-between gap-3 pb-4 border-b border-white/15 font-mono-tech text-[10px] sm:text-[11px] tracking-[0.2em] text-white/60 uppercase">
         <span className="truncate">
           <CipherScrambleText
@@ -648,33 +741,28 @@ function HeroArchitecturalSection({ heroRef, loaded, scrollPct }) {
         </span>
         <span className="inline-flex items-center gap-2 text-white/90 shrink-0">
           <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-          <CipherScrambleText text="PORTFOLIO // 2026" trigger={loaded} duration={540} />
+          <CipherScrambleText text="OPEN FOR ROLES // 2026" trigger={loaded} duration={540} />
         </span>
       </div>
 
-      {/* Center Monumental Dual-Plane Typographic Stage (Zero Extra Cards) */}
-      <div className="relative z-10 max-w-6xl w-full mx-auto my-auto flex flex-col justify-center">
+      {/* Center Monumental Dual-Plane Typographic Stage */}
+      <div className="relative z-10 max-w-6xl w-full mx-auto my-auto py-4 flex flex-col justify-center">
         {/* Role Discipline Badges */}
-        <div className="flex flex-wrap items-center gap-2 mb-5 sm:mb-7">
+        <div className="flex flex-wrap items-center gap-2 mb-4 sm:mb-6">
           <span className="px-3.5 py-1 rounded-full bg-white text-[#050507] font-mono-tech text-[10px] sm:text-[11px] font-bold tracking-[0.18em] uppercase">
             <CipherScrambleText
-              text="FULL-STACK DEVELOPER"
+              text={activeLens.badge}
               trigger={loaded}
-              duration={620}
+              duration={520}
             />
           </span>
           <span className="px-3.5 py-1 rounded-full border border-white/25 text-white/85 font-mono-tech text-[10px] sm:text-[11px] tracking-[0.18em] uppercase">
-            <CipherScrambleText
-              text="UI/UX ARCHITECT"
-              trigger={loaded}
-              duration={620}
-            />
+            MOS EXCEL • TOEFL 630
           </span>
         </div>
 
-        {/* Dual-Plane Wordmark: Wireframe Echo Layer + Chrome Foreground Layer */}
+        {/* Dual-Plane Wordmark */}
         <div className="relative space-y-1 sm:space-y-2">
-          {/* Background Wireframe Counter-Parallax Echo */}
           <motion.div
             style={{ x: bgGhostX, y: bgGhostY }}
             aria-hidden="true"
@@ -682,13 +770,12 @@ function HeroArchitecturalSection({ heroRef, loaded, scrollPct }) {
           >
             <motion.span
               style={{ x: ghostScrollX }}
-              className="block font-brutal font-extrabold text-[clamp(4.1rem,17vw,12.2rem)] leading-[0.84] uppercase text-stroke-chrome"
+              className="block font-brutal font-extrabold text-[clamp(3.9rem,16vw,11.5rem)] leading-[0.84] uppercase text-stroke-chrome"
             >
               FAQIH.
             </motion.span>
           </motion.div>
 
-          {/* Line 1: FAQIH. (Baseline Slit + Skew Reveal tied directly to loaded) */}
           <div className="overflow-hidden py-1">
             <motion.div
               initial={{ y: "105%", skewY: 4 }}
@@ -699,14 +786,13 @@ function HeroArchitecturalSection({ heroRef, loaded, scrollPct }) {
             >
               <motion.h1
                 style={{ letterSpacing: scrollTracking, skewX: pointerSkew }}
-                className="font-brutal font-extrabold text-[clamp(4.1rem,17vw,12.2rem)] leading-[0.84] uppercase chrome-text"
+                className="font-brutal font-extrabold text-[clamp(3.9rem,16vw,11.5rem)] leading-[0.84] uppercase chrome-text"
               >
                 FAQIH<span className="text-white">.</span>
               </motion.h1>
             </motion.div>
           </div>
 
-          {/* Line 2: Digital PORTFOLIO */}
           <div className="overflow-hidden py-1">
             <motion.div
               initial={{ y: "105%", skewY: -3 }}
@@ -714,10 +800,10 @@ function HeroArchitecturalSection({ heroRef, loaded, scrollPct }) {
               transition={{ duration: 0.72, ease: [0.19, 1, 0.22, 1], delay: 0.16 }}
               className="flex flex-wrap items-baseline gap-x-4 gap-y-1 will-change-transform"
             >
-              <span className="font-sharp-metal text-[clamp(2.4rem,8.2vw,6.2rem)] leading-[0.94] text-white">
+              <span className="font-sharp-metal text-[clamp(2.3rem,8vw,5.8rem)] leading-[0.94] text-white">
                 Digital
               </span>
-              <span className="font-brutal font-extrabold text-[clamp(1.9rem,7vw,5.6rem)] leading-[0.9] uppercase text-stroke-chrome">
+              <span className="font-brutal font-extrabold text-[clamp(1.85rem,6.8vw,5.2rem)] leading-[0.9] uppercase text-stroke-chrome">
                 PORTFOLIO
               </span>
             </motion.div>
@@ -725,38 +811,79 @@ function HeroArchitecturalSection({ heroRef, loaded, scrollPct }) {
         </div>
 
         {/* Scroll-Driven Architectural Ruler Line */}
-        <div className="my-6 sm:my-8 w-full h-[1px] bg-white/12 overflow-hidden">
+        <div className="my-5 sm:my-7 w-full h-[1px] bg-white/12 overflow-hidden">
           <motion.div
             style={{ width: dividerFill }}
             className="h-full bg-white/80 will-change-transform"
           />
         </div>
 
-        {/* Concise Portfolio Statement & Clean Action Row */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-          <p className="text-sm sm:text-base text-white/75 max-w-xl leading-relaxed">
-            Merancang aplikasi web full-stack, sistem operasional berbasis data,
-            dan antarmuka digital presisi dari Jakarta.
-          </p>
+        {/* Dynamic Role Statement + Mechanical Role-Lens Switcher + 1-Click Recruiter Kit */}
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5">
+          <div className="space-y-3.5 max-w-xl">
+            <p className="text-sm sm:text-base text-white/80 leading-relaxed">
+              {activeLens.statement}
+            </p>
 
-          <div className="flex flex-wrap items-center gap-3 shrink-0">
+            {/* Compact Mechanical Role-Lens Switcher */}
+            <div className="inline-flex flex-wrap items-center gap-1 p-1 rounded-full bg-white/[0.04] border border-white/15">
+              {ROLE_LENSES.map((lens) => {
+                const active = roleLens === lens.id;
+                return (
+                  <button
+                    key={lens.id}
+                    type="button"
+                    onClick={() => setRoleLens(lens.id)}
+                    className={`px-3 py-1 rounded-full font-mono-tech text-[10px] tracking-[0.14em] uppercase transition-all ${
+                      active
+                        ? "bg-white text-[#050507] font-bold"
+                        : "text-white/65 hover:text-white"
+                    }`}
+                  >
+                    {lens.label}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* 1-Click Recruiter Kit Actions */}
+          <div className="flex flex-wrap items-center gap-2.5 shrink-0">
             <a
               href="#work"
-              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-white text-[#050507] font-mono-tech text-[11px] font-bold tracking-[0.16em] uppercase hover:bg-slate-200 transition-colors"
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-white text-[#050507] font-mono-tech text-[10.5px] font-bold tracking-[0.15em] uppercase hover:bg-slate-200 transition-colors"
             >
-              EXPLORE 05 WORKS <ArrowUpRight size={15} />
+              05 WORKS <ArrowUpRight size={14} />
             </a>
-            <a
-              href="#about"
-              className="inline-flex items-center gap-2 px-5 py-3.5 rounded-full border border-white/25 hover:border-white text-white font-mono-tech text-[11px] tracking-[0.16em] uppercase transition-colors"
+
+            <button
+              type="button"
+              onClick={onCopySummary}
+              className="inline-flex items-center gap-2 px-4 py-3 rounded-full border border-white/25 hover:border-white bg-white/[0.03] text-white font-mono-tech text-[10.5px] tracking-[0.14em] uppercase transition-colors"
             >
-              ABOUT ME
+              {hrCopied ? (
+                <>
+                  <Check size={14} className="text-emerald-400" /> HR SUMMARY COPIED
+                </>
+              ) : (
+                <>
+                  <Copy size={13} /> COPY HR SUMMARY
+                </>
+              )}
+            </button>
+
+            <a
+              href={CV_PDF_SRC}
+              download="CV-Achmad-Faqihuddin.pdf"
+              className="inline-flex items-center gap-2 px-4 py-3 rounded-full border border-white/25 hover:border-white bg-white/[0.03] text-white font-mono-tech text-[10.5px] tracking-[0.14em] uppercase transition-colors"
+            >
+              <Download size={13} /> CV PDF
             </a>
           </div>
         </div>
       </div>
 
-      {/* Bottom Architectural Footer Hairline with Live Optical Coordinates */}
+      {/* Bottom Architectural Footer Hairline */}
       <div className="relative z-10 max-w-6xl w-full mx-auto pt-4 border-t border-white/15 flex items-center justify-between gap-4 font-mono-tech text-[10px] tracking-[0.2em] text-white/50 uppercase">
         <span className="tabular-nums">
           AXIS // {String(coords.x).padStart(3, "0")}·{String(coords.y).padStart(3, "0")} •{" "}
@@ -822,8 +949,8 @@ function WebsiteScreenshot({ project }) {
   );
 }
 
-// 01. WORK — 3D SCROLL DECK WITH TAP/SWIPE FLIP
-function DeckCard({ project, index, total, progress }) {
+// 01. WORK — 3D SCROLL DECK WITH TAP/SWIPE FLIP + ENGINEERING X-RAY TRIGGER
+function DeckCard({ project, index, total, progress, onOpenXray }) {
   const [flipped, setFlipped] = useState(false);
   const [isInteractable, setIsInteractable] = useState(index === 0);
   const touchStartX = useRef(0);
@@ -904,7 +1031,7 @@ function DeckCard({ project, index, total, progress }) {
           perspective: "1400px",
           pointerEvents: isInteractable ? "auto" : "none",
         }}
-        className="relative w-full max-w-xl h-[470px] sm:h-[510px] cursor-pointer select-none"
+        className="relative w-full max-w-xl h-[475px] sm:h-[515px] cursor-pointer select-none"
       >
         <motion.div
           initial={false}
@@ -943,7 +1070,7 @@ function DeckCard({ project, index, total, progress }) {
               <span className="inline-flex items-center gap-1.5 text-white font-bold">
                 <RotateCw size={13} style={{ color: project.accent }} /> TAP / SWIPE TO FLIP
               </span>
-              <span className="text-white/60">{project.id} / 05</span>
+              <span className="text-white/60">0{index + 1} / 05</span>
             </div>
           </div>
         </motion.div>
@@ -985,15 +1112,28 @@ function DeckCard({ project, index, total, progress }) {
               ))}
             </div>
 
-            <a
-              href={project.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={(e) => e.stopPropagation()}
-              className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white text-[#050507] font-mono-tech text-xs font-bold tracking-[0.15em] uppercase hover:bg-slate-200 transition-colors"
-            >
-              VISIT LIVE WEBSITE <ArrowUpRight size={15} />
-            </a>
+            <div className="flex flex-wrap items-center gap-2.5">
+              <a
+                href={project.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={(e) => e.stopPropagation()}
+                className="inline-flex items-center gap-2 px-4 py-3 rounded-xl bg-white text-[#050507] font-mono-tech text-[11px] font-bold tracking-[0.14em] uppercase hover:bg-slate-200 transition-colors"
+              >
+                VISIT LIVE <ArrowUpRight size={14} />
+              </a>
+
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onOpenXray(project);
+                }}
+                className="inline-flex items-center gap-2 px-4 py-3 rounded-xl border border-white/30 hover:border-white bg-white/[0.05] text-white font-mono-tech text-[11px] font-bold tracking-[0.14em] uppercase transition-colors"
+              >
+                <FileText size={13} style={{ color: project.accent }} /> CASE BRIEF +
+              </button>
+            </div>
           </div>
 
           <div className="pt-3.5 border-t border-white/15 flex items-center justify-between font-mono-tech text-[10px] tracking-[0.16em] text-white/60 uppercase">
@@ -1005,6 +1145,108 @@ function DeckCard({ project, index, total, progress }) {
         </motion.div>
       </div>
     </motion.div>
+  );
+}
+
+// ENGINEERING X-RAY CASE BRIEF DRAWER/MODAL
+function EngineeringXrayModal({ project, onClose }) {
+  return (
+    <AnimatePresence>
+      {project && (
+        <motion.div
+          initial={{ clipPath: "inset(50% 0 50% 0)" }}
+          animate={{ clipPath: "inset(0% 0 0% 0)" }}
+          exit={{ clipPath: "inset(50% 0 50% 0)" }}
+          transition={{ duration: 0.34, ease: [0.22, 1, 0.36, 1] }}
+          onClick={onClose}
+          className="fixed inset-0 z-[92] bg-black/85 backdrop-blur-sm flex items-center justify-center p-4"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="w-full max-w-xl rounded-3xl chrome-bevel border border-white/30 p-6 sm:p-8 space-y-5 max-h-[88svh] overflow-y-auto"
+          >
+            <div className="flex items-center justify-between gap-2 pb-3 border-b border-white/15">
+              <span className="px-3 py-1 rounded-full bg-white text-[#050507] font-mono-tech text-[10px] font-bold tracking-[0.16em] uppercase">
+                ENGINEERING X-RAY // {project.code}
+              </span>
+              <button
+                type="button"
+                onClick={onClose}
+                className="p-2 rounded-full bg-white/10 hover:bg-white hover:text-[#050507] text-white transition-colors"
+              >
+                <X size={15} />
+              </button>
+            </div>
+
+            <div>
+              <h3 className="font-brutal font-extrabold text-2xl sm:text-3xl uppercase text-white">
+                {project.title}
+              </h3>
+              <p
+                style={{ color: project.accent }}
+                className="font-mono-tech text-[11px] tracking-[0.16em] uppercase mt-1"
+              >
+                {project.category} • {project.domain}
+              </p>
+            </div>
+
+            <div className="space-y-3">
+              <div className="p-4 rounded-2xl bg-[#07080b] border border-white/15">
+                <span className="font-mono-tech text-[10px] tracking-[0.18em] text-white/50 uppercase block mb-1">
+                  01 // PROBLEM STATEMENT
+                </span>
+                <p className="text-xs sm:text-sm text-white/85 leading-relaxed">
+                  {project.xray.problem}
+                </p>
+              </div>
+
+              <div className="p-4 rounded-2xl bg-[#07080b] border border-white/15">
+                <span
+                  style={{ color: project.accent }}
+                  className="font-mono-tech text-[10px] tracking-[0.18em] uppercase block mb-1"
+                >
+                  02 // SYSTEM ARCHITECTURE &amp; STACK
+                </span>
+                <p className="text-xs sm:text-sm text-white/85 leading-relaxed">
+                  {project.xray.architecture}
+                </p>
+              </div>
+
+              <div className="p-4 rounded-2xl bg-[#07080b] border border-white/15">
+                <span className="font-mono-tech text-[10px] tracking-[0.18em] text-emerald-400 uppercase block mb-1">
+                  03 // MEASURABLE IMPACT
+                </span>
+                <p className="text-xs sm:text-sm text-white/85 leading-relaxed">
+                  {project.xray.impact}
+                </p>
+              </div>
+            </div>
+
+            <div className="pt-2 flex items-center justify-between gap-3">
+              <div className="flex flex-wrap gap-1.5">
+                {project.stack.map((s) => (
+                  <span
+                    key={s}
+                    className="px-2.5 py-1 rounded bg-white/[0.06] border border-white/15 font-mono-tech text-[10px] text-white/80"
+                  >
+                    {s}
+                  </span>
+                ))}
+              </div>
+
+              <a
+                href={project.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="shrink-0 inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-white text-[#050507] font-mono-tech text-[10px] font-bold tracking-[0.14em] uppercase hover:bg-slate-200 transition-colors"
+              >
+                LIVE SITE <ArrowUpRight size={13} />
+              </a>
+            </div>
+          </div>
+        </motion.div>
+      )}
+    </AnimatePresence>
   );
 }
 
@@ -1148,9 +1390,8 @@ function AboutCardArtwork({ type, accent, isExpanded }) {
 }
 
 // 02. ABOUT — EXPANDING HORIZONTAL INDEX CARDS + KINETIC PARALLAX WATERMARK
-function ExpandingAboutSection() {
+function ExpandingAboutSection({ activeIdx, setActiveIdx }) {
   const sectionRef = useRef(null);
-  const [activeIdx, setActiveIdx] = useState(0);
   const [modalCard, setModalCard] = useState(null);
   const cardRefs = useRef([]);
 
@@ -1338,8 +1579,7 @@ function ExpandingAboutSection() {
 // ============================================================================
 // 03. CREDENTIALS & EXPERIENCE — 3D FANNED ARC / ORBITAL ROLODEX STAGE
 // ============================================================================
-function OrbitalFanDossierSection() {
-  const [activeIdx, setActiveIdx] = useState(0);
+function OrbitalFanDossierSection({ activeIdx, setActiveIdx }) {
   const [isMobile, setIsMobile] = useState(false);
   const touchStartX = useRef(0);
   const touchStartY = useRef(0);
@@ -1395,7 +1635,7 @@ function OrbitalFanDossierSection() {
       </div>
 
       <div className="relative z-10 max-w-5xl mx-auto">
-        <div className="mb-10 sm:mb-12 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+        <div className="mb-10 sm:mb-12 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
           <div>
             <span className="font-mono-tech text-[10px] sm:text-[11px] tracking-[0.22em] text-slate-400 uppercase block mb-1">
               <CipherScrambleText text="(03) ORBITAL CREDENTIAL ARC" />
@@ -1406,9 +1646,16 @@ function OrbitalFanDossierSection() {
               </h2>
             </SlitRevealHeading>
           </div>
-          <span className="font-mono-tech text-[10px] text-white/55 uppercase">
-            TAP SIDE CARD OR SWIPE TO ROTATE ARC
-          </span>
+
+          {/* Quantified Proof Strip */}
+          <div className="flex flex-wrap items-center gap-1.5 font-mono-tech text-[9.5px] tracking-[0.14em] uppercase">
+            <span className="px-2.5 py-1 rounded-full bg-white/[0.06] border border-white/15 text-sky-300">
+              MOS EXCEL 2016
+            </span>
+            <span className="px-2.5 py-1 rounded-full bg-white/[0.06] border border-white/15 text-amber-300">
+              TOEFL 630 / 677
+            </span>
+          </div>
         </div>
 
         <div
@@ -1580,7 +1827,14 @@ function OrbitalFanDossierSection() {
 }
 
 // 04. CONTACT — SPOTLIGHT BENTO CHANNEL TILES + DISPATCH CONSOLE
-function ContactSpotlightSection({ formData, setFormData, handleSubmit, sent }) {
+function ContactSpotlightSection({
+  formData,
+  setFormData,
+  handleSubmit,
+  sent,
+  onCopySummary,
+  hrCopied,
+}) {
   const [copiedKey, setCopiedKey] = useState("");
   const [selectedTopic, setSelectedTopic] = useState(BRIEF_TOPICS[0]);
 
@@ -1598,21 +1852,39 @@ function ContactSpotlightSection({ formData, setFormData, handleSubmit, sent }) 
       className="relative z-20 bg-[#07080b] border-t border-white/15 pt-24 pb-20 px-4 sm:px-10 overflow-hidden"
     >
       <div className="max-w-5xl mx-auto">
-        <div className="mb-12">
-          <span className="font-mono-tech text-[10px] sm:text-[11px] tracking-[0.22em] text-slate-400 uppercase block mb-2">
-            <CipherScrambleText text="(04) DIRECT DISPATCH & CHANNELS" />
-          </span>
+        <div className="mb-12 flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div>
+            <span className="font-mono-tech text-[10px] sm:text-[11px] tracking-[0.22em] text-slate-400 uppercase block mb-2">
+              <CipherScrambleText text="(04) DIRECT DISPATCH & CHANNELS" />
+            </span>
 
-          <SlitRevealHeading>
-            <h2 className="font-brutal font-extrabold text-3xl sm:text-6xl uppercase chrome-text leading-[0.94]">
-              INITIATE
-            </h2>
-          </SlitRevealHeading>
-          <SlitRevealHeading delay={0.08}>
-            <h2 className="font-brutal font-extrabold text-3xl sm:text-6xl uppercase text-stroke-chrome leading-[0.94]">
-              COLLABORATION.
-            </h2>
-          </SlitRevealHeading>
+            <SlitRevealHeading>
+              <h2 className="font-brutal font-extrabold text-3xl sm:text-6xl uppercase chrome-text leading-[0.94]">
+                INITIATE
+              </h2>
+            </SlitRevealHeading>
+            <SlitRevealHeading delay={0.08}>
+              <h2 className="font-brutal font-extrabold text-3xl sm:text-6xl uppercase text-stroke-chrome leading-[0.94]">
+                COLLABORATION.
+              </h2>
+            </SlitRevealHeading>
+          </div>
+
+          <button
+            type="button"
+            onClick={onCopySummary}
+            className="self-start md:self-auto inline-flex items-center gap-2 px-4 py-2.5 rounded-full border border-white/25 hover:border-white bg-white/[0.04] text-white font-mono-tech text-[10px] tracking-[0.15em] uppercase transition-colors"
+          >
+            {hrCopied ? (
+              <>
+                <Check size={13} className="text-emerald-400" /> HR SUMMARY COPIED
+              </>
+            ) : (
+              <>
+                <Copy size={13} /> COPY RECRUITER BRIEF
+              </>
+            )}
+          </button>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
@@ -1760,6 +2032,188 @@ function ContactSpotlightSection({ formData, setFormData, handleSubmit, sent }) 
   );
 }
 
+// ============================================================================
+// INTERACTIVE COMMAND PALETTE ([ CMD // K ]) FOR TECH LEAD & HR REVIEWERS
+// ============================================================================
+function CommandPaletteModal({
+  open,
+  onClose,
+  onSetRoleLens,
+  onCopySummary,
+  onJumpToSection,
+}) {
+  const [query, setQuery] = useState("");
+
+  useEffect(() => {
+    if (open) setQuery("");
+  }, [open]);
+
+  const commands = [
+    {
+      id: "copy-hr",
+      label: "> copy hr summary",
+      desc: "Salin ringkasan profil, gelar S.T., MOS Excel & TOEFL 630 ke clipboard",
+      tag: "RECRUITER",
+      action: () => {
+        onCopySummary();
+        onClose();
+      },
+    },
+    {
+      id: "lens-web",
+      label: "> focus: web & ui/ux",
+      desc: "Prioritaskan proyek Front-End, React, Vite & UI/UX Architecture",
+      tag: "LENS",
+      action: () => {
+        onSetRoleLens("web");
+        onJumpToSection("work");
+        onClose();
+      },
+    },
+    {
+      id: "lens-ops",
+      label: "> focus: it & ops system",
+      desc: "Prioritaskan sistem operasional SPPG Babali, SQL & administrasi data",
+      tag: "LENS",
+      action: () => {
+        onSetRoleLens("ops");
+        onJumpToSection("work");
+        onClose();
+      },
+    },
+    {
+      id: "verify-mos",
+      label: "> verify mos excel 2016",
+      desc: "Buka kartu sertifikasi resmi Microsoft Office Specialist (Certiport)",
+      tag: "PROOF",
+      action: () => {
+        onJumpToSection("credentials", { credentialIdx: 1 });
+        onClose();
+      },
+    },
+    {
+      id: "verify-toefl",
+      label: "> verify toefl 630",
+      desc: "Buka kartu skor ITP TOEFL Prediction 630 / 677",
+      tag: "PROOF",
+      action: () => {
+        onJumpToSection("credentials", { credentialIdx: 2 });
+        onClose();
+      },
+    },
+    {
+      id: "inspect-stack",
+      label: "> inspect tech stack",
+      desc: "Lihat daftar lengkap bahasa pemrograman, database & tools",
+      tag: "STACK",
+      action: () => {
+        onJumpToSection("about", { aboutIdx: 1 });
+        onClose();
+      },
+    },
+    {
+      id: "github-open",
+      label: "> open github archive",
+      desc: "Buka profil repositori github.com/faqihiqih-sys",
+      tag: "EXTERNAL",
+      action: () => {
+        window.open("https://github.com/faqihiqih-sys", "_blank", "noopener,noreferrer");
+        onClose();
+      },
+    },
+    {
+      id: "schedule-wa",
+      label: "> schedule interview (whatsapp)",
+      desc: "Hubungi langsung via WhatsApp dengan templat undangan interview",
+      tag: "DIRECT",
+      action: () => {
+        const msg = encodeURIComponent(
+          "Halo Faqih, kami telah meninjau portofolio Anda dan ingin mengundang untuk sesi diskusi/interview."
+        );
+        window.open(`https://wa.me/6285930411943?text=${msg}`, "_blank", "noopener,noreferrer");
+        onClose();
+      },
+    },
+  ];
+
+  const filtered = commands.filter(
+    (c) =>
+      c.label.toLowerCase().includes(query.toLowerCase()) ||
+      c.desc.toLowerCase().includes(query.toLowerCase()) ||
+      c.tag.toLowerCase().includes(query.toLowerCase())
+  );
+
+  return (
+    <AnimatePresence>
+      {open && (
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.2 }}
+          onClick={onClose}
+          className="fixed inset-0 z-[95] bg-black/80 backdrop-blur-sm flex items-start justify-center pt-20 sm:pt-28 px-4"
+        >
+          <motion.div
+            initial={{ y: -14, scale: 0.98 }}
+            animate={{ y: 0, scale: 1 }}
+            exit={{ y: -10, scale: 0.98 }}
+            transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+            onClick={(e) => e.stopPropagation()}
+            className="w-full max-w-lg rounded-3xl chrome-bevel border border-white/30 overflow-hidden shadow-[0_32px_90px_rgba(0,0,0,0.95)]"
+          >
+            <div className="flex items-center gap-3 px-5 py-4 border-b border-white/15 bg-[#07080b]">
+              <Search size={16} className="text-white/55 shrink-0" />
+              <input
+                type="text"
+                autoFocus
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder="Ketik perintah (misal: excel, toefl, stack, interview)..."
+                className="w-full bg-transparent font-mono-tech text-xs text-white placeholder:text-white/35 focus:outline-none"
+              />
+              <button
+                type="button"
+                onClick={onClose}
+                className="px-2 py-1 rounded bg-white/10 font-mono-tech text-[10px] text-white/75 hover:bg-white hover:text-[#050507] transition-colors"
+              >
+                ESC
+              </button>
+            </div>
+
+            <div className="max-h-[340px] overflow-y-auto p-2.5 space-y-1">
+              {filtered.length > 0 ? (
+                filtered.map((cmd) => (
+                  <button
+                    key={cmd.id}
+                    type="button"
+                    onClick={cmd.action}
+                    className="w-full text-left px-3.5 py-3 rounded-2xl hover:bg-white/[0.08] border border-transparent hover:border-white/15 transition-colors flex items-center justify-between gap-3 group"
+                  >
+                    <div>
+                      <p className="font-mono-tech text-xs font-bold text-white group-hover:text-sky-300 transition-colors">
+                        {cmd.label}
+                      </p>
+                      <p className="text-[11px] text-white/60 mt-0.5">{cmd.desc}</p>
+                    </div>
+                    <span className="shrink-0 px-2 py-0.5 rounded bg-white/[0.06] border border-white/15 font-mono-tech text-[9px] text-white/70">
+                      {cmd.tag}
+                    </span>
+                  </button>
+                ))
+              ) : (
+                <div className="py-8 text-center font-mono-tech text-xs text-white/45">
+                  PERINTAH TIDAK DITEMUKAN
+                </div>
+              )}
+            </div>
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>
+  );
+}
+
 // 05. FOOTER — KINETIC HORIZON MONOLITH + REAL-TIME JAKARTA CLOCK + TOP THRUSTER
 function KineticMonolithFooter() {
   const footerRef = useRef(null);
@@ -1890,8 +2344,26 @@ export default function App() {
   const [formData, setFormData] = useState({ name: "", email: "", message: "" });
   const [sent, setSent] = useState(false);
 
+  // Recruiter & Reviewer Enhancement States
+  const [roleLens, setRoleLens] = useState("all");
+  const [hrCopied, setHrCopied] = useState(false);
+  const [xrayProject, setXrayProject] = useState(null);
+  const [cmdOpen, setCmdOpen] = useState(false);
+  const [aboutActiveIdx, setAboutActiveIdx] = useState(0);
+  const [credentialActiveIdx, setCredentialActiveIdx] = useState(0);
+
   const heroRef = useRef(null);
   const deckRef = useRef(null);
+
+  const sortedProjects = useMemo(() => {
+    if (roleLens === "web") {
+      return [...PROJECTS].sort((a, b) => a.webRank - b.webRank);
+    }
+    if (roleLens === "ops") {
+      return [...PROJECTS].sort((a, b) => a.opsRank - b.opsRank);
+    }
+    return PROJECTS;
+  }, [roleLens]);
 
   useEffect(() => {
     document.body.style.overflow = "hidden";
@@ -1919,11 +2391,24 @@ export default function App() {
       );
       setScrollPct(Math.min(100, Math.max(0, Math.round((y / maxScroll) * 100))));
     };
+
+    const onKeyDown = (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        setCmdOpen((prev) => !prev);
+      } else if (e.key === "Escape") {
+        setCmdOpen(false);
+        setXrayProject(null);
+      }
+    };
+
     window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("keydown", onKeyDown);
 
     return () => {
       clearInterval(timer);
       window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("keydown", onKeyDown);
       document.body.style.overflow = "";
     };
   }, []);
@@ -1937,6 +2422,21 @@ export default function App() {
     damping: 26,
     mass: 0.25,
   });
+
+  const handleCopySummary = () => {
+    navigator.clipboard?.writeText(HR_SUMMARY_TEXT);
+    setHrCopied(true);
+    setTimeout(() => setHrCopied(false), 2200);
+  };
+
+  const handleJumpToSection = (sectionId, opts = {}) => {
+    if (typeof opts.aboutIdx === "number") setAboutActiveIdx(opts.aboutIdx);
+    if (typeof opts.credentialIdx === "number") setCredentialActiveIdx(opts.credentialIdx);
+    const el = document.getElementById(sectionId);
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  };
 
   const handleSubmit = (e, topic = "Project Inquiry") => {
     e.preventDefault();
@@ -1955,10 +2455,10 @@ export default function App() {
       {/* 00. Minimalist Architectural Aperture Shutter Preloader */}
       <ArchitecturalAperturePreloader count={count} visible={!loaded} />
 
-      {/* Floating Pill Navbar */}
+      {/* Floating Pill Navbar with Command Palette Trigger */}
       <header className="fixed top-4 inset-x-0 z-50 px-3 flex justify-center pointer-events-none">
         <nav
-          className={`pointer-events-auto flex items-center gap-3.5 sm:gap-6 px-4 sm:px-5 py-2.5 rounded-full backdrop-blur-md border font-mono-tech text-[10px] sm:text-[11px] tracking-[0.16em] uppercase transition-all duration-300 ${
+          className={`pointer-events-auto flex items-center gap-3 sm:gap-5 px-3.5 sm:px-5 py-2 rounded-full backdrop-blur-md border font-mono-tech text-[10px] sm:text-[11px] tracking-[0.15em] uppercase transition-all duration-300 ${
             scrolledNav
               ? "bg-[#11131a]/95 border-white/30 shadow-[0_12px_35px_rgba(0,0,0,0.85)]"
               : "bg-[#0a0b0f]/80 border-white/15 shadow-xl"
@@ -1976,29 +2476,41 @@ export default function App() {
           <a href="#credentials" className="text-white/65 hover:text-white transition-colors">
             DOSSIER
           </a>
-          <a href="#contact" className="text-white/65 hover:text-white transition-colors">
+          <a href="#contact" className="hidden sm:inline text-white/65 hover:text-white transition-colors">
             CONTACT
           </a>
-          <span className="pl-2 border-l border-white/15 text-slate-300 font-bold tabular-nums">
-            {String(scrollPct).padStart(2, "0")}%
-          </span>
+
+          <button
+            type="button"
+            onClick={() => setCmdOpen(true)}
+            title="Buka Command Palette (Ctrl+K)"
+            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/10 hover:bg-white hover:text-[#050507] text-white font-bold text-[9.5px] tracking-[0.14em] transition-colors"
+          >
+            <Terminal size={11} /> CMD // K
+          </button>
         </nav>
       </header>
 
-      {/* 00. Dual-Plane Monumental Typographic Hero */}
+      {/* 00. Dual-Plane Hero + Role-Lens Switcher + Recruiter Kit */}
       <HeroArchitecturalSection
         heroRef={heroRef}
         loaded={loaded}
         scrollPct={scrollPct}
+        roleLens={roleLens}
+        setRoleLens={setRoleLens}
+        onCopySummary={handleCopySummary}
+        hrCopied={hrCopied}
       />
 
-      {/* 01. Live Websites 3D Deck */}
+      {/* 01. Live Websites 3D Deck + Engineering X-Ray */}
       <section ref={deckRef} id="work" className="relative w-full h-[430svh] bg-[#050507]">
         <div className="sticky top-0 w-full h-[100svh] overflow-hidden obsidian-mesh flex flex-col justify-between py-20">
-          <div className="max-w-5xl w-full mx-auto px-4 sm:px-8 flex items-end justify-between">
+          <div className="max-w-5xl w-full mx-auto px-4 sm:px-8 flex items-end justify-between gap-2">
             <div>
               <span className="font-mono-tech text-[10px] sm:text-[11px] tracking-[0.22em] text-slate-400 uppercase block mb-1">
-                <CipherScrambleText text="(01) DEPLOYED WEB ARCHIVE" />
+                <CipherScrambleText
+                  text={`(01) DEPLOYED WEB ARCHIVE • ${roleLens.toUpperCase()}`}
+                />
               </span>
               <SlitRevealHeading>
                 <h2 className="font-brutal font-extrabold text-2xl sm:text-5xl uppercase chrome-text">
@@ -2006,34 +2518,41 @@ export default function App() {
                 </h2>
               </SlitRevealHeading>
             </div>
-            <span className="font-mono-tech text-[10px] sm:text-xs text-white/60 uppercase">
-              TAP / SWIPE CARD
+            <span className="px-2.5 py-1 rounded-full bg-white/[0.06] border border-white/15 font-mono-tech text-[9.5px] sm:text-[10px] text-white/80 uppercase shrink-0">
+              05 LIVE URLS
             </span>
           </div>
 
           <div className="relative flex-1 w-full max-w-5xl mx-auto my-2">
-            {PROJECTS.map((project, idx) => (
+            {sortedProjects.map((project, idx) => (
               <DeckCard
-                key={project.id}
+                key={`${roleLens}-${project.id}`}
                 project={project}
                 index={idx}
-                total={PROJECTS.length}
+                total={sortedProjects.length}
                 progress={smoothDeck}
+                onOpenXray={setXrayProject}
               />
             ))}
           </div>
 
           <div className="text-center font-mono-tech text-[10px] tracking-[0.2em] text-white/50 uppercase">
-            SCROLL TO CYCLE • TAP OR SWIPE CARD TO ROTATE 3D
+            SCROLL TO CYCLE • FLIP CARD FOR CASE BRIEF
           </div>
         </div>
       </section>
 
       {/* 02. About — Expanding Horizontal Cards + Kinetic Watermark */}
-      <ExpandingAboutSection />
+      <ExpandingAboutSection
+        activeIdx={aboutActiveIdx}
+        setActiveIdx={setAboutActiveIdx}
+      />
 
       {/* 03. Credentials & Experience — 3D Orbital Fanned Arc Stage */}
-      <OrbitalFanDossierSection />
+      <OrbitalFanDossierSection
+        activeIdx={credentialActiveIdx}
+        setActiveIdx={setCredentialActiveIdx}
+      />
 
       {/* 04. Contact — Spotlight Channel Bento + Dispatch Console */}
       <ContactSpotlightSection
@@ -2041,10 +2560,27 @@ export default function App() {
         setFormData={setFormData}
         handleSubmit={handleSubmit}
         sent={sent}
+        onCopySummary={handleCopySummary}
+        hrCopied={hrCopied}
       />
 
       {/* 05. Footer — Kinetic Horizon Monolith */}
       <KineticMonolithFooter />
+
+      {/* Engineering X-Ray Case Study Modal */}
+      <EngineeringXrayModal
+        project={xrayProject}
+        onClose={() => setXrayProject(null)}
+      />
+
+      {/* Interactive Command Palette Modal */}
+      <CommandPaletteModal
+        open={cmdOpen}
+        onClose={() => setCmdOpen(false)}
+        onSetRoleLens={setRoleLens}
+        onCopySummary={handleCopySummary}
+        onJumpToSection={handleJumpToSection}
+      />
     </div>
   );
 }
