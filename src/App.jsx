@@ -34,7 +34,7 @@ import {
 
 const BASE_PATH = import.meta.env.BASE_URL || "/";
 const PRIMARY_LOGO_SRC = `${BASE_PATH}assets/img/Logo.png`;
-const CV_PDF_SRC = `${BASE_PATH}assets/CV-Achmad-Faqihuddin.pdf`;
+const CV_PDF_SRC = `${BASE_PATH}assets/doc/CV-Achmad-Faqihuddin.pdf`;
 
 const HR_SUMMARY_TEXT = [
   "Achmad Faqihuddin, S.T. — Sarjana Teknik Informatika (UHAMKA, 2025)",
@@ -178,7 +178,7 @@ const PROJECTS = [
     opsRank: 5,
     xray: {
       problem:
-        "Produk parfum premium memerlukan pengalaman penceritaan visual (*visual storytelling*) berbasis scroll yang terasa imersif namun tetap stabil di layar ponsel.",
+        "Produk parfum premium memerlukan pengalaman penceritaan visual berbasis scroll yang terasa imersif namun tetap stabil di layar ponsel.",
       architecture:
         "Mengimplementasikan koreografi transisi berbasis progres scroll, lapisan kedalaman visual gelap, dan kontrol viewport yang terkalibrasi untuk perangkat sentuh.",
       impact:
@@ -259,6 +259,7 @@ const DOSSIER_ITEMS = [
     accent: "#e2e8f0",
     metrics: ["GRADUATED 2025", "INFORMATICS ENGINEERING", "SYSTEM ARCHITECTURE"],
     desc: "Fokus pada pengembangan aplikasi web full-stack, perancangan sistem informasi, manajemen basis data SQL/MySQL, dan rekayasa antarmuka pengguna.",
+    docUrl: null,
   },
   {
     index: "02",
@@ -271,6 +272,7 @@ const DOSSIER_ITEMS = [
     accent: "#38bdf8",
     metrics: ["CERTIPORT VERIFIED", "DATA MODELING", "ADVANCED FORMULAS"],
     desc: "Sertifikasi internasional untuk pengolahan data skala besar, formula analitik tingkat lanjut, otomatisasi tabel, dan pelaporan operasional.",
+    docUrl: `${BASE_PATH}assets/doc/Sertifikat-MOS-Excel-2016.pdf`,
   },
   {
     index: "03",
@@ -283,6 +285,7 @@ const DOSSIER_ITEMS = [
     accent: "#fbbf24",
     metrics: ["LISTENING 63", "STRUCTURE 60", "READING 66"],
     desc: "Capaian skor tinggi pada Listening Comprehension (63), Structure & Written Expression (60), dan Reading Comprehension (66).",
+    docUrl: `${BASE_PATH}assets/doc/Sertifikat-ITP-TOEFL-630.pdf`,
   },
   {
     index: "04",
@@ -295,6 +298,7 @@ const DOSSIER_ITEMS = [
     accent: "#34d399",
     metrics: ["JAKARTA TIMUR", "WORKFORCE DATA", "DAILY REPORTING"],
     desc: "Mengelola administrasi operasional unit, pendataan tenaga kerja, koordinasi rekrutmen, serta digitalisasi pelaporan harian.",
+    docUrl: null,
   },
   {
     index: "05",
@@ -307,6 +311,7 @@ const DOSSIER_ITEMS = [
     accent: "#c084fc",
     metrics: ["2022 — 2025", "DIGITAL ARCHIVES", "ACADEMIC OPS"],
     desc: "Bertanggung jawab atas pengelolaan arsip digital institusi, administrasi akademik, serta penyusunan laporan berkala.",
+    docUrl: `${BASE_PATH}assets/doc/Paklaring-Tata-Usaha.pdf`,
   },
   {
     index: "06",
@@ -319,6 +324,7 @@ const DOSSIER_ITEMS = [
     accent: "#f472b6",
     metrics: ["KAMPUS MERDEKA", "TECHNICAL SUPPORT", "CAMPUS SYSTEMS"],
     desc: "Magang Kampus Merdeka di Badan Pengembangan Teknologi Informasi UHAMKA dalam dukungan teknis infrastruktur dan layanan digital kampus.",
+    docUrl: `${BASE_PATH}assets/doc/Sertifikat-Magang-BPTI-UHAMKA.pdf`,
   },
 ];
 
@@ -708,7 +714,6 @@ function HeroArchitecturalSection({
       onTouchEnd={resetInteraction}
       className="relative w-full min-h-[100svh] bg-[#050507] overflow-hidden flex flex-col justify-between pt-20 pb-7 px-5 sm:px-10 select-none"
     >
-      {/* Architectural Grid + Interactive Laser Reticle Hairlines */}
       <div
         className="pointer-events-none absolute inset-0 opacity-[0.13]"
         style={{
@@ -747,7 +752,6 @@ function HeroArchitecturalSection({
 
       {/* Center Monumental Dual-Plane Typographic Stage */}
       <div className="relative z-10 max-w-6xl w-full mx-auto my-auto py-4 flex flex-col justify-center">
-        {/* Role Discipline Badges */}
         <div className="flex flex-wrap items-center gap-2 mb-4 sm:mb-6">
           <span className="px-3.5 py-1 rounded-full bg-white text-[#050507] font-mono-tech text-[10px] sm:text-[11px] font-bold tracking-[0.18em] uppercase">
             <CipherScrambleText
@@ -761,7 +765,6 @@ function HeroArchitecturalSection({
           </span>
         </div>
 
-        {/* Dual-Plane Wordmark */}
         <div className="relative space-y-1 sm:space-y-2">
           <motion.div
             style={{ x: bgGhostX, y: bgGhostY }}
@@ -810,7 +813,6 @@ function HeroArchitecturalSection({
           </div>
         </div>
 
-        {/* Scroll-Driven Architectural Ruler Line */}
         <div className="my-5 sm:my-7 w-full h-[1px] bg-white/12 overflow-hidden">
           <motion.div
             style={{ width: dividerFill }}
@@ -818,14 +820,12 @@ function HeroArchitecturalSection({
           />
         </div>
 
-        {/* Dynamic Role Statement + Mechanical Role-Lens Switcher + 1-Click Recruiter Kit */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5">
           <div className="space-y-3.5 max-w-xl">
             <p className="text-sm sm:text-base text-white/80 leading-relaxed">
               {activeLens.statement}
             </p>
 
-            {/* Compact Mechanical Role-Lens Switcher */}
             <div className="inline-flex flex-wrap items-center gap-1 p-1 rounded-full bg-white/[0.04] border border-white/15">
               {ROLE_LENSES.map((lens) => {
                 const active = roleLens === lens.id;
@@ -847,7 +847,6 @@ function HeroArchitecturalSection({
             </div>
           </div>
 
-          {/* 1-Click Recruiter Kit Actions */}
           <div className="flex flex-wrap items-center gap-2.5 shrink-0">
             <a
               href="#work"
@@ -883,7 +882,6 @@ function HeroArchitecturalSection({
         </div>
       </div>
 
-      {/* Bottom Architectural Footer Hairline */}
       <div className="relative z-10 max-w-6xl w-full mx-auto pt-4 border-t border-white/15 flex items-center justify-between gap-4 font-mono-tech text-[10px] tracking-[0.2em] text-white/50 uppercase">
         <span className="tabular-nums">
           AXIS // {String(coords.x).padStart(3, "0")}·{String(coords.y).padStart(3, "0")} •{" "}
@@ -1148,7 +1146,7 @@ function DeckCard({ project, index, total, progress, onOpenXray }) {
   );
 }
 
-// ENGINEERING X-RAY CASE BRIEF DRAWER/MODAL
+// ENGINEERING X-RAY CASE BRIEF MODAL
 function EngineeringXrayModal({ project, onClose }) {
   return (
     <AnimatePresence>
@@ -1577,7 +1575,7 @@ function ExpandingAboutSection({ activeIdx, setActiveIdx }) {
 }
 
 // ============================================================================
-// 03. CREDENTIALS & EXPERIENCE — 3D FANNED ARC / ORBITAL ROLODEX STAGE
+// 03. CREDENTIALS & EXPERIENCE — 3D FANNED ARC + DIRECT PDF PROOF LINKS
 // ============================================================================
 function OrbitalFanDossierSection({ activeIdx, setActiveIdx }) {
   const [isMobile, setIsMobile] = useState(false);
@@ -1647,7 +1645,6 @@ function OrbitalFanDossierSection({ activeIdx, setActiveIdx }) {
             </SlitRevealHeading>
           </div>
 
-          {/* Quantified Proof Strip */}
           <div className="flex flex-wrap items-center gap-1.5 font-mono-tech text-[9.5px] tracking-[0.14em] uppercase">
             <span className="px-2.5 py-1 rounded-full bg-white/[0.06] border border-white/15 text-sky-300">
               MOS EXCEL 2016
@@ -1662,7 +1659,7 @@ function OrbitalFanDossierSection({ activeIdx, setActiveIdx }) {
           onTouchStart={handleTouchStart}
           onTouchEnd={handleTouchEnd}
           style={{ perspective: "1500px" }}
-          className="relative w-full h-[455px] sm:h-[435px] flex items-center justify-center"
+          className="relative w-full h-[465px] sm:h-[445px] flex items-center justify-center"
         >
           {DOSSIER_ITEMS.map((item, idx) => {
             const offset = getSignedOffset(idx);
@@ -1702,7 +1699,7 @@ function OrbitalFanDossierSection({ activeIdx, setActiveIdx }) {
                   transformOrigin: "50% 115%",
                   pointerEvents: isVisible ? "auto" : "none",
                 }}
-                className={`absolute w-[82vw] max-w-[440px] h-[415px] sm:h-[395px] rounded-3xl border p-6 sm:p-7 flex flex-col justify-between transition-colors will-change-transform ${
+                className={`absolute w-[82vw] max-w-[440px] h-[430px] sm:h-[410px] rounded-3xl border p-6 sm:p-7 flex flex-col justify-between transition-colors will-change-transform ${
                   isCenter
                     ? "chrome-bevel border-white/45 shadow-[0_32px_85px_rgba(0,0,0,0.95)] cursor-default"
                     : "bg-[#090a0f] border-white/20 hover:border-white/40 cursor-pointer shadow-[0_20px_50px_rgba(0,0,0,0.85)]"
@@ -1738,7 +1735,7 @@ function OrbitalFanDossierSection({ activeIdx, setActiveIdx }) {
                   </div>
                 </div>
 
-                <div className="my-auto py-3 space-y-2.5">
+                <div className="my-auto py-2.5 space-y-2">
                   <span className="font-mono-tech text-[10px] tracking-[0.18em] text-white/50 uppercase block">
                     {item.category}
                   </span>
@@ -1754,12 +1751,12 @@ function OrbitalFanDossierSection({ activeIdx, setActiveIdx }) {
                     {item.org}
                   </p>
 
-                  <p className="text-xs sm:text-[13px] text-white/80 leading-relaxed pt-2">
+                  <p className="text-xs sm:text-[13px] text-white/80 leading-relaxed pt-1.5">
                     {item.desc}
                   </p>
                 </div>
 
-                <div className="pt-3.5 border-t border-white/15 space-y-2.5">
+                <div className="pt-3 border-t border-white/15 space-y-2.5">
                   <div className="flex flex-wrap gap-1.5">
                     {item.metrics.map((m) => (
                       <span
@@ -1771,9 +1768,22 @@ function OrbitalFanDossierSection({ activeIdx, setActiveIdx }) {
                     ))}
                   </div>
 
-                  <div className="flex items-center justify-between font-mono-tech text-[10px] tracking-[0.15em] uppercase">
-                    <span className="text-white/50">VERIFIED RECORD</span>
-                    <span className="text-white font-bold">{item.badge}</span>
+                  <div className="flex items-center justify-between gap-2 font-mono-tech text-[10px] tracking-[0.14em] uppercase">
+                    <span className="text-white/75 font-bold truncate">{item.badge}</span>
+
+                    {item.docUrl ? (
+                      <a
+                        href={item.docUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={(e) => e.stopPropagation()}
+                        className="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white text-[#050507] font-bold hover:bg-slate-200 transition-colors"
+                      >
+                        VIEW PDF <ArrowUpRight size={12} />
+                      </a>
+                    ) : (
+                      <span className="text-white/45">VERIFIED RECORD</span>
+                    )}
                   </div>
                 </div>
               </motion.div>
@@ -2084,7 +2094,7 @@ function CommandPaletteModal({
     {
       id: "verify-mos",
       label: "> verify mos excel 2016",
-      desc: "Buka kartu sertifikasi resmi Microsoft Office Specialist (Certiport)",
+      desc: "Buka kartu sertifikasi resmi Microsoft Office Specialist + PDF",
       tag: "PROOF",
       action: () => {
         onJumpToSection("credentials", { credentialIdx: 1 });
@@ -2094,7 +2104,7 @@ function CommandPaletteModal({
     {
       id: "verify-toefl",
       label: "> verify toefl 630",
-      desc: "Buka kartu skor ITP TOEFL Prediction 630 / 677",
+      desc: "Buka kartu skor ITP TOEFL Prediction 630 / 677 + PDF",
       tag: "PROOF",
       action: () => {
         onJumpToSection("credentials", { credentialIdx: 2 });
@@ -2344,7 +2354,6 @@ export default function App() {
   const [formData, setFormData] = useState({ name: "", email: "", message: "" });
   const [sent, setSent] = useState(false);
 
-  // Recruiter & Reviewer Enhancement States
   const [roleLens, setRoleLens] = useState("all");
   const [hrCopied, setHrCopied] = useState(false);
   const [xrayProject, setXrayProject] = useState(null);
@@ -2452,10 +2461,8 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-[#050507] text-[#f4f4f6] selection:bg-white selection:text-[#050507]">
-      {/* 00. Minimalist Architectural Aperture Shutter Preloader */}
       <ArchitecturalAperturePreloader count={count} visible={!loaded} />
 
-      {/* Floating Pill Navbar with Command Palette Trigger */}
       <header className="fixed top-4 inset-x-0 z-50 px-3 flex justify-center pointer-events-none">
         <nav
           className={`pointer-events-auto flex items-center gap-3 sm:gap-5 px-3.5 sm:px-5 py-2 rounded-full backdrop-blur-md border font-mono-tech text-[10px] sm:text-[11px] tracking-[0.15em] uppercase transition-all duration-300 ${
@@ -2491,7 +2498,6 @@ export default function App() {
         </nav>
       </header>
 
-      {/* 00. Dual-Plane Hero + Role-Lens Switcher + Recruiter Kit */}
       <HeroArchitecturalSection
         heroRef={heroRef}
         loaded={loaded}
@@ -2502,7 +2508,6 @@ export default function App() {
         hrCopied={hrCopied}
       />
 
-      {/* 01. Live Websites 3D Deck + Engineering X-Ray */}
       <section ref={deckRef} id="work" className="relative w-full h-[430svh] bg-[#050507]">
         <div className="sticky top-0 w-full h-[100svh] overflow-hidden obsidian-mesh flex flex-col justify-between py-20">
           <div className="max-w-5xl w-full mx-auto px-4 sm:px-8 flex items-end justify-between gap-2">
@@ -2542,19 +2547,16 @@ export default function App() {
         </div>
       </section>
 
-      {/* 02. About — Expanding Horizontal Cards + Kinetic Watermark */}
       <ExpandingAboutSection
         activeIdx={aboutActiveIdx}
         setActiveIdx={setAboutActiveIdx}
       />
 
-      {/* 03. Credentials & Experience — 3D Orbital Fanned Arc Stage */}
       <OrbitalFanDossierSection
         activeIdx={credentialActiveIdx}
         setActiveIdx={setCredentialActiveIdx}
       />
 
-      {/* 04. Contact — Spotlight Channel Bento + Dispatch Console */}
       <ContactSpotlightSection
         formData={formData}
         setFormData={setFormData}
@@ -2564,16 +2566,13 @@ export default function App() {
         hrCopied={hrCopied}
       />
 
-      {/* 05. Footer — Kinetic Horizon Monolith */}
       <KineticMonolithFooter />
 
-      {/* Engineering X-Ray Case Study Modal */}
       <EngineeringXrayModal
         project={xrayProject}
         onClose={() => setXrayProject(null)}
       />
 
-      {/* Interactive Command Palette Modal */}
       <CommandPaletteModal
         open={cmdOpen}
         onClose={() => setCmdOpen(false)}
