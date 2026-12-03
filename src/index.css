@@ -14,7 +14,7 @@
   #root {
     max-width: 100%;
     overflow-x: clip;
-    background-color: #040406 !important;
+    background-color: #050507 !important;
     color: #f4f4f6;
     font-family: "Space Grotesk", -apple-system, BlinkMacSystemFont, sans-serif;
     -webkit-font-smoothing: antialiased;
@@ -55,7 +55,7 @@
 }
 
 .obsidian-mesh {
-  background-color: #040406;
+  background-color: #050507;
   background-image:
     radial-gradient(ellipse 75% 55% at 50% 35%, rgba(148, 163, 184, 0.14) 0%, transparent 72%),
     linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
@@ -182,7 +182,7 @@
   height: 4px;
 }
 ::-webkit-scrollbar-track {
-  background: #040406;
+  background: #050507;
 }
 ::-webkit-scrollbar-thumb {
   background: #94a3b8;

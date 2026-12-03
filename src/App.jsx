@@ -16,7 +16,7 @@ import {
   Eye,
   Zap,
   Copy,
-  MoveHorizontal,
+  ChevronDown,
 } from "lucide-react";
 
 const BASE_PATH = import.meta.env.BASE_URL || "/";
@@ -223,12 +223,12 @@ function StarfieldCanvas({ active }) {
     resize();
     window.addEventListener("resize", resize);
 
-    const stars = Array.from({ length: 40 }, (_, i) => ({
+    const stars = Array.from({ length: 42 }, (_, i) => ({
       x: Math.random() * canvas.width,
       y: Math.random() * canvas.height,
       r: 2.2 + (i % 4) * 1.1,
-      vx: (Math.random() - 0.5) * 1.0,
-      vy: (Math.random() - 0.5) * 1.0,
+      vx: (Math.random() - 0.5) * 1.05,
+      vy: (Math.random() - 0.5) * 1.05,
       angle: Math.random() * Math.PI,
       spin: (Math.random() - 0.5) * 0.045,
       alpha: 0.25 + Math.random() * 0.65,
@@ -442,11 +442,12 @@ function WebsiteScreenshot({ project }) {
         </div>
       )}
 
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#040406] via-[#040406]/35 to-black/45" />
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#050507] via-[#050507]/35 to-black/45" />
     </div>
   );
 }
 
+// WORK 3D CARD DECK (KEPT AS ACCEPTED)
 function DeckCard({ project, index, total, progress }) {
   const [flipped, setFlipped] = useState(false);
   const [isInteractable, setIsInteractable] = useState(index === 0);
@@ -544,7 +545,7 @@ function DeckCard({ project, index, total, progress }) {
           <WebsiteScreenshot project={project} />
 
           <div className="absolute top-4 inset-x-4 flex items-center justify-between gap-2">
-            <span className="px-3 py-1 rounded-full bg-white text-[#040406] font-mono-tech text-[10px] font-bold tracking-[0.16em] uppercase">
+            <span className="px-3 py-1 rounded-full bg-white text-[#050507] font-mono-tech text-[10px] font-bold tracking-[0.16em] uppercase">
               {project.code}
             </span>
             <span className="px-3 py-1 rounded-full bg-black/75 backdrop-blur-md border border-white/15 font-mono-tech text-[10px] text-white/85 truncate max-w-[200px]">
@@ -614,7 +615,7 @@ function DeckCard({ project, index, total, progress }) {
               target="_blank"
               rel="noopener noreferrer"
               onClick={(e) => e.stopPropagation()}
-              className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white text-[#040406] font-mono-tech text-xs font-bold tracking-[0.15em] uppercase hover:bg-slate-200 transition-colors"
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white text-[#050507] font-mono-tech text-xs font-bold tracking-[0.15em] uppercase hover:bg-slate-200 transition-colors"
             >
               VISIT LIVE WEBSITE <ArrowUpRight size={15} />
             </a>
@@ -632,45 +633,31 @@ function DeckCard({ project, index, total, progress }) {
   );
 }
 
-// LIQUID FILL + VERTICAL SCALE/DEPTH PULSE (NOT SIDEWAYS FADE)
-function KineticAboutLine({ text, index, total, progress }) {
-  const step = 0.82 / total;
+// CLIP-PATH REVEAL ABOUT LINE (NO FADE, NO TILT/ZOOM)
+function ClipRevealAboutLine({ text, index, total, progress }) {
+  const step = 0.85 / total;
   const start = index * step;
-  const end = Math.min(0.92, start + step * 1.35);
+  const end = Math.min(0.95, start + step * 1.25);
 
-  const bgSize = useTransform(progress, [start, end], ["0% 100%", "100% 100%"]);
-  const lineScale = useTransform(
-    progress,
-    [0, 0.5, 1],
-    [index % 2 === 0 ? 0.94 : 1.04, 1, index % 2 === 0 ? 1.03 : 0.95]
-  );
+  const revealVal = useTransform(progress, [start, end], [100, 0]);
+  const clipPath = useTransform(revealVal, (v) => `inset(0 0 ${v}% 0)`);
 
   return (
-    <motion.div
-      style={{ scale: lineScale }}
-      className="origin-left relative block overflow-visible will-change-transform"
-    >
+    <div className="relative block overflow-hidden">
       <span className="block font-brutal font-extrabold text-[clamp(1.2rem,4.3vw,3.2rem)] uppercase leading-[1.15] text-white/15 select-none">
         {text}
       </span>
       <motion.span
-        style={{
-          backgroundImage:
-            "linear-gradient(90deg, #94a3b8 0%, #ffffff 30%, #e2e8f0 70%, #ffffff 100%)",
-          backgroundRepeat: "no-repeat",
-          backgroundSize: bgSize,
-          WebkitBackgroundClip: "text",
-          backgroundClip: "text",
-          color: "transparent",
-        }}
-        className="absolute inset-0 block font-brutal font-extrabold text-[clamp(1.2rem,4.3vw,3.2rem)] uppercase leading-[1.15] will-change-transform"
+        style={{ clipPath }}
+        className="absolute inset-0 block font-brutal font-extrabold text-[clamp(1.2rem,4.3vw,3.2rem)] uppercase leading-[1.15] chrome-text will-change-[clip-path]"
       >
         {text}
       </motion.span>
-    </motion.div>
+    </div>
   );
 }
 
+// INTERACTIVE CLI WITH CLIP-UNFOLD REVEAL (NO FADE/TILT)
 function InteractiveCliTerminal({ scrollProgress }) {
   const [history, setHistory] = useState([
     {
@@ -681,8 +668,8 @@ function InteractiveCliTerminal({ scrollProgress }) {
   const [input, setInput] = useState("");
   const scrollBoxRef = useRef(null);
 
-  const cliScale = useTransform(scrollProgress, [0.1, 0.55, 0.95], [0.94, 1.02, 0.97]);
-  const cliRotX = useTransform(scrollProgress, [0.1, 0.55, 0.95], [8, 0, -5]);
+  const cliReveal = useTransform(scrollProgress, [0.15, 0.5], [100, 0]);
+  const cliClip = useTransform(cliReveal, (v) => `inset(${v}% 0 0 0)`);
 
   const runCommand = (rawCmd) => {
     const clean = rawCmd.trim().toLowerCase();
@@ -706,169 +693,188 @@ function InteractiveCliTerminal({ scrollProgress }) {
   }, [history]);
 
   return (
-    <div style={{ perspective: "1200px" }} className="mt-14">
-      <motion.div
-        style={{ scale: cliScale, rotateX: cliRotX }}
-        className="chrome-bevel border-l-4 border-white overflow-hidden will-change-transform"
-      >
-        <div className="px-4 sm:px-6 py-3 bg-white/[0.03] border-b border-white/10 flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-2">
-            <span className="w-2.5 h-2.5 bg-white/30 rotate-45" />
-            <span className="w-2.5 h-2.5 bg-white/60 rotate-45" />
-            <span className="w-2.5 h-2.5 bg-white rotate-45" />
-            <span className="ml-2 font-mono-tech text-[11px] text-white/60">
-              faqih@jakarta:~/system — bash
-            </span>
-          </div>
-          <span className="font-mono-tech text-[10px] tracking-[0.16em] text-slate-300 uppercase flex items-center gap-1.5">
-            <Terminal size={12} /> INTERACTIVE CLI
+    <motion.div
+      style={{ clipPath: cliClip }}
+      className="mt-14 chrome-bevel border border-white/20 overflow-hidden will-change-[clip-path]"
+    >
+      <div className="px-4 sm:px-6 py-3 bg-white/[0.03] border-b border-white/10 flex flex-wrap items-center justify-between gap-2">
+        <div className="flex items-center gap-2">
+          <span className="w-2.5 h-2.5 bg-white/30 rotate-45" />
+          <span className="w-2.5 h-2.5 bg-white/60 rotate-45" />
+          <span className="w-2.5 h-2.5 bg-white rotate-45" />
+          <span className="ml-2 font-mono-tech text-[11px] text-white/60">
+            faqih@jakarta:~/system — bash
           </span>
         </div>
-
-        <div className="px-4 sm:px-6 py-3 bg-[#07080b] border-b border-white/10 flex flex-wrap gap-2">
-          {[
-            "whoami",
-            "projects",
-            "skills",
-            "certifications",
-            "experience",
-            "contact",
-            "clear",
-          ].map((cmd) => (
-            <button
-              key={cmd}
-              type="button"
-              onClick={() => runCommand(cmd)}
-              className="px-3 py-1.5 bg-white/[0.04] hover:bg-white hover:text-[#040406] border border-white/15 font-mono-tech text-[11px] text-slate-200 font-semibold transition-colors inline-flex items-center gap-1.5"
-            >
-              <Play size={10} /> {cmd}
-            </button>
-          ))}
-        </div>
-
-        <div
-          ref={scrollBoxRef}
-          className="p-4 sm:p-6 h-60 overflow-y-auto font-mono-tech text-xs sm:text-[13px] space-y-4"
-        >
-          {history.length === 0 && (
-            <p className="text-white/40">
-              Terminal bersih. Klik perintah di atas atau ketik{" "}
-              <span className="text-white">help</span>.
-            </p>
-          )}
-          {history.map((entry, idx) => (
-            <div key={idx} className="space-y-1.5">
-              <div className="flex items-center gap-2 text-slate-300">
-                <span>faqih@jakarta:~$</span>
-                <span className="text-white font-semibold">{entry.cmd}</span>
-              </div>
-              <div className="pl-3 border-l border-white/30 space-y-1 text-white/85">
-                {entry.lines.map((line, lIdx) => (
-                  <p key={lIdx} className="leading-relaxed break-words">
-                    {line}
-                  </p>
-                ))}
-              </div>
-            </div>
-          ))}
-        </div>
-
-        <form
-          onSubmit={(e) => {
-            e.preventDefault();
-            runCommand(input);
-          }}
-          className="px-4 sm:px-6 py-3 bg-[#07080b] border-t border-white/10 flex items-center gap-2 font-mono-tech text-xs"
-        >
-          <span className="text-white shrink-0">✦</span>
-          <input
-            type="text"
-            value={input}
-            onChange={(e) => setInput(e.target.value)}
-            placeholder="Ketik perintah (help, projects, skills)..."
-            className="w-full bg-transparent text-white focus:outline-none placeholder:text-white/30"
-          />
-          <button
-            type="submit"
-            className="px-3 py-1 bg-white text-[#040406] font-bold text-[10px] uppercase shrink-0"
-          >
-            RUN
-          </button>
-        </form>
-      </motion.div>
-    </div>
-  );
-}
-
-// HORIZONTAL SNAP RAIL WITH TILTED MONOLITH STRIPS
-function HorizontalDossierRail() {
-  const railRef = useRef(null);
-  const { scrollYProgress } = useScroll({
-    target: railRef,
-    offset: ["start end", "end start"],
-  });
-  const smoothRail = useSpring(scrollYProgress, { stiffness: 160, damping: 24 });
-  const stripTilt = useTransform(smoothRail, [0, 0.5, 1], [-2.5, 0, 2.5]);
-
-  return (
-    <div ref={railRef} className="mt-20">
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-6">
-        <div>
-          <span className="font-mono-tech text-[10px] sm:text-[11px] tracking-[0.22em] text-slate-400 uppercase block mb-1">
-            (03) HORIZONTAL DOSSIER REEL
-          </span>
-          <h3 className="font-brutal font-extrabold text-2xl sm:text-4xl uppercase chrome-text">
-            CREDENTIALS &amp; EXPERIENCE
-          </h3>
-        </div>
-        <span className="inline-flex items-center gap-1.5 font-mono-tech text-[10px] text-white/60 uppercase">
-          <MoveHorizontal size={13} /> GESER HORIZONTAL 01 → 06
+        <span className="font-mono-tech text-[10px] tracking-[0.16em] text-slate-300 uppercase flex items-center gap-1.5">
+          <Terminal size={12} /> INTERACTIVE CLI
         </span>
       </div>
 
-      <motion.div
-        style={{ rotateZ: stripTilt }}
-        className="flex gap-4 overflow-x-auto snap-x snap-mandatory pb-4 -mx-4 px-4 sm:mx-0 sm:px-0 will-change-transform"
-      >
-        {DOSSIER_ITEMS.map((item) => (
-          <motion.article
-            key={item.index}
-            whileHover={{ scale: 1.02, y: -4 }}
-            transition={{ type: "spring", stiffness: 320, damping: 24 }}
-            className="snap-start shrink-0 w-[82vw] sm:w-[360px] bg-[#090b10] border-y border-white/20 border-l-4 border-l-white p-6 flex flex-col justify-between"
+      <div className="px-4 sm:px-6 py-3 bg-[#07080b] border-b border-white/10 flex flex-wrap gap-2">
+        {[
+          "whoami",
+          "projects",
+          "skills",
+          "certifications",
+          "experience",
+          "contact",
+          "clear",
+        ].map((cmd) => (
+          <button
+            key={cmd}
+            type="button"
+            onClick={() => runCommand(cmd)}
+            className="px-3 py-1.5 bg-white/[0.04] hover:bg-white hover:text-[#050507] border border-white/15 font-mono-tech text-[11px] text-slate-200 font-semibold transition-colors inline-flex items-center gap-1.5"
           >
-            <div>
-              <div className="flex items-center justify-between font-mono-tech text-[10px] tracking-[0.2em] uppercase mb-4">
-                <span className="text-white font-bold">/{item.index}</span>
-                <span className="text-slate-400">{item.code}</span>
-              </div>
-
-              <span className="inline-block px-2.5 py-0.5 bg-white text-[#040406] font-mono-tech text-[9.5px] font-bold uppercase mb-3">
-                {item.badge}
-              </span>
-
-              <h4 className="font-brutal font-extrabold text-xl sm:text-2xl uppercase text-white leading-tight mb-2">
-                {item.title}
-              </h4>
-
-              <p className="font-mono-tech text-[11px] text-slate-300 uppercase tracking-[0.1em] mb-3">
-                {item.org}
-              </p>
-            </div>
-
-            <p className="text-xs sm:text-sm text-white/75 leading-relaxed pt-3 border-t border-white/10">
-              {item.desc}
-            </p>
-          </motion.article>
+            <Play size={10} /> {cmd}
+          </button>
         ))}
-      </motion.div>
+      </div>
+
+      <div
+        ref={scrollBoxRef}
+        className="p-4 sm:p-6 h-60 overflow-y-auto font-mono-tech text-xs sm:text-[13px] space-y-4"
+      >
+        {history.length === 0 && (
+          <p className="text-white/40">
+            Terminal bersih. Klik perintah di atas atau ketik{" "}
+            <span className="text-white">help</span>.
+          </p>
+        )}
+        {history.map((entry, idx) => (
+          <div key={idx} className="space-y-1.5">
+            <div className="flex items-center gap-2 text-slate-300">
+              <span>faqih@jakarta:~$</span>
+              <span className="text-white font-semibold">{entry.cmd}</span>
+            </div>
+            <div className="pl-3 border-l border-white/30 space-y-1 text-white/85">
+              {entry.lines.map((line, lIdx) => (
+                <p key={lIdx} className="leading-relaxed break-words">
+                  {line}
+                </p>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <form
+        onSubmit={(e) => {
+          e.preventDefault();
+          runCommand(input);
+        }}
+        className="px-4 sm:px-6 py-3 bg-[#07080b] border-t border-white/10 flex items-center gap-2 font-mono-tech text-xs"
+      >
+        <span className="text-white shrink-0">✦</span>
+        <input
+          type="text"
+          value={input}
+          onChange={(e) => setInput(e.target.value)}
+          placeholder="Ketik perintah (help, projects, skills)..."
+          className="w-full bg-transparent text-white focus:outline-none placeholder:text-white/30"
+        />
+        <button
+          type="submit"
+          className="px-3 py-1 bg-white text-[#050507] font-bold text-[10px] uppercase shrink-0"
+        >
+          RUN
+        </button>
+      </form>
+    </motion.div>
+  );
+}
+
+// EXPANDABLE INDEX ROWS WITH SHARED LAYOUTID (NO BOX STACK, NO FADE/TILT)
+function ExpandableDossierList() {
+  const [openIndex, setOpenIndex] = useState("01");
+
+  return (
+    <div className="mt-20">
+      <div className="mb-8">
+        <span className="font-mono-tech text-[10px] sm:text-[11px] tracking-[0.22em] text-slate-400 uppercase block mb-1">
+          (03) EXPANDABLE DOSSIER INDEX
+        </span>
+        <h3 className="font-brutal font-extrabold text-2xl sm:text-4xl uppercase chrome-text">
+          CREDENTIALS &amp; EXPERIENCE
+        </h3>
+      </div>
+
+      <div className="border-t border-white/20 divide-y divide-white/20">
+        {DOSSIER_ITEMS.map((item) => {
+          const isOpen = openIndex === item.index;
+          return (
+            <div key={item.index} className="relative bg-[#07080b]">
+              {isOpen && (
+                <motion.div
+                  layoutId="activeDossierMarker"
+                  transition={{ type: "spring", stiffness: 420, damping: 34 }}
+                  className="pointer-events-none absolute inset-y-0 left-0 w-1 bg-white"
+                />
+              )}
+
+              <button
+                type="button"
+                onClick={() => setOpenIndex(isOpen ? "" : item.index)}
+                className="w-full py-5 px-3 sm:px-5 flex items-center justify-between gap-4 text-left hover:bg-white/[0.03] transition-colors"
+              >
+                <div className="flex items-baseline gap-4 min-w-0">
+                  <span className="font-mono-tech text-xs font-bold text-slate-400 shrink-0">
+                    /{item.index}
+                  </span>
+                  <span className="font-brutal font-extrabold text-lg sm:text-2xl uppercase text-white truncate">
+                    {item.title}
+                  </span>
+                </div>
+
+                <div className="flex items-center gap-3 shrink-0">
+                  <span className="hidden sm:inline-block font-mono-tech text-[10px] tracking-[0.16em] text-white/60 uppercase">
+                    {item.code}
+                  </span>
+                  <ChevronDown
+                    size={18}
+                    className={`text-white transition-transform duration-300 ${
+                      isOpen ? "rotate-180" : ""
+                    }`}
+                  />
+                </div>
+              </button>
+
+              <AnimatePresence initial={false}>
+                {isOpen && (
+                  <motion.div
+                    initial={{ height: 0 }}
+                    animate={{ height: "auto" }}
+                    exit={{ height: 0 }}
+                    transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+                    className="overflow-hidden"
+                  >
+                    <div className="px-4 sm:px-12 pb-6 pt-1 space-y-3 border-t border-white/10">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <p className="font-mono-tech text-xs text-slate-300 uppercase tracking-[0.1em]">
+                          {item.org}
+                        </p>
+                        <span className="px-2.5 py-0.5 bg-white text-[#050507] font-mono-tech text-[9.5px] font-bold uppercase">
+                          {item.badge}
+                        </span>
+                      </div>
+                      <p className="text-sm text-white/80 leading-relaxed max-w-3xl">
+                        {item.desc}
+                      </p>
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
+          );
+        })}
+      </div>
     </div>
   );
 }
 
-function EditorialContactSplit({ formData, setFormData, handleSubmit, sent, scrollProgress }) {
+function EditorialContactSplit({ formData, setFormData, handleSubmit, sent }) {
   const [copiedKey, setCopiedKey] = useState("");
-  const rightColumnScale = useTransform(scrollProgress, [0, 0.7, 1], [0.96, 1.01, 0.99]);
 
   const copyText = (key, val) => {
     navigator.clipboard?.writeText(val);
@@ -922,10 +928,7 @@ function EditorialContactSplit({ formData, setFormData, handleSubmit, sent, scro
         </div>
       </div>
 
-      <motion.div
-        style={{ scale: rightColumnScale }}
-        className="lg:col-span-6 flex flex-col justify-end lg:border-l lg:border-white/15 lg:pl-10 will-change-transform"
-      >
+      <div className="lg:col-span-6 flex flex-col justify-end lg:border-l lg:border-white/15 lg:pl-10">
         <form onSubmit={handleSubmit} className="space-y-5">
           <div className="flex items-center justify-between">
             <span className="font-mono-tech text-[11px] tracking-[0.2em] text-slate-300 uppercase">
@@ -978,15 +981,13 @@ function EditorialContactSplit({ formData, setFormData, handleSubmit, sent, scro
             />
           </div>
 
-          <motion.button
-            whileHover={{ scale: 1.01 }}
-            whileTap={{ scale: 0.96 }}
+          <button
             type="submit"
-            className="w-full py-4 bg-white text-[#040406] font-mono-tech text-xs font-bold tracking-[0.2em] uppercase hover:bg-slate-200 transition-colors flex items-center justify-between px-5"
+            className="w-full py-4 bg-white text-[#050507] font-mono-tech text-xs font-bold tracking-[0.2em] uppercase hover:bg-slate-200 transition-colors flex items-center justify-between px-5"
           >
             <span>SEND DISPATCH</span>
             <span>↗</span>
-          </motion.button>
+          </button>
 
           {sent && (
             <p className="flex items-center gap-2 font-mono-tech text-xs text-white">
@@ -994,15 +995,13 @@ function EditorialContactSplit({ formData, setFormData, handleSubmit, sent, scro
             </p>
           )}
         </form>
-      </motion.div>
+      </div>
     </div>
   );
 }
 
-function SharpMetalCrownFooter({ footerScroll }) {
+function SharpMetalCrownFooter() {
   const [burst, setBurst] = useState(false);
-
-  const scaleVal = useTransform(footerScroll, [0, 1], [0.88, 1.08]);
 
   const triggerBurst = () => {
     setBurst(true);
@@ -1018,17 +1017,16 @@ function SharpMetalCrownFooter({ footerScroll }) {
           <button
             type="button"
             onClick={triggerBurst}
-            className="inline-flex items-center gap-1 px-2.5 py-1 border border-white/25 hover:bg-white hover:text-[#040406] text-white transition-colors"
+            className="inline-flex items-center gap-1 px-2.5 py-1 border border-white/25 hover:bg-white hover:text-[#050507] text-white transition-colors"
           >
             <Zap size={10} /> GLITCH
           </button>
         </div>
       </div>
 
-      <motion.div
-        style={{ scale: scaleVal }}
+      <div
         onClick={triggerBurst}
-        className="relative py-4 w-full flex items-center justify-center text-center cursor-pointer will-change-transform"
+        className="relative py-4 w-full flex items-center justify-center text-center cursor-pointer"
       >
         <div
           aria-hidden="true"
@@ -1050,12 +1048,12 @@ function SharpMetalCrownFooter({ footerScroll }) {
 
         <div
           className={`relative z-10 w-full font-sharp-metal text-[clamp(5.2rem,25vw,14.5rem)] leading-[0.82] chrome-text glitch-rapid-master ${
-            burst ? "skew-x-12 scale-[1.05]" : ""
+            burst ? "skew-x-12" : ""
           } transition-transform duration-100`}
         >
           Faqih.
         </div>
-      </motion.div>
+      </div>
     </div>
   );
 }
@@ -1071,7 +1069,6 @@ export default function App() {
   const heroRef = useRef(null);
   const deckRef = useRef(null);
   const aboutRef = useRef(null);
-  const footerRef = useRef(null);
 
   useEffect(() => {
     document.body.style.overflow = "hidden";
@@ -1108,17 +1105,18 @@ export default function App() {
     };
   }, []);
 
-  // HERO ZOOM + ROTATE + SKEW ON SCROLL (NON-SIDEWAYS-FADE)
+  // HERO CLIP-CURTAIN ON SCROLL (NO FADE, NO ZOOM/TILT)
   const { scrollYProgress: heroScroll } = useScroll({
     target: heroRef,
     offset: ["start start", "end start"],
   });
-  const smoothHero = useSpring(heroScroll, { stiffness: 180, damping: 22 });
-  const heroScale = useTransform(smoothHero, [0, 1], [1, 1.16]);
-  const heroRotateX = useTransform(smoothHero, [0, 1], [0, 16]);
-  const heroSkewY = useTransform(smoothHero, [0, 1], [0, -7]);
+  const smoothHero = useSpring(heroScroll, { stiffness: 180, damping: 24 });
+  const heroClipBottom = useTransform(smoothHero, [0, 1], [0, 38]);
+  const heroClipPath = useTransform(
+    heroClipBottom,
+    (b) => `inset(0 0 ${b}% 0)`
+  );
   const rulerWidth = useTransform(smoothHero, [0, 1], ["20%", "100%"]);
-  const heroOpacity = useTransform(smoothHero, [0, 0.88], [1, 0]);
 
   const { scrollYProgress: deckScroll } = useScroll({
     target: deckRef,
@@ -1136,12 +1134,6 @@ export default function App() {
   });
   const smoothAbout = useSpring(aboutScroll, { stiffness: 140, damping: 24 });
 
-  const { scrollYProgress: footerScroll } = useScroll({
-    target: footerRef,
-    offset: ["start end", "end end"],
-  });
-  const smoothFooter = useSpring(footerScroll, { stiffness: 165, damping: 24 });
-
   const handleSubmit = (e) => {
     e.preventDefault();
     const subject = encodeURIComponent(`Project Inquiry — ${formData.name}`);
@@ -1155,26 +1147,20 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#040406] text-[#f4f4f6] selection:bg-white selection:text-[#040406]">
-      {/* SOLID OPAQUE STARFIELD PRELOADER (NO BLEED-THROUGH) */}
+    <div className="min-h-screen bg-[#050507] text-[#f4f4f6] selection:bg-white selection:text-[#050507]">
+      {/* PRELOADER STARFIELD + LOGO + CLIP-UP CURTAIN EXIT */}
       <AnimatePresence>
         {!loaded && (
           <motion.div
-            key="solid-starfield-loader"
-            initial={{ opacity: 1, scale: 1 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0, scale: 1.08 }}
-            transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed inset-0 z-[100] bg-[#040406] flex flex-col items-center justify-center px-6 text-center select-none"
+            key="starfield-loader"
+            initial={{ clipPath: "inset(0 0 0% 0)" }}
+            exit={{ clipPath: "inset(0 0 100% 0)" }}
+            transition={{ duration: 0.52, ease: [0.76, 0, 0.24, 1] }}
+            className="fixed inset-0 z-[100] bg-[#050507] flex flex-col items-center justify-center px-6 text-center select-none will-change-[clip-path]"
           >
             <StarfieldCanvas active={!loaded} />
 
-            <motion.div
-              initial={{ scale: 0.78, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-              className="relative z-10 flex flex-col items-center"
-            >
+            <div className="relative z-10 flex flex-col items-center">
               <InstantLogoAsset className="w-28 h-28 sm:w-32 sm:h-32 mb-4" />
               <div className="font-mono-tech text-xs sm:text-sm tracking-[0.28em] text-white font-bold">
                 ✦ {String(count).padStart(3, "0")}%
@@ -1185,7 +1171,7 @@ export default function App() {
                   className="h-full bg-white transition-all duration-75"
                 />
               </div>
-            </motion.div>
+            </div>
           </motion.div>
         )}
       </AnimatePresence>
@@ -1195,7 +1181,7 @@ export default function App() {
         <nav
           className={`pointer-events-auto flex items-center gap-4 sm:gap-7 px-5 py-2.5 rounded-full backdrop-blur-md border font-mono-tech text-[10px] sm:text-[11px] tracking-[0.16em] uppercase transition-all duration-300 ${
             scrolledNav
-              ? "bg-[#11131a]/95 border-white/30 shadow-[0_12px_35px_rgba(0,0,0,0.85)] scale-[0.98]"
+              ? "bg-[#11131a]/95 border-white/30 shadow-[0_12px_35px_rgba(0,0,0,0.85)]"
               : "bg-[#0a0b0f]/80 border-white/15 shadow-xl"
           }`}
         >
@@ -1217,11 +1203,10 @@ export default function App() {
         </nav>
       </header>
 
-      {/* 1. HERO WITH 3D TILT + SCALE + SKEW SCROLL */}
+      {/* 1. HERO WITH CLIP-CURTAIN SCROLL */}
       <section
         ref={heroRef}
         id="home"
-        style={{ perspective: "1200px" }}
         className="relative w-full h-[100svh] overflow-hidden obsidian-mesh flex flex-col justify-between pt-20 pb-0"
       >
         <div className="relative z-10 px-4 sm:px-10 flex items-center justify-between font-mono-tech text-[10px] sm:text-[11px] tracking-[0.18em] text-white/55 uppercase">
@@ -1230,16 +1215,11 @@ export default function App() {
         </div>
 
         <motion.div
-          style={{
-            opacity: heroOpacity,
-            scale: heroScale,
-            rotateX: heroRotateX,
-            skewY: heroSkewY,
-          }}
-          className="relative z-10 my-auto px-4 sm:px-10 max-w-6xl w-full mx-auto will-change-transform"
+          style={{ clipPath: heroClipPath }}
+          className="relative z-10 my-auto px-4 sm:px-10 max-w-6xl w-full mx-auto will-change-[clip-path]"
         >
           <div className="flex flex-wrap items-center gap-2 mb-4">
-            <span className="px-3 py-1 bg-white text-[#040406] font-mono-tech text-[10px] font-bold tracking-[0.18em] uppercase">
+            <span className="px-3 py-1 bg-white text-[#050507] font-mono-tech text-[10px] font-bold tracking-[0.18em] uppercase">
               FULL-STACK DEVELOPER
             </span>
             <span className="px-3 py-1 border border-white/20 text-white/80 font-mono-tech text-[10px] tracking-[0.18em] uppercase">
@@ -1249,10 +1229,10 @@ export default function App() {
 
           <div className="overflow-hidden">
             <motion.h1
-              initial={{ y: "100%" }}
-              animate={loaded ? { y: "0%" } : {}}
-              transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1], delay: 0.12 }}
-              className="origin-left font-brutal font-extrabold text-[clamp(3.4rem,15vw,12rem)] leading-[0.85] uppercase chrome-text"
+              initial={{ clipPath: "inset(0 0 100% 0)" }}
+              animate={loaded ? { clipPath: "inset(0 0 0% 0)" } : {}}
+              transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1], delay: 0.1 }}
+              className="font-brutal font-extrabold text-[clamp(3.4rem,15vw,12rem)] leading-[0.85] uppercase chrome-text"
             >
               FAQIH<span className="text-white">.</span>
             </motion.h1>
@@ -1260,17 +1240,17 @@ export default function App() {
 
           <div className="overflow-hidden mt-2 flex flex-wrap items-baseline gap-3">
             <motion.span
-              initial={{ y: "100%" }}
-              animate={loaded ? { y: "0%" } : {}}
-              transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1], delay: 0.18 }}
+              initial={{ clipPath: "inset(0 0 100% 0)" }}
+              animate={loaded ? { clipPath: "inset(0 0 0% 0)" } : {}}
+              transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1], delay: 0.18 }}
               className="font-sharp-metal text-[clamp(2rem,7.8vw,6rem)] leading-[0.95] text-white"
             >
               Digital
             </motion.span>
             <motion.p
-              initial={{ y: "100%" }}
-              animate={loaded ? { y: "0%" } : {}}
-              transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1], delay: 0.24 }}
+              initial={{ clipPath: "inset(0 0 100% 0)" }}
+              animate={loaded ? { clipPath: "inset(0 0 0% 0)" } : {}}
+              transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1], delay: 0.24 }}
               className="font-brutal font-extrabold text-[clamp(1.5rem,6.5vw,5.5rem)] leading-[0.94] uppercase text-stroke-chrome"
             >
               SYSTEMS
@@ -1292,14 +1272,14 @@ export default function App() {
             </p>
             <a
               href="#work"
-              className="self-start sm:self-auto inline-flex items-center gap-2 px-5 py-3 bg-white text-[#040406] font-mono-tech text-[11px] font-bold tracking-[0.16em] uppercase hover:bg-slate-200 transition-colors"
+              className="self-start sm:self-auto inline-flex items-center gap-2 px-5 py-3 bg-white text-[#050507] font-mono-tech text-[11px] font-bold tracking-[0.16em] uppercase hover:bg-slate-200 transition-colors"
             >
               EXPLORE 05 LIVE WEBSITES <ArrowUpRight size={15} />
             </a>
           </div>
         </motion.div>
 
-        <div className="relative z-10 bg-gradient-to-r from-slate-200 via-white to-slate-200 text-[#040406] py-2.5 overflow-hidden select-none border-t border-white">
+        <div className="relative z-10 bg-gradient-to-r from-slate-200 via-white to-slate-200 text-[#050507] py-2.5 overflow-hidden select-none border-t border-white">
           <div className="animate-tape font-mono-tech text-[10px] sm:text-[11px] font-bold tracking-[0.2em] uppercase">
             <span className="mx-4">
               SPPG DAPUR MBG • NEOXS CREATIVE • LUMEA DEPO • FASHIONABLE • NOCTIS
@@ -1314,7 +1294,7 @@ export default function App() {
       </section>
 
       {/* 2. PINNED 3D INTERACTIVE CARD DECK */}
-      <section ref={deckRef} id="work" className="relative w-full h-[430svh] bg-[#040406]">
+      <section ref={deckRef} id="work" className="relative w-full h-[430svh] bg-[#050507]">
         <div className="sticky top-0 w-full h-[100svh] overflow-hidden obsidian-mesh flex flex-col justify-between py-20">
           <div className="max-w-5xl w-full mx-auto px-4 sm:px-8 flex items-end justify-between">
             <div>
@@ -1348,7 +1328,7 @@ export default function App() {
         </div>
       </section>
 
-      {/* 3. ABOUT + CLI + HORIZONTAL DOSSIER REEL */}
+      {/* 3. ABOUT + CLI + EXPANDABLE DOSSIER INDEX */}
       <section
         ref={aboutRef}
         id="about"
@@ -1361,7 +1341,7 @@ export default function App() {
 
           <div className="space-y-1">
             {ABOUT_LINES.map((line, idx) => (
-              <KineticAboutLine
+              <ClipRevealAboutLine
                 key={idx}
                 text={line}
                 index={idx}
@@ -1373,25 +1353,23 @@ export default function App() {
 
           <InteractiveCliTerminal scrollProgress={smoothAbout} />
 
-          <HorizontalDossierRail />
+          <ExpandableDossierList />
         </div>
       </section>
 
-      {/* 4. EDITORIAL CONTACT & FULL-BLEED SHARP-METAL GLITCH CROWN FOOTER */}
+      {/* 4. EDITORIAL CONTACT & SHARP-METAL GLITCH FOOTER */}
       <footer
         id="contact"
-        ref={footerRef}
-        className="relative z-20 bg-[#040406] pt-20 pb-10 px-4 sm:px-10 overflow-hidden"
+        className="relative z-20 bg-[#050507] pt-20 pb-10 px-4 sm:px-10 overflow-hidden"
       >
         <EditorialContactSplit
           formData={formData}
           setFormData={setFormData}
           handleSubmit={handleSubmit}
           sent={sent}
-          scrollProgress={smoothFooter}
         />
 
-        <SharpMetalCrownFooter footerScroll={smoothFooter} />
+        <SharpMetalCrownFooter />
       </footer>
     </div>
   );
