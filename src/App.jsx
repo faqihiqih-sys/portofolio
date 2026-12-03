@@ -735,7 +735,6 @@ function HeroArchitecturalSection({
         className="pointer-events-none absolute inset-0"
       />
 
-      {/* Top Architectural Frame Line */}
       <div className="relative z-10 max-w-6xl w-full mx-auto flex items-center justify-between gap-3 pb-4 border-b border-white/15 font-mono-tech text-[10px] sm:text-[11px] tracking-[0.2em] text-white/60 uppercase">
         <span className="truncate">
           <CipherScrambleText
@@ -750,7 +749,6 @@ function HeroArchitecturalSection({
         </span>
       </div>
 
-      {/* Center Monumental Dual-Plane Typographic Stage */}
       <div className="relative z-10 max-w-6xl w-full mx-auto my-auto py-4 flex flex-col justify-center">
         <div className="flex flex-wrap items-center gap-2 mb-4 sm:mb-6">
           <span className="px-3.5 py-1 rounded-full bg-white text-[#050507] font-mono-tech text-[10px] sm:text-[11px] font-bold tracking-[0.18em] uppercase">
@@ -1391,7 +1389,6 @@ function AboutCardArtwork({ type, accent, isExpanded }) {
 function ExpandingAboutSection({ activeIdx, setActiveIdx }) {
   const sectionRef = useRef(null);
   const [modalCard, setModalCard] = useState(null);
-  const cardRefs = useRef([]);
 
   const { scrollYProgress } = useScroll({
     target: sectionRef,
@@ -1401,17 +1398,13 @@ function ExpandingAboutSection({ activeIdx, setActiveIdx }) {
 
   const handleSelectCard = (idx) => {
     setActiveIdx(idx);
-    const el = cardRefs.current[idx];
-    if (el) {
-      el.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
-    }
   };
 
   return (
     <section
       ref={sectionRef}
       id="about"
-      className="relative z-20 bg-[#07080b] border-t border-white/15 py-24 sm:py-32 px-4 sm:px-10 overflow-hidden"
+      className="relative z-20 w-full max-w-[100vw] bg-[#07080b] border-t border-white/15 py-24 sm:py-32 px-4 sm:px-10 overflow-x-clip"
     >
       <motion.div
         style={{ x: watermarkX }}
@@ -1421,9 +1414,9 @@ function ExpandingAboutSection({ activeIdx, setActiveIdx }) {
         ENGINEER • ARCHITECT • SYSTEMS •
       </motion.div>
 
-      <div className="relative z-10 max-w-5xl mx-auto">
+      <div className="relative z-10 w-full max-w-5xl mx-auto min-w-0">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-8">
-          <div>
+          <div className="min-w-0">
             <span className="font-mono-tech text-[10px] sm:text-[11px] tracking-[0.22em] text-slate-400 uppercase block mb-1">
               <CipherScrambleText text="(02) ABOUT & PROFILE DIRECTORY" />
             </span>
@@ -1433,31 +1426,33 @@ function ExpandingAboutSection({ activeIdx, setActiveIdx }) {
               </h2>
             </SlitRevealHeading>
           </div>
-          <span className="font-mono-tech text-[10px] text-white/55 uppercase">
+          <span className="font-mono-tech text-[10px] text-white/55 uppercase shrink-0">
             TAP CARD TO EXPAND • TAP ↗ FOR FULL VIEW
           </span>
         </div>
 
-        <div className="flex gap-3 overflow-x-auto pb-3 snap-x snap-mandatory">
+        <div className="w-full max-w-full flex gap-3 overflow-x-auto pb-4 snap-x snap-mandatory scroll-px-1">
           {ABOUT_CLI_CARDS.map((card, idx) => {
             const isExpanded = activeIdx === idx;
 
             return (
-              <motion.div
+              <div
                 key={card.counter}
-                ref={(el) => (cardRefs.current[idx] = el)}
-                layout
                 onClick={() => handleSelectCard(idx)}
-                transition={{ type: "spring", stiffness: 280, damping: 28 }}
-                className={`snap-center shrink-0 rounded-2xl border overflow-hidden cursor-pointer select-none flex flex-col justify-between transition-colors ${
+                style={{
+                  width: isExpanded ? "min(82vw, 430px)" : "min(42vw, 175px)",
+                  transition:
+                    "width 320ms cubic-bezier(0.22, 1, 0.36, 1), border-color 200ms ease",
+                }}
+                className={`snap-start shrink-0 rounded-2xl border overflow-hidden cursor-pointer select-none flex flex-col justify-between ${
                   isExpanded
-                    ? "w-[84vw] sm:w-[440px] bg-[#101218] border-white/35 shadow-[0_24px_60px_rgba(0,0,0,0.85)]"
-                    : "w-[44vw] sm:w-[175px] bg-[#090a0e] border-white/15 hover:border-white/30"
+                    ? "bg-[#101218] border-white/35 shadow-[0_24px_60px_rgba(0,0,0,0.85)]"
+                    : "bg-[#090a0e] border-white/15 hover:border-white/30"
                 }`}
               >
                 <div className="px-3.5 pt-3.5 pb-2.5 flex items-center justify-between gap-2">
                   <span
-                    className={`px-2.5 py-0.5 rounded-full font-mono-tech text-[10px] font-bold tracking-[0.12em] ${
+                    className={`px-2.5 py-0.5 rounded-full font-mono-tech text-[10px] font-bold tracking-[0.12em] whitespace-nowrap ${
                       isExpanded
                         ? "bg-white text-[#050507]"
                         : "bg-white/10 text-white/80"
@@ -1485,9 +1480,9 @@ function ExpandingAboutSection({ activeIdx, setActiveIdx }) {
                   isExpanded={isExpanded}
                 />
 
-                <div className="p-4 flex-1 flex flex-col justify-between">
-                  <div>
-                    <h3 className="font-brutal font-extrabold text-xl sm:text-2xl text-white leading-tight">
+                <div className="p-4 flex-1 flex flex-col justify-between min-w-0">
+                  <div className="min-w-0">
+                    <h3 className="font-brutal font-extrabold text-xl sm:text-2xl text-white leading-tight break-words">
                       {card.title}
                     </h3>
                     <p
@@ -1518,7 +1513,7 @@ function ExpandingAboutSection({ activeIdx, setActiveIdx }) {
                     <span>+</span>
                   </div>
                 </div>
-              </motion.div>
+              </div>
             );
           })}
         </div>
