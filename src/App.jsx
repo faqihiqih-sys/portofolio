@@ -312,7 +312,6 @@ function DeckCard({ project, index, total, progress }) {
   const handleTouchEnd = (e) => {
     const dx = e.changedTouches[0].clientX - touchStartX.current;
     const dy = e.changedTouches[0].clientY - touchStartY.current;
-    // Horizontal swipe (> 35px) flips the card in 3D
     if (Math.abs(dx) > 35 && Math.abs(dx) > Math.abs(dy)) {
       e.stopPropagation();
       setFlipped((prev) => !prev);
@@ -341,7 +340,7 @@ function DeckCard({ project, index, total, progress }) {
         }}
         className="relative w-full max-w-xl h-[470px] sm:h-[510px] cursor-pointer select-none"
       >
-        {/* FRONT FACE (0deg -> 180deg) */}
+        {/* FRONT FACE */}
         <motion.div
           initial={false}
           animate={{ rotateY: flipped ? 180 : 0 }}
@@ -387,7 +386,7 @@ function DeckCard({ project, index, total, progress }) {
           </div>
         </motion.div>
 
-        {/* BACK FACE (-180deg -> 0deg) */}
+        {/* BACK FACE */}
         <motion.div
           initial={false}
           animate={{ rotateY: flipped ? 0 : -180 }}
@@ -778,9 +777,9 @@ export default function App() {
     target: footerRef,
     offset: ["start end", "end end"],
   });
-  const layer1X = useTransform(footerScroll, [0, 1], ["-8%", "0%"]);
-  const layer2X = useTransform(footerScroll, [0, 1], ["8%", "0%"]);
-  const layer3Y = useTransform(footerScroll, [0, 1], [24, 0]);
+  const layer1X = useTransform(footerScroll, [0, 1], ["-3.5%", "0%"]);
+  const layer2X = useTransform(footerScroll, [0, 1], ["3.5%", "0%"]);
+  const layer3Y = useTransform(footerScroll, [0, 1], [18, 0]);
 
   const handleHeroPointer = (e) => {
     if (!heroRef.current) return;
@@ -1022,7 +1021,7 @@ export default function App() {
         </div>
       </section>
 
-      {/* 4. CONTACT & MONUMENTAL 3-LAYER "FAQIH" TYPOGRAPHY FOOTER */}
+      {/* 4. CONTACT & MONUMENTAL 3-LAYER "FAQIH." TYPOGRAPHY FOOTER */}
       <footer
         id="contact"
         ref={footerRef}
@@ -1109,20 +1108,20 @@ export default function App() {
           </div>
         </div>
 
-        {/* MONUMENTAL 3-LAYER KINETIC "FAQIH" TYPOGRAPHIC SCULPTURE */}
+        {/* MONUMENTAL 3-LAYER KINETIC "FAQIH." TYPOGRAPHIC SCULPTURE */}
         <div className="max-w-5xl mx-auto pt-10 border-t border-white/15 overflow-hidden select-none">
-          <div className="relative py-2 flex flex-col items-center justify-center">
+          <div className="relative py-2 w-full flex flex-col items-center justify-center text-center">
             <motion.div
               style={{ x: layer1X }}
               aria-hidden="true"
-              className="font-brutal font-extrabold text-[clamp(4.8rem,23vw,18rem)] leading-[0.82] uppercase text-stroke-lime opacity-45 will-change-transform"
+              className="w-full font-brutal font-extrabold text-[clamp(3.1rem,15.5vw,12rem)] leading-[0.84] uppercase text-stroke-lime opacity-45 will-change-transform"
             >
-              FAQIH
+              FAQIH.
             </motion.div>
 
             <motion.div
               style={{ y: layer3Y }}
-              className="-mt-[0.58em] font-brutal font-extrabold text-[clamp(4.8rem,23vw,18rem)] leading-[0.82] uppercase text-white will-change-transform"
+              className="-mt-[0.58em] w-full font-brutal font-extrabold text-[clamp(3.1rem,15.5vw,12rem)] leading-[0.84] uppercase text-white will-change-transform"
             >
               FAQIH<span className="text-[#ccff00]">.</span>
             </motion.div>
@@ -1130,9 +1129,9 @@ export default function App() {
             <motion.div
               style={{ x: layer2X }}
               aria-hidden="true"
-              className="-mt-[0.56em] font-brutal font-extrabold text-[clamp(4.8rem,23vw,18rem)] leading-[0.82] uppercase text-stroke-white opacity-30 will-change-transform"
+              className="-mt-[0.56em] w-full font-brutal font-extrabold text-[clamp(3.1rem,15.5vw,12rem)] leading-[0.84] uppercase text-stroke-white opacity-30 will-change-transform"
             >
-              FAQIH
+              FAQIH.
             </motion.div>
           </div>
 
