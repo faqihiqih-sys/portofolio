@@ -10,9 +10,7 @@ import {
   ArrowUpRight,
   RotateCw,
   Check,
-  Terminal,
   Globe,
-  Play,
   Eye,
   Zap,
   Copy,
@@ -92,112 +90,80 @@ const PROJECTS = [
   },
 ];
 
-const ABOUT_EXPAND_CARDS = [
+const ABOUT_CLI_CARDS = [
   {
-    counter: "01 / 04",
-    title: "Profile",
+    counter: "01 / 05",
+    artwork: "whoami",
+    title: "Who Am I",
     subtitle: "Achmad Faqihuddin, S.T.",
-    previewUrl: "https://dapurbabali-demo.42web.io",
     accent: "#e2e8f0",
     summary:
-      "Sarjana Teknik Informatika (UHAMKA, 2025) berbasis di Jakarta yang membangun aplikasi web full-stack, antarmuka modern, dan alur kerja data yang terstruktur.",
-    highlights: [
-      "S.T. Teknik Informatika — UHAMKA",
-      "Full-Stack Web & UI/UX Development",
-      "Berbasis di Jakarta, Indonesia",
+      "Sarjana Teknik Informatika (UHAMKA, 2025) berbasis di Jakarta. Fokus membangun aplikasi web full-stack, desain antarmuka UI/UX, dan sistem administrasi operasional.",
+    lines: [
+      "NAME     : Achmad Faqihuddin, S.T. (Faqih)",
+      "DEGREE   : Sarjana Teknik Informatika — UHAMKA (2025)",
+      "BASED IN : Jakarta, Indonesia",
+      "ROLE     : Full-Stack Web Developer, UI/UX Designer & Operational Admin",
     ],
   },
   {
-    counter: "02 / 04",
-    title: "Systems",
-    subtitle: "Web & Database Stack",
-    previewUrl: "https://lumea-depo.netlify.app/",
+    counter: "02 / 05",
+    artwork: "skills",
+    title: "Skills",
+    subtitle: "Web, Design & Office Stack",
     accent: "#38bdf8",
     summary:
-      "Mengembangkan sistem informasi operasional, dashboard data, dan website responsif dengan PHP, MySQL, JavaScript, React, TypeScript, Express.js, serta Supabase.",
-    highlights: [
-      "PHP, MySQL, SQL & Supabase",
-      "JavaScript, React, TypeScript & Express.js",
-      "Git, GitHub, Vercel & Netlify",
+      "Pengembangan web end-to-end, pengelolaan database relasional, perancangan antarmuka modern, serta otomatisasi pengolahan data.",
+    lines: [
+      "[WEB & BACKEND]  PHP, MySQL, JavaScript (ES6+), React, TypeScript, Express.js, SQL, Supabase",
+      "[UI/UX & DESIGN] Figma, Tailwind CSS, Adobe Photoshop, Canva, Brand Identity",
+      "[OFFICE & TOOLS] Microsoft Excel (MOS Certified), Word, PowerPoint, Git, GitHub, Vercel, Netlify",
     ],
   },
   {
-    counter: "03 / 04",
-    title: "Data",
-    subtitle: "MOS Excel & Reporting",
-    previewUrl: "https://fashionable-alpha.vercel.app/",
+    counter: "03 / 05",
+    artwork: "certifications",
+    title: "Certifications",
+    subtitle: "MOS Excel 2016 & TOEFL 630",
     accent: "#fbbf24",
     summary:
-      "Memiliki sertifikasi Microsoft Office Specialist (MOS) Excel 2016 serta pengalaman administrasi operasional, pengolahan data, dan penyusunan laporan terformat.",
-    highlights: [
-      "Microsoft Office Specialist (MOS) Excel 2016",
-      "Administrasi SPPG Kayu Putih & Staf TU",
-      "Pengolahan data & rekap laporan presisi",
+      "Sertifikasi resmi kompetensi analisis data spreadsheet dan kemampuan bahasa Inggris tingkat lanjut untuk dokumentasi serta komunikasi profesional.",
+    lines: [
+      "1. Microsoft Office Specialist (MOS) — Excel® 2016 (Certiport)",
+      "2. ITP TOEFL® Prediction — Score 630 (Listening 63 | Structure 60 | Reading 66)",
     ],
   },
   {
-    counter: "04 / 04",
-    title: "English",
-    subtitle: "ITP TOEFL Score 630",
-    previewUrl: "https://noctis-perfume-pi.vercel.app/",
+    counter: "04 / 05",
+    artwork: "experience",
+    title: "Experience",
+    subtitle: "Operational, Admin & IT Track",
     accent: "#c084fc",
     summary:
-      "Mencapai skor ITP TOEFL Prediction 630 dengan pemahaman dokumentasi teknis, bacaan akademik, dan komunikasi terstruktur.",
-    highlights: [
-      "ITP TOEFL Prediction: 630",
-      "Listening 63 • Structure 60 • Reading 66",
-      "Dokumentasi & riset teknis berbahasa Inggris",
+      "Rekam jejak dalam pengelolaan administrasi operasional unit, logistik, tata usaha institusi pendidikan, dan layanan dukungan teknis IT.",
+    lines: [
+      "• [2026] Administrasi SPPG Kayu Putih — Dapur MBG Kayu Putih, Jakarta Timur",
+      "• [2026] Picker Logistics — PT Maersk",
+      "• [2022–2025] Staf Tata Usaha & Administrasi — MTs Imadun Najah",
+      "• [2021–2022] MBKM IT Support & Layanan Informasi — BPTI UHAMKA",
+    ],
+  },
+  {
+    counter: "05 / 05",
+    artwork: "contact",
+    title: "Contact",
+    subtitle: "Direct Channels & GitHub",
+    accent: "#f472b6",
+    summary:
+      "Terhubung langsung melalui WhatsApp, telepon, email, atau repositori GitHub untuk diskusi proyek maupun peluang kerja.",
+    lines: [
+      "WHATSAPP : +62 859-3041-1943",
+      "TELEPON  : 0896-0912-9926",
+      "EMAIL    : faqihiqih@gmail.com",
+      "GITHUB   : https://github.com/faqihiqih-sys",
     ],
   },
 ];
-
-const CLI_RESPONSES = {
-  help: [
-    "Available commands:",
-    "  whoami          -> Profil singkat & spesialisasi",
-    "  projects        -> Daftar 5 website live demo",
-    "  skills          -> Bahasa, framework & tools",
-    "  certifications  -> Sertifikasi resmi (MOS & TOEFL)",
-    "  experience      -> Riwayat kerja & pendidikan",
-    "  contact         -> WhatsApp, Email & GitHub",
-    "  clear           -> Bersihkan layar terminal",
-  ],
-  whoami: [
-    "NAME     : Achmad Faqihuddin, S.T. (Faqih)",
-    "DEGREE   : Sarjana Teknik Informatika — UHAMKA (2025)",
-    "BASED IN : Jakarta, Indonesia",
-    "ROLE     : Full-Stack Web Developer, UI/UX Designer & Operational Admin",
-  ],
-  projects: [
-    "01. SPPG Dapur MBG   -> https://dapurbabali-demo.42web.io",
-    "02. NEOXS CREATIVE   -> https://neoxscreative.netlify.app/",
-    "03. Lumea Depo       -> https://lumea-depo.netlify.app/",
-    "04. Fashionable      -> https://fashionable-alpha.vercel.app/",
-    "05. Noctis Perfume   -> https://noctis-perfume-pi.vercel.app/",
-  ],
-  skills: [
-    "[WEB & BACKEND]  PHP, MySQL, JavaScript (ES6+), React, TypeScript, Express.js, SQL, Supabase",
-    "[UI/UX & DESIGN] Figma, Tailwind CSS, Adobe Photoshop, Canva, Brand Identity",
-    "[OFFICE & TOOLS] Microsoft Excel (MOS Certified), Word, PowerPoint, Git, GitHub, Vercel, Netlify",
-  ],
-  certifications: [
-    "1. Microsoft Office Specialist (MOS) — Excel® 2016 (Certiport)",
-    "2. ITP TOEFL® Prediction — Score 630 (Listening 63 | Structure 60 | Reading 66)",
-  ],
-  experience: [
-    "• [2026] Administrasi SPPG Kayu Putih — Dapur MBG Kayu Putih, Jakarta Timur",
-    "• [2026] Picker Logistics — PT Maersk",
-    "• [2022–2025] Staf Tata Usaha & Administrasi — MTs Imadun Najah",
-    "• [2021–2022] MBKM IT Support & Layanan Informasi — BPTI UHAMKA",
-  ],
-  contact: [
-    "WHATSAPP : +62 859-3041-1943",
-    "TELEPON  : 0896-0912-9926",
-    "EMAIL    : faqihiqih@gmail.com",
-    "GITHUB   : https://github.com/faqihiqih-sys",
-    "STUDIO   : https://neoxscreative.netlify.app/",
-  ],
-};
 
 const DOSSIER_ITEMS = [
   {
@@ -685,17 +651,201 @@ function DeckCard({ project, index, total, progress }) {
   );
 }
 
-// EXPANDING HORIZONTAL INDEX CARDS (INSPIRED BY FRAMER 01/04–04/04 DECK, DARK/MONOCHROME THEME)
+// CUSTOM THEMED VECTOR ARTWORK FOR EACH ABOUT CARD (NO WEBSITE SCREENSHOTS)
+function AboutCardArtwork({ type, accent, isExpanded }) {
+  return (
+    <div className="relative h-32 sm:h-36 w-full bg-[#06070a] overflow-hidden border-y border-white/10 flex items-center justify-center select-none">
+      {/* Subtle Blueprint Grid */}
+      <div
+        className="absolute inset-0 opacity-20"
+        style={{
+          backgroundImage:
+            "linear-gradient(to right, rgba(255,255,255,0.12) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.12) 1px, transparent 1px)",
+          backgroundSize: "20px 20px",
+        }}
+      />
+
+      {type === "whoami" && (
+        <svg viewBox="0 0 240 120" className="w-full h-full">
+          <circle
+            cx="120"
+            cy="60"
+            r="42"
+            fill="none"
+            stroke="rgba(255,255,255,0.22)"
+            strokeWidth="1"
+            strokeDasharray="4 4"
+          />
+          <circle
+            cx="120"
+            cy="60"
+            r="26"
+            fill="none"
+            stroke={accent}
+            strokeWidth="1.5"
+            opacity={isExpanded ? 0.9 : 0.45}
+          />
+          <line x1="65" y1="60" x2="175" y2="60" stroke="rgba(255,255,255,0.2)" strokeWidth="1" />
+          <line x1="120" y1="12" x2="120" y2="108" stroke="rgba(255,255,255,0.2)" strokeWidth="1" />
+          <polygon
+            points="120,44 134,60 120,76 106,60"
+            fill="rgba(255,255,255,0.08)"
+            stroke="#ffffff"
+            strokeWidth="1.2"
+          />
+          <text
+            x="16"
+            y="22"
+            fill="rgba(255,255,255,0.5)"
+            fontSize="8"
+            fontFamily="monospace"
+          >
+            ID // S.T. INFORMATIKA
+          </text>
+          <text
+            x="16"
+            y="106"
+            fill={accent}
+            fontSize="8"
+            fontFamily="monospace"
+          >
+            6.2088° S, 106.8456° E
+          </text>
+        </svg>
+      )}
+
+      {type === "skills" && (
+        <svg viewBox="0 0 240 120" className="w-full h-full">
+          <g stroke="rgba(255,255,255,0.25)" strokeWidth="1.2" fill="none">
+            <path d="M40 35 L120 22 L200 35 L120 48 Z" />
+            <path d="M40 60 L120 47 L200 60 L120 73 Z" stroke={accent} />
+            <path d="M40 85 L120 72 L200 85 L120 98 Z" />
+          </g>
+          <circle cx="120" cy="22" r="3" fill="#ffffff" />
+          <circle cx="120" cy="47" r="3.5" fill={accent} />
+          <circle cx="120" cy="72" r="3" fill="#ffffff" />
+          <text x="16" y="20" fill="rgba(255,255,255,0.55)" fontSize="8" fontFamily="monospace">
+            UI // REACT • TS
+          </text>
+          <text x="148" y="108" fill={accent} fontSize="8" fontFamily="monospace">
+            DB // MYSQL • SQL
+          </text>
+        </svg>
+      )}
+
+      {type === "certifications" && (
+        <svg viewBox="0 0 240 120" className="w-full h-full">
+          <rect
+            x="28"
+            y="24"
+            width="82"
+            height="72"
+            rx="10"
+            fill="rgba(255,255,255,0.04)"
+            stroke="rgba(255,255,255,0.28)"
+          />
+          <rect
+            x="130"
+            y="24"
+            width="82"
+            height="72"
+            rx="10"
+            fill="rgba(255,255,255,0.04)"
+            stroke={accent}
+          />
+          <text x="40" y="48" fill="rgba(255,255,255,0.6)" fontSize="8" fontFamily="monospace">
+            CERTIPORT
+          </text>
+          <text x="40" y="70" fill="#ffffff" fontSize="14" fontWeight="bold" fontFamily="monospace">
+            MOS 16
+          </text>
+          <text x="142" y="48" fill={accent} fontSize="8" fontFamily="monospace">
+            ITP SCORE
+          </text>
+          <text x="142" y="70" fill="#ffffff" fontSize="14" fontWeight="bold" fontFamily="monospace">
+            630
+          </text>
+        </svg>
+      )}
+
+      {type === "experience" && (
+        <svg viewBox="0 0 240 120" className="w-full h-full">
+          <polyline
+            points="28,88 86,68 148,46 212,26"
+            fill="none"
+            stroke={accent}
+            strokeWidth="2"
+          />
+          {[
+            { x: 28, y: 88, yr: "21" },
+            { x: 86, y: 68, yr: "22" },
+            { x: 148, y: 46, yr: "25" },
+            { x: 212, y: 26, yr: "26" },
+          ].map((pt) => (
+            <g key={pt.yr}>
+              <circle cx={pt.x} cy={pt.y} r="4.5" fill="#06070a" stroke="#ffffff" strokeWidth="1.8" />
+              <text
+                x={pt.x - 6}
+                y={pt.y + 16}
+                fill="rgba(255,255,255,0.7)"
+                fontSize="8"
+                fontFamily="monospace"
+              >
+                {pt.yr}
+              </text>
+            </g>
+          ))}
+        </svg>
+      )}
+
+      {type === "contact" && (
+        <svg viewBox="0 0 240 120" className="w-full h-full">
+          {[22, 38, 54].map((r, i) => (
+            <circle
+              key={r}
+              cx="120"
+              cy="60"
+              r={r}
+              fill="none"
+              stroke={i === 1 ? accent : "rgba(255,255,255,0.22)"}
+              strokeWidth="1.2"
+            />
+          ))}
+          <circle cx="120" cy="60" r="5" fill="#ffffff" />
+          <text x="16" y="22" fill="rgba(255,255,255,0.55)" fontSize="8" fontFamily="monospace">
+            SIGNAL // ACTIVE
+          </text>
+          <text x="150" y="106" fill={accent} fontSize="8" fontFamily="monospace">
+            DIRECT LINK
+          </text>
+        </svg>
+      )}
+
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#101218] via-transparent to-transparent" />
+    </div>
+  );
+}
+
+// EXPANDING HORIZONTAL INDEX CARDS CONTAINING THE INTERACTIVE CLI CONTENT
 function ExpandingAboutCards() {
   const [activeIdx, setActiveIdx] = useState(0);
   const [modalCard, setModalCard] = useState(null);
+  const cardRefs = useRef([]);
+
+  const handleSelectCard = (idx) => {
+    setActiveIdx(idx);
+    const el = cardRefs.current[idx];
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
+    }
+  };
 
   return (
-    <div className="mt-8">
+    <div className="mt-4">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-6">
         <div>
           <span className="font-mono-tech text-[10px] sm:text-[11px] tracking-[0.22em] text-slate-400 uppercase block mb-1">
-            (02) ABOUT &amp; PROFILE OVERVIEW
+            (02) ABOUT &amp; PROFILE DIRECTORY
           </span>
           <h2 className="font-brutal font-extrabold text-2xl sm:text-4xl uppercase chrome-text">
             ACHMAD FAQIHUDDIN, S.T.
@@ -706,27 +856,25 @@ function ExpandingAboutCards() {
         </span>
       </div>
 
-      {/* Horizontal Expanding Strip on Desktop & Scrollable Row on Mobile */}
+      {/* Horizontal Expanding Strip */}
       <div className="flex gap-3 overflow-x-auto pb-3 snap-x snap-mandatory">
-        {ABOUT_EXPAND_CARDS.map((card, idx) => {
+        {ABOUT_CLI_CARDS.map((card, idx) => {
           const isExpanded = activeIdx === idx;
-          const shotUrl = `https://s0.wp.com/mshots/v1/${encodeURIComponent(
-            card.previewUrl
-          )}?w=800&h=500`;
 
           return (
             <motion.div
               key={card.counter}
+              ref={(el) => (cardRefs.current[idx] = el)}
               layout
-              onClick={() => setActiveIdx(idx)}
+              onClick={() => handleSelectCard(idx)}
               transition={{ type: "spring", stiffness: 280, damping: 28 }}
-              className={`snap-start shrink-0 rounded-2xl border overflow-hidden cursor-pointer select-none flex flex-col justify-between transition-colors ${
+              className={`snap-center shrink-0 rounded-2xl border overflow-hidden cursor-pointer select-none flex flex-col justify-between transition-colors ${
                 isExpanded
-                  ? "w-[78vw] sm:w-[390px] bg-[#101218] border-white/35 shadow-[0_24px_60px_rgba(0,0,0,0.85)]"
-                  : "w-[44vw] sm:w-[195px] bg-[#090a0e] border-white/15 hover:border-white/30"
+                  ? "w-[84vw] sm:w-[400px] bg-[#101218] border-white/35 shadow-[0_24px_60px_rgba(0,0,0,0.85)]"
+                  : "w-[44vw] sm:w-[140px] bg-[#090a0e] border-white/15 hover:border-white/30"
               }`}
             >
-              {/* Top Header Row (01 / 04 + Expand Button) */}
+              {/* Top Header Row (01 / 05 + Maximize Button) */}
               <div className="px-3.5 pt-3.5 pb-2.5 flex items-center justify-between gap-2">
                 <span
                   className={`px-2.5 py-0.5 rounded-full font-mono-tech text-[10px] font-bold tracking-[0.12em] ${
@@ -745,26 +893,20 @@ function ExpandingAboutCards() {
                     setModalCard(card);
                   }}
                   title="Buka detail penuh"
-                  className="w-7 h-7 rounded-full bg-white/10 hover:bg-white hover:text-[#050507] text-white/80 flex items-center justify-center transition-colors"
+                  className="w-7 h-7 rounded-full bg-white/10 hover:bg-white hover:text-[#050507] text-white/80 flex items-center justify-center transition-colors shrink-0"
                 >
                   <Maximize2 size={12} />
                 </button>
               </div>
 
-              {/* Media Frame */}
-              <div className="relative h-36 sm:h-40 w-full bg-[#06070a] overflow-hidden border-y border-white/10">
-                <img
-                  src={shotUrl}
-                  alt={card.title}
-                  draggable={false}
-                  className={`w-full h-full object-cover object-top transition-all duration-500 ${
-                    isExpanded ? "opacity-90 scale-100" : "opacity-55 scale-105"
-                  }`}
-                />
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#101218] via-black/30 to-transparent" />
-              </div>
+              {/* Custom Monochrome Vector Artwork (No Website Screenshot) */}
+              <AboutCardArtwork
+                type={card.artwork}
+                accent={card.accent}
+                isExpanded={isExpanded}
+              />
 
-              {/* Bottom Copy */}
+              {/* Bottom Copy — Directly Carries the CLI Data */}
               <div className="p-4 flex-1 flex flex-col justify-between">
                 <div>
                   <h3 className="font-brutal font-extrabold text-xl sm:text-2xl text-white leading-tight">
@@ -772,20 +914,29 @@ function ExpandingAboutCards() {
                   </h3>
                   <p
                     style={{ color: card.accent }}
-                    className="font-mono-tech text-[10px] uppercase tracking-[0.12em] mt-0.5"
+                    className="font-mono-tech text-[10px] uppercase tracking-[0.1em] mt-0.5 truncate"
                   >
                     {card.subtitle}
                   </p>
 
                   {isExpanded && (
-                    <p className="text-xs text-white/80 leading-relaxed mt-3">
-                      {card.summary}
-                    </p>
+                    <div className="mt-3 space-y-2.5">
+                      <p className="text-xs text-white/75 leading-relaxed">
+                        {card.summary}
+                      </p>
+                      <div className="p-3 rounded-xl bg-[#07080b] border border-white/10 font-mono-tech text-[11px] text-white/90 space-y-1.5">
+                        {card.lines.map((line, lIdx) => (
+                          <p key={lIdx} className="leading-relaxed break-words">
+                            {line}
+                          </p>
+                        ))}
+                      </div>
+                    </div>
                   )}
                 </div>
 
                 <div className="pt-3 mt-3 border-t border-white/10 flex items-center justify-between font-mono-tech text-[10px] text-white/55">
-                  <span>{isExpanded ? "ACTIVE" : "SELECT"}</span>
+                  <span>{isExpanded ? "EXPANDED" : "OPEN"}</span>
                   <span>+</span>
                 </div>
               </div>
@@ -832,140 +983,17 @@ function ExpandingAboutCards() {
                 {modalCard.summary}
               </p>
 
-              <ul className="space-y-2 pt-2 border-t border-white/15 font-mono-tech text-xs text-white/85">
-                {modalCard.highlights.map((pt, i) => (
-                  <li key={i} className="flex items-center gap-2">
-                    <span className="text-white">✦</span>
-                    <span>{pt}</span>
-                  </li>
+              <div className="p-4 rounded-2xl bg-[#07080b] border border-white/15 font-mono-tech text-xs text-white/90 space-y-2">
+                {modalCard.lines.map((pt, i) => (
+                  <p key={i} className="leading-relaxed break-words">
+                    {pt}
+                  </p>
                 ))}
-              </ul>
+              </div>
             </motion.div>
           </motion.div>
         )}
       </AnimatePresence>
-    </div>
-  );
-}
-
-// INTERACTIVE CLI TERMINAL (RUN & CLEAR)
-function InteractiveCliTerminal() {
-  const [history, setHistory] = useState([
-    {
-      cmd: "whoami",
-      lines: CLI_RESPONSES.whoami,
-    },
-  ]);
-  const [input, setInput] = useState("");
-  const scrollBoxRef = useRef(null);
-
-  const runCommand = (rawCmd) => {
-    const clean = rawCmd.trim().toLowerCase();
-    if (!clean) return;
-    if (clean === "clear") {
-      setHistory([]);
-      setInput("");
-      return;
-    }
-    const output = CLI_RESPONSES[clean] || [
-      `Command not found: '${clean}'. Ketik 'help' atau klik tombol perintah di atas.`,
-    ];
-    setHistory((prev) => [...prev, { cmd: clean, lines: output }]);
-    setInput("");
-  };
-
-  useEffect(() => {
-    if (scrollBoxRef.current) {
-      scrollBoxRef.current.scrollTop = scrollBoxRef.current.scrollHeight;
-    }
-  }, [history]);
-
-  return (
-    <div className="mt-12 rounded-3xl chrome-bevel border border-white/20 overflow-hidden">
-      <div className="px-4 sm:px-6 py-3 bg-white/[0.03] border-b border-white/10 flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-2">
-          <span className="w-2.5 h-2.5 rounded-full bg-white/30" />
-          <span className="w-2.5 h-2.5 rounded-full bg-white/60" />
-          <span className="w-2.5 h-2.5 rounded-full bg-white" />
-          <span className="ml-2 font-mono-tech text-[11px] text-white/60">
-            faqih@jakarta:~/system — bash
-          </span>
-        </div>
-        <span className="font-mono-tech text-[10px] tracking-[0.16em] text-slate-300 uppercase flex items-center gap-1.5">
-          <Terminal size={12} /> INTERACTIVE CLI
-        </span>
-      </div>
-
-      <div className="px-4 sm:px-6 py-3 bg-[#07080b] border-b border-white/10 flex flex-wrap gap-2">
-        {[
-          "whoami",
-          "projects",
-          "skills",
-          "certifications",
-          "experience",
-          "contact",
-          "clear",
-        ].map((cmd) => (
-          <button
-            key={cmd}
-            type="button"
-            onClick={() => runCommand(cmd)}
-            className="px-3 py-1.5 rounded-full bg-white/[0.04] hover:bg-white hover:text-[#050507] border border-white/15 font-mono-tech text-[11px] text-slate-200 font-semibold transition-colors inline-flex items-center gap-1.5"
-          >
-            <Play size={10} /> {cmd}
-          </button>
-        ))}
-      </div>
-
-      <div
-        ref={scrollBoxRef}
-        className="p-4 sm:p-6 h-56 overflow-y-auto font-mono-tech text-xs sm:text-[13px] space-y-4"
-      >
-        {history.length === 0 && (
-          <p className="text-white/40">
-            Terminal bersih. Klik perintah di atas atau ketik{" "}
-            <span className="text-white">help</span>.
-          </p>
-        )}
-        {history.map((entry, idx) => (
-          <div key={idx} className="space-y-1.5">
-            <div className="flex items-center gap-2 text-slate-300">
-              <span>faqih@jakarta:~$</span>
-              <span className="text-white font-semibold">{entry.cmd}</span>
-            </div>
-            <div className="pl-3 border-l border-white/30 space-y-1 text-white/85">
-              {entry.lines.map((line, lIdx) => (
-                <p key={lIdx} className="leading-relaxed break-words">
-                  {line}
-                </p>
-              ))}
-            </div>
-          </div>
-        ))}
-      </div>
-
-      <form
-        onSubmit={(e) => {
-          e.preventDefault();
-          runCommand(input);
-        }}
-        className="px-4 sm:px-6 py-3 bg-[#07080b] border-t border-white/10 flex items-center gap-2 font-mono-tech text-xs"
-      >
-        <span className="text-white shrink-0">✦</span>
-        <input
-          type="text"
-          value={input}
-          onChange={(e) => setInput(e.target.value)}
-          placeholder="Ketik perintah (help, projects, skills, clear)..."
-          className="w-full bg-transparent text-white focus:outline-none placeholder:text-white/30"
-        />
-        <button
-          type="submit"
-          className="px-3.5 py-1 rounded-full bg-white text-[#050507] font-bold text-[10px] uppercase shrink-0"
-        >
-          RUN
-        </button>
-      </form>
     </div>
   );
 }
@@ -1507,8 +1535,6 @@ export default function App() {
       >
         <div className="max-w-5xl mx-auto">
           <ExpandingAboutCards />
-
-          <InteractiveCliTerminal />
 
           <ExpandableDossierList />
         </div>
