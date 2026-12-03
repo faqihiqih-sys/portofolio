@@ -7,6 +7,7 @@ import {
   useSpring,
   useMotionValue,
   useMotionTemplate,
+  useInView,
 } from "framer-motion";
 import {
   ArrowUpRight,
@@ -23,6 +24,8 @@ import {
   Briefcase,
   Cpu,
   Radio,
+  ChevronLeft,
+  ChevronRight,
 } from "lucide-react";
 
 const BASE_PATH = import.meta.env.BASE_URL || "/";
@@ -159,6 +162,7 @@ const ABOUT_CLI_CARDS = [
 const DOSSIER_ITEMS = [
   {
     index: "01",
+    shortCode: "DEG",
     code: "DEG // 2025",
     category: "ACADEMIC DEGREE",
     title: "Sarjana Teknik (S.T.) — Teknik Informatika",
@@ -170,6 +174,7 @@ const DOSSIER_ITEMS = [
   },
   {
     index: "02",
+    shortCode: "MOS",
     code: "MOS // 2024",
     category: "MICROSOFT CERTIFICATION",
     title: "Microsoft Office Specialist (MOS) — Excel® 2016",
@@ -181,6 +186,7 @@ const DOSSIER_ITEMS = [
   },
   {
     index: "03",
+    shortCode: "ITP",
     code: "TOEFL // 630",
     category: "LANGUAGE PROFICIENCY",
     title: "ITP TOEFL® Prediction — Skor 630",
@@ -192,6 +198,7 @@ const DOSSIER_ITEMS = [
   },
   {
     index: "04",
+    shortCode: "OPS",
     code: "OPS // 2026",
     category: "OPERATIONAL ROLE",
     title: "Administrasi SPPG Kayu Putih",
@@ -203,6 +210,7 @@ const DOSSIER_ITEMS = [
   },
   {
     index: "05",
+    shortCode: "ADM",
     code: "ADM // 22–25",
     category: "INSTITUTIONAL ADMIN",
     title: "Staf Tata Usaha & Administrasi",
@@ -214,6 +222,7 @@ const DOSSIER_ITEMS = [
   },
   {
     index: "06",
+    shortCode: "SYS",
     code: "IT // 21–22",
     category: "IT INFRASTRUCTURE",
     title: "MBKM IT Support & Layanan Informasi",
@@ -242,6 +251,89 @@ const BRIEF_TOPICS = [
   "Landing Page Brand",
   "Kolaborasi / Rekrutmen",
 ];
+
+// ============================================================================
+// CUSTOM AVANT-GARDE TEXT ANIMATION PRIMITIVES (ZERO FADE / ZOOM / SLIDE CLICHÉ)
+// ============================================================================
+
+const GLYPH_POOL = "01/#ΞΔ■✦//<>";
+
+function CipherScrambleText({ text, className = "", trigger = true, duration = 560 }) {
+  const ref = useRef(null);
+  const inView = useInView(ref, { once: true, amount: 0.25 });
+  const shouldRun = trigger && inView;
+  const [display, setDisplay] = useState(text);
+  const hasPlayed = useRef(false);
+
+  useEffect(() => {
+    if (!shouldRun || hasPlayed.current) return;
+    hasPlayed.current = true;
+
+    const totalFrames = Math.max(12, Math.round(duration / 28));
+    let frame = 0;
+
+    const id = setInterval(() => {
+      frame += 1;
+      const lockRatio = frame / totalFrames;
+      const lockedCount = Math.floor(lockRatio * text.length);
+
+      const next = text
+        .split("")
+        .map((char, idx) => {
+          if (char === " " || char === "•" || char === "—" || char === "/") return char;
+          if (idx < lockedCount) return char;
+          return GLYPH_POOL[(idx + frame * 3) % GLYPH_POOL.length];
+        })
+        .join("");
+
+      setDisplay(next);
+
+      if (frame >= totalFrames) {
+        clearInterval(id);
+        setDisplay(text);
+      }
+    }, 28);
+
+    return () => clearInterval(id);
+  }, [shouldRun, text, duration]);
+
+  return (
+    <span ref={ref} className={className}>
+      {display}
+    </span>
+  );
+}
+
+function MechanicalHingeHeading({ children, className = "", delay = 0, trigger = true }) {
+  return (
+    <div style={{ perspective: "1000px" }} className="overflow-hidden">
+      <motion.div
+        initial={{
+          rotateX: -86,
+          clipPath: "inset(0 0 100% 0)",
+        }}
+        whileInView={
+          trigger
+            ? {
+                rotateX: 0,
+                clipPath: "inset(0 0 0% 0)",
+              }
+            : undefined
+        }
+        viewport={{ once: true, amount: 0.2 }}
+        transition={{
+          duration: 0.72,
+          delay,
+          ease: [0.19, 1, 0.22, 1],
+        }}
+        style={{ transformOrigin: "50% 100%" }}
+        className={className}
+      >
+        {children}
+      </motion.div>
+    </div>
+  );
+}
 
 // CLEAN LOGO PROCESSOR + FAVICON GENERATOR
 function InstantLogoAsset({ className = "w-20 h-20" }) {
@@ -403,7 +495,7 @@ function ArchitecturalAperturePreloader({ count, visible }) {
           </motion.div>
 
           <motion.div
-            exit={{ scale: 0.85, opacity: 0 }}
+            exit={{ rotateX: 90, opacity: 0 }}
             transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
             className="relative z-10 flex flex-col items-center"
           >
@@ -447,47 +539,87 @@ function ArchitecturalAperturePreloader({ count, visible }) {
   );
 }
 
-// 00B. HERO — PURE MONUMENTAL ARCHITECTURAL STAGE (ZERO EXTRA CARDS, 100% PERSONAL PORTFOLIO)
+// ============================================================================
+// 00B. HERO — PURE MONUMENTAL TYPOGRAPHIC STAGE (ZERO CARDS, 3D GYRO TILT,
+//            OPTICAL SHEAR & CIPHER DECODER — ZERO FADE/ZOOM/SLIDE CLICHÉ)
+// ============================================================================
 function HeroArchitecturalSection({ heroRef, loaded, scrollPct }) {
+  const [coords, setCoords] = useState({ x: 512, y: 384 });
+
   const { scrollYProgress } = useScroll({
     target: heroRef,
     offset: ["start start", "end start"],
   });
 
-  const smoothScroll = useSpring(scrollYProgress, { stiffness: 165, damping: 28 });
-  const xTop = useTransform(smoothScroll, [0, 1], ["0%", "-10%"]);
-  const xBottom = useTransform(smoothScroll, [0, 1], ["0%", "10%"]);
-  const heroScale = useTransform(smoothScroll, [0, 1], [1, 0.94]);
-  const heroY = useTransform(smoothScroll, [0, 1], [0, 55]);
-  const heroOpacity = useTransform(smoothScroll, [0, 0.85, 1], [1, 0.95, 0.25]);
-  const lineExpand = useTransform(smoothScroll, [0, 0.7], ["36%", "100%"]);
+  const smoothScroll = useSpring(scrollYProgress, { stiffness: 175, damping: 28 });
 
-  // Subtle Ambient Light Field Following Pointer / Touch
+  // Scroll-Driven Diagonal Architectural Polygon Wipe + Optical Letter-Spacing Expansion
+  const diagonalBottomLeft = useTransform(smoothScroll, [0, 1], [100, 82]);
+  const diagonalClip = useMotionTemplate`polygon(0% 0%, 100% 0%, 100% 100%, 0% ${diagonalBottomLeft}%)`;
+  const scrollSkewX = useTransform(smoothScroll, [0, 1], [0, -7]);
+  const scrollTracking = useTransform(smoothScroll, [0, 1], ["-0.02em", "0.09em"]);
+  const dividerFill = useTransform(smoothScroll, [0, 0.7], ["28%", "100%"]);
+
+  // Interactive Pointer / Touch 3D Gyro Perspective on Hero Typography
+  const normX = useMotionValue(0);
+  const normY = useMotionValue(0);
   const lightX = useMotionValue(50);
   const lightY = useMotionValue(42);
-  const ambientSpotlight = useMotionTemplate`radial-gradient(540px circle at ${lightX}% ${lightY}%, rgba(255,255,255,0.085), transparent 68%)`;
 
-  const updateLightPosition = (clientX, clientY, target) => {
+  const tiltX = useSpring(useTransform(normY, [-1, 1], [8, -8]), {
+    stiffness: 200,
+    damping: 22,
+  });
+  const tiltY = useSpring(useTransform(normX, [-1, 1], [-10, 10]), {
+    stiffness: 200,
+    damping: 22,
+  });
+  const pointerSkew = useSpring(useTransform(normX, [-1, 1], [-4, 4]), {
+    stiffness: 220,
+    damping: 24,
+  });
+
+  const ambientSpotlight = useMotionTemplate`radial-gradient(560px circle at ${lightX}% ${lightY}%, rgba(255,255,255,0.095), transparent 66%)`;
+  const crosshairLeft = useMotionTemplate`${lightX}%`;
+  const crosshairTop = useMotionTemplate`${lightY}%`;
+
+  const handleInteraction = (clientX, clientY, target) => {
     const rect = target.getBoundingClientRect();
-    lightX.set(((clientX - rect.left) / rect.width) * 100);
-    lightY.set(((clientY - rect.top) / rect.height) * 100);
+    const rx = (clientX - rect.left) / rect.width;
+    const ry = (clientY - rect.top) / rect.height;
+    normX.set(rx * 2 - 1);
+    normY.set(ry * 2 - 1);
+    lightX.set(rx * 100);
+    lightY.set(ry * 100);
+    setCoords({
+      x: Math.round(rx * 1000),
+      y: Math.round(ry * 1000),
+    });
+  };
+
+  const resetInteraction = () => {
+    normX.set(0);
+    normY.set(0);
   };
 
   return (
-    <section
+    <motion.section
       ref={heroRef}
       id="home"
-      onMouseMove={(e) => updateLightPosition(e.clientX, e.clientY, e.currentTarget)}
+      style={{ clipPath: diagonalClip }}
+      onMouseMove={(e) => handleInteraction(e.clientX, e.clientY, e.currentTarget)}
+      onMouseLeave={resetInteraction}
       onTouchMove={(e) => {
         if (e.touches[0]) {
-          updateLightPosition(e.touches[0].clientX, e.touches[0].clientY, e.currentTarget);
+          handleInteraction(e.touches[0].clientX, e.touches[0].clientY, e.currentTarget);
         }
       }}
-      className="relative w-full h-[100svh] min-h-[620px] bg-[#050507] overflow-hidden flex flex-col justify-between pt-20 pb-7 px-5 sm:px-10 select-none"
+      onTouchEnd={resetInteraction}
+      className="relative w-full h-[100svh] min-h-[620px] bg-[#050507] overflow-hidden flex flex-col justify-between pt-20 pb-7 px-5 sm:px-10 select-none will-change-[clip-path]"
     >
-      {/* Ultra-Subtle Architectural Grid & Interactive Light Field */}
+      {/* Architectural Grid + Interactive Laser Reticle Hairlines */}
       <div
-        className="pointer-events-none absolute inset-0 opacity-[0.12]"
+        className="pointer-events-none absolute inset-0 opacity-[0.13]"
         style={{
           backgroundImage:
             "linear-gradient(to right, rgba(255,255,255,0.14) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.14) 1px, transparent 1px)",
@@ -495,83 +627,98 @@ function HeroArchitecturalSection({ heroRef, loaded, scrollPct }) {
         }}
       />
       <motion.div
+        style={{ left: crosshairLeft }}
+        className="pointer-events-none absolute inset-y-0 w-[1px] bg-white/[0.06]"
+      />
+      <motion.div
+        style={{ top: crosshairTop }}
+        className="pointer-events-none absolute inset-x-0 h-[1px] bg-white/[0.06]"
+      />
+      <motion.div
         style={{ background: ambientSpotlight }}
         className="pointer-events-none absolute inset-0"
       />
 
-      {/* Top Architectural Frame Line */}
-      <div className="relative z-10 max-w-6xl w-full mx-auto flex items-center justify-between gap-3 pb-4 border-b border-white/15 font-mono-tech text-[10px] sm:text-[11px] tracking-[0.2em] text-white/55 uppercase">
-        <span className="truncate">[00] ACHMAD FAQIHUDDIN, S.T.</span>
-        <span className="inline-flex items-center gap-2 text-white/85 shrink-0">
+      {/* Top Architectural Frame Line with Cipher Decoder */}
+      <div className="relative z-10 max-w-6xl w-full mx-auto flex items-center justify-between gap-3 pb-4 border-b border-white/15 font-mono-tech text-[10px] sm:text-[11px] tracking-[0.2em] text-white/60 uppercase">
+        <span className="truncate">
+          <CipherScrambleText
+            text="[00] ACHMAD FAQIHUDDIN, S.T."
+            trigger={loaded}
+            duration={680}
+          />
+        </span>
+        <span className="inline-flex items-center gap-2 text-white/90 shrink-0">
           <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-          PORTFOLIO // 2026
+          <CipherScrambleText text="PORTFOLIO // 2026" trigger={loaded} duration={540} />
         </span>
       </div>
 
-      {/* Center Monumental Editorial Stage — Pure Typography & Negative Space */}
-      <motion.div
-        style={{ scale: heroScale, y: heroY, opacity: heroOpacity }}
-        className="relative z-10 max-w-6xl w-full mx-auto my-auto flex flex-col justify-center will-change-transform"
+      {/* Center Monumental 3D-Tilting Typographic Stage (Zero Extra Cards) */}
+      <div
+        style={{ perspective: "1300px" }}
+        className="relative z-10 max-w-6xl w-full mx-auto my-auto flex flex-col justify-center"
       >
-        {/* Role Discipline Chips */}
         <motion.div
-          initial={{ opacity: 0, y: 14 }}
-          animate={loaded ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.55, delay: 0.1 }}
-          className="flex flex-wrap items-center gap-2 mb-5 sm:mb-7"
+          style={{
+            rotateX: tiltX,
+            rotateY: tiltY,
+            skewX: scrollSkewX,
+          }}
+          className="will-change-transform"
         >
-          <span className="px-3.5 py-1 rounded-full bg-white text-[#050507] font-mono-tech text-[10px] sm:text-[11px] font-bold tracking-[0.18em] uppercase">
-            FULL-STACK DEVELOPER
-          </span>
-          <span className="px-3.5 py-1 rounded-full border border-white/25 text-white/80 font-mono-tech text-[10px] sm:text-[11px] tracking-[0.18em] uppercase">
-            UI/UX ARCHITECT
-          </span>
+          {/* Role Discipline Badges with Cipher Decode */}
+          <div className="flex flex-wrap items-center gap-2 mb-5 sm:mb-7">
+            <span className="px-3.5 py-1 rounded-full bg-white text-[#050507] font-mono-tech text-[10px] sm:text-[11px] font-bold tracking-[0.18em] uppercase">
+              <CipherScrambleText
+                text="FULL-STACK DEVELOPER"
+                trigger={loaded}
+                duration={620}
+              />
+            </span>
+            <span className="px-3.5 py-1 rounded-full border border-white/25 text-white/85 font-mono-tech text-[10px] sm:text-[11px] tracking-[0.18em] uppercase">
+              <CipherScrambleText
+                text="UI/UX ARCHITECT"
+                trigger={loaded}
+                duration={620}
+              />
+            </span>
+          </div>
+
+          {/* 3D Mechanical Flip-Flap Hinged Wordmark */}
+          <div className="space-y-1 sm:space-y-2">
+            <MechanicalHingeHeading trigger={loaded} delay={0.08}>
+              <motion.h1
+                style={{ letterSpacing: scrollTracking, skewX: pointerSkew }}
+                className="font-brutal font-extrabold text-[clamp(4.1rem,17vw,12.2rem)] leading-[0.84] uppercase chrome-text will-change-transform"
+              >
+                FAQIH<span className="text-white">.</span>
+              </motion.h1>
+            </MechanicalHingeHeading>
+
+            <MechanicalHingeHeading trigger={loaded} delay={0.18}>
+              <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+                <span className="font-sharp-metal text-[clamp(2.4rem,8.2vw,6.2rem)] leading-[0.94] text-white">
+                  Digital
+                </span>
+                <span className="font-brutal font-extrabold text-[clamp(1.9rem,7vw,5.6rem)] leading-[0.9] uppercase text-stroke-chrome">
+                  PORTFOLIO
+                </span>
+              </div>
+            </MechanicalHingeHeading>
+          </div>
         </motion.div>
 
-        {/* Giant Dual-Axis Kinetic Wordmark */}
-        <div className="space-y-1 sm:space-y-2 overflow-hidden">
-          <motion.div
-            style={{ x: xTop }}
-            initial={{ clipPath: "inset(0 0 100% 0)", y: 24 }}
-            animate={loaded ? { clipPath: "inset(0 0 0% 0)", y: 0 } : {}}
-            transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1], delay: 0.16 }}
-          >
-            <h1 className="font-brutal font-extrabold text-[clamp(4.1rem,17vw,12.2rem)] leading-[0.83] tracking-tight uppercase chrome-text">
-              FAQIH<span className="text-white">.</span>
-            </h1>
-          </motion.div>
-
-          <motion.div
-            style={{ x: xBottom }}
-            initial={{ clipPath: "inset(0 0 100% 0)", y: 24 }}
-            animate={loaded ? { clipPath: "inset(0 0 0% 0)", y: 0 } : {}}
-            transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1], delay: 0.24 }}
-            className="flex flex-wrap items-baseline gap-x-4 gap-y-1"
-          >
-            <span className="font-sharp-metal text-[clamp(2.4rem,8.2vw,6.2rem)] leading-[0.94] text-white">
-              Digital
-            </span>
-            <span className="font-brutal font-extrabold text-[clamp(1.9rem,7vw,5.6rem)] leading-[0.9] uppercase text-stroke-chrome">
-              PORTFOLIO
-            </span>
-          </motion.div>
-        </div>
-
-        {/* Scroll-Expanding Architectural Divider Line */}
+        {/* Scroll-Driven Architectural Ruler Line */}
         <div className="my-6 sm:my-8 w-full h-[1px] bg-white/12 overflow-hidden">
           <motion.div
-            style={{ width: lineExpand }}
-            className="h-full bg-white/75 will-change-transform"
+            style={{ width: dividerFill }}
+            className="h-full bg-white/80 will-change-transform"
           />
         </div>
 
         {/* Personal Portfolio Statement & Clean Action Row */}
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={loaded ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.65, delay: 0.34 }}
-          className="flex flex-col md:flex-row md:items-end justify-between gap-6"
-        >
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
           <p className="text-sm sm:text-base text-white/75 max-w-xl leading-relaxed">
             Portofolio personal{" "}
             <span className="text-white font-semibold">Achmad Faqihuddin, S.T.</span>{" "}
@@ -593,15 +740,18 @@ function HeroArchitecturalSection({ heroRef, loaded, scrollPct }) {
               ABOUT ME
             </a>
           </div>
-        </motion.div>
-      </motion.div>
+        </div>
+      </div>
 
-      {/* Bottom Architectural Footer Hairline (Zero Truncation on Mobile) */}
+      {/* Bottom Architectural Footer Hairline with Live Optical Coordinates */}
       <div className="relative z-10 max-w-6xl w-full mx-auto pt-4 border-t border-white/15 flex items-center justify-between gap-4 font-mono-tech text-[10px] tracking-[0.2em] text-white/50 uppercase">
-        <span>JAKARTA — {String(scrollPct).padStart(3, "0")}%</span>
+        <span className="tabular-nums">
+          AXIS // {String(coords.x).padStart(3, "0")}·{String(coords.y).padStart(3, "0")} •{" "}
+          {String(scrollPct).padStart(3, "0")}%
+        </span>
         <span className="text-white/80">SCROLL TO EXPLORE ↓</span>
       </div>
-    </section>
+    </motion.section>
   );
 }
 
@@ -1020,33 +1170,23 @@ function ExpandingAboutSection() {
       </motion.div>
 
       <div className="relative z-10 max-w-5xl mx-auto">
-        <motion.div
-          initial={{ opacity: 0, y: 28 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.25 }}
-          transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-          className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-8"
-        >
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-8">
           <div>
             <span className="font-mono-tech text-[10px] sm:text-[11px] tracking-[0.22em] text-slate-400 uppercase block mb-1">
-              (02) ABOUT &amp; PROFILE DIRECTORY
+              <CipherScrambleText text="(02) ABOUT & PROFILE DIRECTORY" />
             </span>
-            <h2 className="font-brutal font-extrabold text-2xl sm:text-4xl uppercase chrome-text">
-              ACHMAD FAQIHUDDIN, S.T.
-            </h2>
+            <MechanicalHingeHeading>
+              <h2 className="font-brutal font-extrabold text-2xl sm:text-4xl uppercase chrome-text">
+                ACHMAD FAQIHUDDIN, S.T.
+              </h2>
+            </MechanicalHingeHeading>
           </div>
           <span className="font-mono-tech text-[10px] text-white/55 uppercase">
             TAP CARD TO EXPAND • TAP ↗ FOR FULL VIEW
           </span>
-        </motion.div>
+        </div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 36 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.15 }}
-          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1], delay: 0.1 }}
-          className="flex gap-3 overflow-x-auto pb-3 snap-x snap-mandatory"
-        >
+        <div className="flex gap-3 overflow-x-auto pb-3 snap-x snap-mandatory">
           {ABOUT_CLI_CARDS.map((card, idx) => {
             const isExpanded = activeIdx === idx;
 
@@ -1129,22 +1269,20 @@ function ExpandingAboutSection() {
               </motion.div>
             );
           })}
-        </motion.div>
+        </div>
       </div>
 
       <AnimatePresence>
         {modalCard && (
           <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
+            initial={{ clipPath: "inset(50% 0 50% 0)" }}
+            animate={{ clipPath: "inset(0% 0 0% 0)" }}
+            exit={{ clipPath: "inset(50% 0 50% 0)" }}
+            transition={{ duration: 0.36, ease: [0.22, 1, 0.36, 1] }}
             onClick={() => setModalCard(null)}
-            className="fixed inset-0 z-[90] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4"
+            className="fixed inset-0 z-[90] bg-black/85 backdrop-blur-sm flex items-center justify-center p-4"
           >
-            <motion.div
-              initial={{ scale: 0.94, y: 16 }}
-              animate={{ scale: 1, y: 0 }}
-              exit={{ scale: 0.94, y: 16 }}
+            <div
               onClick={(e) => e.stopPropagation()}
               className="w-full max-w-lg rounded-3xl chrome-bevel border border-white/25 p-6 sm:p-8 space-y-4"
             >
@@ -1176,7 +1314,7 @@ function ExpandingAboutSection() {
                   </p>
                 ))}
               </div>
-            </motion.div>
+            </div>
           </motion.div>
         )}
       </AnimatePresence>
@@ -1184,177 +1322,253 @@ function ExpandingAboutSection() {
   );
 }
 
-// 03. CREDENTIALS & EXPERIENCE — STICKY TELEMETRY INSPECTOR + KINETIC CARDS
-function StickyTelemetryDossierSection() {
-  const sectionRef = useRef(null);
-  const [selectedIdx, setSelectedIdx] = useState(0);
+// ============================================================================
+// 03. CREDENTIALS & EXPERIENCE — 3D FANNED ARC / ORBITAL ROLODEX STAGE
+//     (DISTINCT FROM WORK 3D DECK & ABOUT EXPANDING STRIPS; ZERO SCROLL-UP NEEDED)
+// ============================================================================
+function OrbitalFanDossierSection() {
+  const [activeIdx, setActiveIdx] = useState(0);
+  const [isMobile, setIsMobile] = useState(false);
+  const touchStartX = useRef(0);
+  const touchStartY = useRef(0);
 
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ["start 75%", "end 75%"],
-  });
-  const spineScaleY = useSpring(scrollYProgress, { stiffness: 180, damping: 28 });
+  useEffect(() => {
+    const checkWidth = () => setIsMobile(window.innerWidth < 640);
+    checkWidth();
+    window.addEventListener("resize", checkWidth);
+    return () => window.removeEventListener("resize", checkWidth);
+  }, []);
 
-  const activeItem = DOSSIER_ITEMS[selectedIdx];
+  const total = DOSSIER_ITEMS.length;
+
+  const goPrev = () => setActiveIdx((prev) => (prev - 1 + total) % total);
+  const goNext = () => setActiveIdx((prev) => (prev + 1) % total);
+
+  const handleTouchStart = (e) => {
+    touchStartX.current = e.touches[0].clientX;
+    touchStartY.current = e.touches[0].clientY;
+  };
+
+  const handleTouchEnd = (e) => {
+    const dx = e.changedTouches[0].clientX - touchStartX.current;
+    const dy = e.changedTouches[0].clientY - touchStartY.current;
+    if (Math.abs(dx) > 36 && Math.abs(dx) > Math.abs(dy)) {
+      if (dx < 0) goNext();
+      else goPrev();
+    }
+  };
 
   const getIcon = (idx) => {
-    if (idx === 0) return <Cpu size={16} />;
-    if (idx === 1 || idx === 2) return <Award size={16} />;
-    if (idx === 3 || idx === 4) return <Briefcase size={16} />;
-    return <Layers size={16} />;
+    if (idx === 0) return <Cpu size={17} />;
+    if (idx === 1 || idx === 2) return <Award size={17} />;
+    if (idx === 3 || idx === 4) return <Briefcase size={17} />;
+    return <Layers size={17} />;
+  };
+
+  // Compute shortest circular offset in [-2, -1, 0, 1, 2, 3] so all 6 cards fan gracefully
+  const getSignedOffset = (idx) => {
+    let diff = idx - activeIdx;
+    if (diff > total / 2) diff -= total;
+    if (diff < -total / 2) diff += total;
+    return diff;
   };
 
   return (
     <section
-      ref={sectionRef}
       id="credentials"
-      className="relative z-20 bg-[#050507] border-t border-white/15 py-24 sm:py-32 px-4 sm:px-10"
+      className="relative z-20 bg-[#050507] border-t border-white/15 py-24 sm:py-32 px-4 sm:px-10 overflow-hidden select-none"
     >
-      <div className="max-w-5xl mx-auto">
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.25 }}
-          transition={{ duration: 0.6 }}
-          className="mb-12 flex flex-col sm:flex-row sm:items-end justify-between gap-2"
-        >
+      {/* Subtle Radial Orbital Arc Guides in Background */}
+      <div className="pointer-events-none absolute inset-0 flex items-center justify-center opacity-20">
+        <div className="w-[580px] h-[580px] sm:w-[820px] sm:h-[820px] rounded-full border border-dashed border-white/20" />
+        <div className="absolute w-[380px] h-[380px] sm:w-[540px] sm:h-[540px] rounded-full border border-white/10" />
+      </div>
+
+      <div className="relative z-10 max-w-5xl mx-auto">
+        {/* Header Row */}
+        <div className="mb-10 sm:mb-12 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
           <div>
             <span className="font-mono-tech text-[10px] sm:text-[11px] tracking-[0.22em] text-slate-400 uppercase block mb-1">
-              (03) TELEMETRY DOSSIER STAGE
+              <CipherScrambleText text="(03) ORBITAL CREDENTIAL ARC" />
             </span>
-            <h2 className="font-brutal font-extrabold text-2xl sm:text-5xl uppercase chrome-text">
-              CREDENTIALS &amp; EXPERIENCE
-            </h2>
+            <MechanicalHingeHeading>
+              <h2 className="font-brutal font-extrabold text-2xl sm:text-5xl uppercase chrome-text">
+                CREDENTIALS &amp; EXPERIENCE
+              </h2>
+            </MechanicalHingeHeading>
           </div>
           <span className="font-mono-tech text-[10px] text-white/55 uppercase">
-            SELECT RECORD TO INSPECT
+            TAP SIDE CARD OR SWIPE TO ROTATE ARC
           </span>
-        </motion.div>
+        </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          <div className="lg:col-span-5 lg:sticky lg:top-24">
-            <div className="relative rounded-3xl chrome-bevel border border-white/25 p-6 sm:p-7 overflow-hidden">
-              <div className="absolute left-0 inset-y-0 w-1 bg-white/10">
-                <motion.div
-                  style={{ scaleY: spineScaleY, transformOrigin: "top" }}
-                  className="w-full h-full bg-white"
-                />
-              </div>
+        {/* 3D Fanned Arc Stage — Active Card Displays Full Content Directly In Place */}
+        <div
+          onTouchStart={handleTouchStart}
+          onTouchEnd={handleTouchEnd}
+          style={{ perspective: "1500px" }}
+          className="relative w-full h-[455px] sm:h-[435px] flex items-center justify-center"
+        >
+          {DOSSIER_ITEMS.map((item, idx) => {
+            const offset = getSignedOffset(idx);
+            const absOffset = Math.abs(offset);
+            const isCenter = offset === 0;
 
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={activeItem.index}
-                  initial={{ opacity: 0, y: 14 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -14 }}
-                  transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-                  className="space-y-4"
-                >
-                  <div className="flex items-center justify-between">
-                    <span className="px-3 py-1 rounded-full bg-white text-[#050507] font-mono-tech text-[10px] font-bold tracking-[0.14em]">
-                      RECORD {activeItem.index} / 06
+            // Responsive 3D Arc Geometry
+            const xSpread = isMobile ? offset * 34 : offset * 145;
+            const yArc = absOffset * (isMobile ? 16 : 24);
+            const rotZ = offset * (isMobile ? 6.5 : 8.5);
+            const rotY = offset * (isMobile ? -12 : -16);
+            const zIndex = 40 - absOffset * 8;
+            const isVisible = absOffset <= 2;
+
+            return (
+              <motion.div
+                key={item.index}
+                initial={false}
+                animate={{
+                  x: xSpread,
+                  y: yArc,
+                  rotateZ: rotZ,
+                  rotateY: rotY,
+                  scale: isCenter ? 1 : Math.max(0.84, 1 - absOffset * 0.065),
+                  opacity: isVisible ? (isCenter ? 1 : 0.88 - absOffset * 0.18) : 0,
+                }}
+                transition={{
+                  type: "spring",
+                  stiffness: 260,
+                  damping: 26,
+                  mass: 0.75,
+                }}
+                onClick={() => {
+                  if (!isCenter) setActiveIdx(idx);
+                }}
+                style={{
+                  zIndex,
+                  transformOrigin: "50% 115%",
+                  pointerEvents: isVisible ? "auto" : "none",
+                }}
+                className={`absolute w-[82vw] max-w-[440px] h-[415px] sm:h-[395px] rounded-3xl border p-6 sm:p-7 flex flex-col justify-between transition-colors will-change-transform ${
+                  isCenter
+                    ? "chrome-bevel border-white/45 shadow-[0_32px_85px_rgba(0,0,0,0.95)] cursor-default"
+                    : "bg-[#090a0f] border-white/20 hover:border-white/40 cursor-pointer shadow-[0_20px_50px_rgba(0,0,0,0.85)]"
+                }`}
+              >
+                {/* Top Telemetry Header (Always Visible on Peeking Side Spines Too!) */}
+                <div className="flex items-center justify-between gap-2 pb-3.5 border-b border-white/15">
+                  <div className="flex items-center gap-2">
+                    <span
+                      className={`px-2.5 py-1 rounded-full font-mono-tech text-[10px] font-bold tracking-[0.14em] ${
+                        isCenter
+                          ? "bg-white text-[#050507]"
+                          : "bg-white/10 text-white/80"
+                      }`}
+                    >
+                      {item.index} / 06
                     </span>
                     <span
-                      style={{ color: activeItem.accent }}
+                      style={{ color: item.accent }}
                       className="font-mono-tech text-[10px] tracking-[0.16em] uppercase"
                     >
-                      {activeItem.code}
+                      {item.code}
                     </span>
                   </div>
 
-                  <div>
-                    <span className="font-mono-tech text-[10px] tracking-[0.18em] text-white/50 uppercase block mb-1">
-                      {activeItem.category}
-                    </span>
-                    <h3 className="font-brutal font-extrabold text-xl sm:text-2xl uppercase text-white leading-snug">
-                      {activeItem.title}
-                    </h3>
-                    <p className="font-mono-tech text-xs text-slate-300 mt-1">
-                      {activeItem.org}
-                    </p>
+                  <div
+                    style={{
+                      borderColor: isCenter ? item.accent : "rgba(255,255,255,0.2)",
+                      color: isCenter ? item.accent : "rgba(255,255,255,0.75)",
+                    }}
+                    className="w-8 h-8 rounded-xl border bg-white/[0.04] flex items-center justify-center shrink-0"
+                  >
+                    {getIcon(idx)}
                   </div>
+                </div>
 
-                  <p className="text-xs sm:text-sm text-white/80 leading-relaxed pt-3 border-t border-white/10">
-                    {activeItem.desc}
+                {/* Main Card Body — Immediate Readout Without Scrolling */}
+                <div className="my-auto py-3 space-y-2.5">
+                  <span className="font-mono-tech text-[10px] tracking-[0.18em] text-white/50 uppercase block">
+                    {item.category}
+                  </span>
+
+                  <h3 className="font-brutal font-extrabold text-xl sm:text-2xl uppercase text-white leading-snug">
+                    {item.title}
+                  </h3>
+
+                  <p
+                    style={{ color: item.accent }}
+                    className="font-mono-tech text-xs font-semibold"
+                  >
+                    {item.org}
                   </p>
 
-                  <div className="flex flex-wrap gap-1.5 pt-2">
-                    {activeItem.metrics.map((m) => (
+                  <p className="text-xs sm:text-[13px] text-white/80 leading-relaxed pt-2">
+                    {item.desc}
+                  </p>
+                </div>
+
+                {/* Bottom Verified Metrics & Badge Strip */}
+                <div className="pt-3.5 border-t border-white/15 space-y-2.5">
+                  <div className="flex flex-wrap gap-1.5">
+                    {item.metrics.map((m) => (
                       <span
                         key={m}
-                        className="px-2.5 py-1 rounded-md bg-white/[0.06] border border-white/15 font-mono-tech text-[10px] text-white/85"
+                        className="px-2 py-0.5 rounded-md bg-white/[0.06] border border-white/15 font-mono-tech text-[9.5px] text-white/85"
                       >
                         {m}
                       </span>
                     ))}
                   </div>
-                </motion.div>
-              </AnimatePresence>
-            </div>
-          </div>
 
-          <div className="lg:col-span-7 space-y-3">
+                  <div className="flex items-center justify-between font-mono-tech text-[10px] tracking-[0.15em] uppercase">
+                    <span className="text-white/50">VERIFIED RECORD</span>
+                    <span className="text-white font-bold">{item.badge}</span>
+                  </div>
+                </div>
+              </motion.div>
+            );
+          })}
+        </div>
+
+        {/* Bottom Tactile Dial Scrubber + Prev/Next Controls */}
+        <div className="mt-8 flex flex-col sm:flex-row items-center justify-between gap-4 pt-5 border-t border-white/15">
+          <div className="flex items-center gap-1.5 sm:gap-2 flex-wrap justify-center">
             {DOSSIER_ITEMS.map((item, idx) => {
-              const isSelected = selectedIdx === idx;
+              const active = idx === activeIdx;
               return (
-                <motion.button
+                <button
                   key={item.index}
                   type="button"
-                  initial={{ opacity: 0, x: 28 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true, amount: 0.2 }}
-                  transition={{
-                    duration: 0.5,
-                    delay: idx * 0.05,
-                    ease: [0.22, 1, 0.36, 1],
-                  }}
-                  whileHover={{ x: 6 }}
-                  onClick={() => setSelectedIdx(idx)}
-                  onMouseEnter={() => setSelectedIdx(idx)}
-                  className={`w-full text-left rounded-2xl border p-4 sm:p-5 transition-all flex items-center justify-between gap-4 ${
-                    isSelected
-                      ? "bg-[#11131a] border-white/45 shadow-[0_18px_45px_rgba(0,0,0,0.75)]"
-                      : "bg-[#08090d] border-white/12 hover:border-white/25"
+                  onClick={() => setActiveIdx(idx)}
+                  className={`px-3 py-1.5 rounded-full font-mono-tech text-[10px] tracking-[0.14em] uppercase transition-all ${
+                    active
+                      ? "bg-white text-[#050507] font-bold shadow-[0_0_20px_rgba(255,255,255,0.35)]"
+                      : "bg-white/[0.05] text-white/65 border border-white/15 hover:border-white/40 hover:text-white"
                   }`}
                 >
-                  <div className="flex items-center gap-3.5 min-w-0">
-                    <div
-                      style={{
-                        borderColor: isSelected ? item.accent : "rgba(255,255,255,0.15)",
-                        color: isSelected ? item.accent : "rgba(255,255,255,0.65)",
-                      }}
-                      className="w-10 h-10 rounded-xl border bg-white/[0.03] flex items-center justify-center shrink-0 transition-colors"
-                    >
-                      {getIcon(idx)}
-                    </div>
-
-                    <div className="min-w-0">
-                      <div className="flex items-center gap-2 font-mono-tech text-[10px] text-white/50">
-                        <span>/{item.index}</span>
-                        <span>•</span>
-                        <span>{item.code}</span>
-                      </div>
-                      <h4 className="font-brutal font-bold text-base sm:text-lg uppercase text-white truncate mt-0.5">
-                        {item.title}
-                      </h4>
-                      <p className="font-mono-tech text-[11px] text-white/60 truncate">
-                        {item.org}
-                      </p>
-                    </div>
-                  </div>
-
-                  <span
-                    className={`px-2.5 py-1 rounded-full font-mono-tech text-[9.5px] font-bold uppercase shrink-0 ${
-                      isSelected
-                        ? "bg-white text-[#050507]"
-                        : "bg-white/10 text-white/70"
-                    }`}
-                  >
-                    {isSelected ? "ACTIVE" : "VIEW"}
-                  </span>
-                </motion.button>
+                  {item.index}·{item.shortCode}
+                </button>
               );
             })}
+          </div>
+
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={goPrev}
+              aria-label="Previous record"
+              className="w-9 h-9 rounded-full border border-white/25 hover:bg-white hover:text-[#050507] text-white flex items-center justify-center transition-colors"
+            >
+              <ChevronLeft size={16} />
+            </button>
+            <button
+              type="button"
+              onClick={goNext}
+              aria-label="Next record"
+              className="w-9 h-9 rounded-full border border-white/25 hover:bg-white hover:text-[#050507] text-white flex items-center justify-center transition-colors"
+            >
+              <ChevronRight size={16} />
+            </button>
           </div>
         </div>
       </div>
@@ -1364,16 +1578,8 @@ function StickyTelemetryDossierSection() {
 
 // 04. CONTACT — SPOTLIGHT BENTO CHANNEL TILES + DISPATCH CONSOLE
 function ContactSpotlightSection({ formData, setFormData, handleSubmit, sent }) {
-  const sectionRef = useRef(null);
   const [copiedKey, setCopiedKey] = useState("");
   const [selectedTopic, setSelectedTopic] = useState(BRIEF_TOPICS[0]);
-
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ["start end", "center center"],
-  });
-  const leftSplitX = useTransform(scrollYProgress, [0, 1], [-45, 0]);
-  const rightSplitX = useTransform(scrollYProgress, [0, 1], [45, 0]);
 
   const copyText = (e, key, val) => {
     e.preventDefault();
@@ -1385,47 +1591,36 @@ function ContactSpotlightSection({ formData, setFormData, handleSubmit, sent }) 
 
   return (
     <section
-      ref={sectionRef}
       id="contact"
       className="relative z-20 bg-[#07080b] border-t border-white/15 pt-24 pb-20 px-4 sm:px-10 overflow-hidden"
     >
       <div className="max-w-5xl mx-auto">
         <div className="mb-12">
           <span className="font-mono-tech text-[10px] sm:text-[11px] tracking-[0.22em] text-slate-400 uppercase block mb-2">
-            (04) DIRECT DISPATCH &amp; CHANNELS
+            <CipherScrambleText text="(04) DIRECT DISPATCH & CHANNELS" />
           </span>
-          <div className="overflow-hidden">
-            <motion.h2
-              style={{ x: leftSplitX }}
-              className="font-brutal font-extrabold text-3xl sm:text-6xl uppercase chrome-text leading-[0.94]"
-            >
+
+          <MechanicalHingeHeading>
+            <h2 className="font-brutal font-extrabold text-3xl sm:text-6xl uppercase chrome-text leading-[0.94]">
               INITIATE
-            </motion.h2>
-          </div>
-          <div className="overflow-hidden">
-            <motion.h2
-              style={{ x: rightSplitX }}
-              className="font-brutal font-extrabold text-3xl sm:text-6xl uppercase text-stroke-chrome leading-[0.94]"
-            >
+            </h2>
+          </MechanicalHingeHeading>
+          <MechanicalHingeHeading delay={0.1}>
+            <h2 className="font-brutal font-extrabold text-3xl sm:text-6xl uppercase text-stroke-chrome leading-[0.94]">
               COLLABORATION.
-            </motion.h2>
-          </div>
+            </h2>
+          </MechanicalHingeHeading>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
           <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-3 content-start">
             {SOCIALS.map((s, idx) => (
-              <motion.a
+              <a
                 key={s.label}
                 href={s.href}
                 target={s.href.startsWith("http") ? "_blank" : undefined}
                 rel={s.href.startsWith("http") ? "noopener noreferrer" : undefined}
-                initial={{ opacity: 0, y: 18 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.45, delay: idx * 0.04 }}
-                whileHover={{ y: -3 }}
-                className={`group relative rounded-2xl border border-white/15 hover:border-white/40 bg-[#0b0c11] p-4 flex flex-col justify-between transition-colors ${
+                className={`group relative rounded-2xl border border-white/15 hover:border-white/45 bg-[#0b0c11] p-4 flex flex-col justify-between transition-colors ${
                   idx === 0 ? "sm:col-span-2" : ""
                 }`}
               >
@@ -1459,17 +1654,11 @@ function ContactSpotlightSection({ formData, setFormData, handleSubmit, sent }) 
                     {s.tag}
                   </span>
                 </div>
-              </motion.a>
+              </a>
             ))}
           </div>
 
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.6 }}
-            className="lg:col-span-6 rounded-3xl chrome-bevel border border-white/20 p-6 sm:p-8"
-          >
+          <div className="lg:col-span-6 rounded-3xl chrome-bevel border border-white/20 p-6 sm:p-8">
             <form
               onSubmit={(e) => handleSubmit(e, selectedTopic)}
               className="space-y-5"
@@ -1561,7 +1750,7 @@ function ContactSpotlightSection({ formData, setFormData, handleSubmit, sent }) 
                 </p>
               )}
             </form>
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>
@@ -1579,10 +1768,9 @@ function KineticMonolithFooter() {
     target: footerRef,
     offset: ["start end", "end end"],
   });
-  const wordmarkScale = useTransform(scrollYProgress, [0, 1], [0.86, 1]);
-  const wordmarkY = useTransform(scrollYProgress, [0, 1], [45, 0]);
-  const backLayerX = useTransform(smoothPointerX, [-1, 1], [-24, 24]);
-  const frontLayerX = useTransform(smoothPointerX, [-1, 1], [14, -14]);
+  const wordmarkSkew = useTransform(scrollYProgress, [0, 1], [-8, 0]);
+  const backLayerX = useTransform(smoothPointerX, [-1, 1], [-26, 26]);
+  const frontLayerX = useTransform(smoothPointerX, [-1, 1], [16, -16]);
 
   useEffect(() => {
     const updateClock = () => {
@@ -1660,7 +1848,7 @@ function KineticMonolithFooter() {
         </div>
 
         <motion.div
-          style={{ scale: wordmarkScale, y: wordmarkY }}
+          style={{ skewX: wordmarkSkew }}
           className="relative py-8 sm:py-12 flex items-center justify-center overflow-hidden"
         >
           <motion.span
@@ -1794,7 +1982,7 @@ export default function App() {
         </nav>
       </header>
 
-      {/* 00. Pure Monumental Typographic Hero (Zero Extra Cards) */}
+      {/* 00. Pure Monumental 3D-Tilting & Optical-Shear Hero */}
       <HeroArchitecturalSection
         heroRef={heroRef}
         loaded={loaded}
@@ -1807,11 +1995,13 @@ export default function App() {
           <div className="max-w-5xl w-full mx-auto px-4 sm:px-8 flex items-end justify-between">
             <div>
               <span className="font-mono-tech text-[10px] sm:text-[11px] tracking-[0.22em] text-slate-400 uppercase block mb-1">
-                (01) DEPLOYED WEB ARCHIVE
+                <CipherScrambleText text="(01) DEPLOYED WEB ARCHIVE" />
               </span>
-              <h2 className="font-brutal font-extrabold text-2xl sm:text-5xl uppercase chrome-text">
-                LIVE WEBSITES
-              </h2>
+              <MechanicalHingeHeading>
+                <h2 className="font-brutal font-extrabold text-2xl sm:text-5xl uppercase chrome-text">
+                  LIVE WEBSITES
+                </h2>
+              </MechanicalHingeHeading>
             </div>
             <span className="font-mono-tech text-[10px] sm:text-xs text-white/60 uppercase">
               TAP / SWIPE CARD
@@ -1839,8 +2029,8 @@ export default function App() {
       {/* 02. About — Expanding Horizontal Cards + Kinetic Watermark */}
       <ExpandingAboutSection />
 
-      {/* 03. Credentials & Experience — Sticky Telemetry Inspector Stage */}
-      <StickyTelemetryDossierSection />
+      {/* 03. Credentials & Experience — 3D Orbital Fanned Arc Stage */}
+      <OrbitalFanDossierSection />
 
       {/* 04. Contact — Spotlight Channel Bento + Dispatch Console */}
       <ContactSpotlightSection
