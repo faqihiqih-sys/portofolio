@@ -1,80 +1,67 @@
-import React, { useState, useEffect, useRef, useCallback } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import {
   motion,
-  AnimatePresence,
   useScroll,
   useTransform,
+  useSpring,
   useMotionTemplate,
 } from "framer-motion";
 import { ArrowUpRight, Check } from "lucide-react";
-import ParticleWorkCards from "./components/ParticleWorkCards";
 
-const TRAIL_ITEMS = [
+const PROJECTS = [
   {
     id: "01",
     title: "SPPG Dapur MBG",
-    subtitle: "OPERATIONAL SYSTEM • PHP & MYSQL",
-    tag: "WEB APP",
-    localImg: "/projects/dapur-mbg.png",
-    bg: "bg-[#1a3836]",
-    fg: "text-[#d5f5ef]",
-    accent: "bg-[#5eead4]",
-    motif: "grid",
+    category: "OPERATIONAL SYSTEM",
+    stack: "PHP • MySQL • Analytics",
+    year: "2026",
+    accent: "#5eead4",
+    bg: "linear-gradient(135deg, #132a29 0%, #0d1918 100%)",
   },
   {
     id: "02",
     title: "NeoXS Creative",
-    subtitle: "VISUAL IDENTITY & STUDIO DIRECTION",
-    tag: "BRANDING",
-    localImg: "/projects/neoxs.png",
-    bg: "bg-[#c864a8]",
-    fg: "text-[#140911]",
-    accent: "bg-[#140911]",
-    motif: "typo",
+    category: "STUDIO & WEB DIRECTION",
+    stack: "React • Editorial UI",
+    year: "2026",
+    accent: "#f472b6",
+    bg: "linear-gradient(135deg, #2d1424 0%, #160c13 100%)",
   },
   {
     id: "03",
     title: "LUMEA Depot",
-    subtitle: "MARITIME CONTAINER LOGISTICS",
-    tag: "PLATFORM",
-    localImg: "/projects/lumea.png",
-    bg: "bg-[#e2ddd0]",
-    fg: "text-[#161616]",
-    accent: "bg-[#161616]",
-    motif: "arch",
+    category: "MARITIME LOGISTICS",
+    stack: "Fullstack Web • Tracking",
+    year: "2025",
+    accent: "#e2ddd0",
+    bg: "linear-gradient(135deg, #282621 0%, #141311 100%)",
   },
   {
     id: "04",
     title: "Fashionable",
-    subtitle: "MODERN APPAREL STOREFRONT",
-    tag: "COMMERCE",
-    localImg: "/projects/fashionable.png",
-    bg: "bg-[#b91c1c]",
-    fg: "text-[#fff1f2]",
-    accent: "bg-[#fecdd3]",
-    motif: "stripe",
+    category: "APPAREL STOREFRONT",
+    stack: "E-Commerce • UMKM",
+    year: "2025",
+    accent: "#fb7185",
+    bg: "linear-gradient(135deg, #311218 0%, #170a0d 100%)",
   },
   {
     id: "05",
     title: "Noctis Perfume",
-    subtitle: "INTERACTIVE LUXURY FRAGRANCE",
-    tag: "3D / UI",
-    localImg: "/projects/noctis.png",
-    bg: "bg-[#c98a36]",
-    fg: "text-[#161008]",
-    accent: "bg-[#161008]",
-    motif: "orb",
+    category: "INTERACTIVE LUXURY",
+    stack: "Three.js • Motion UI",
+    year: "2026",
+    accent: "#fbbf24",
+    bg: "linear-gradient(135deg, #2b2010 0%, #151009 100%)",
   },
   {
     id: "06",
     title: "FQH Studio",
-    subtitle: "STREETWEAR & GRAPHIC ARCHIVE",
-    tag: "ARCHIVE",
-    localImg: "/projects/fqh-studio.png",
-    bg: "bg-[#25324b]",
-    fg: "text-[#e2e8f0]",
-    accent: "bg-[#93c5fd]",
-    motif: "grid",
+    category: "STREETWEAR ARCHIVE",
+    stack: "3D Rack • Vite • Brand",
+    year: "2026",
+    accent: "#93c5fd",
+    bg: "linear-gradient(135deg, #162033 0%, #0c111b 100%)",
   },
 ];
 
@@ -87,7 +74,7 @@ const CAPABILITIES = [
       { label: "Styling", value: "Tailwind CSS" },
       { label: "Backend", value: "PHP, Java, C++" },
       { label: "Database", value: "MySQL / SQL" },
-      { label: "Deployment", value: "Netlify, Vercel, Hostinger & GitHub" },
+      { label: "Deployment", value: "Netlify, Vercel, GitHub Pages" },
     ],
   },
   {
@@ -95,10 +82,10 @@ const CAPABILITIES = [
     title: "Development & System Tools",
     items: [
       { label: "Version Control", value: "Git & GitHub" },
-      { label: "Code Editor", value: "VS Code" },
-      { label: "Local Server", value: "XAMPP" },
-      { label: "API Testing", value: "Postman" },
-      { label: "SysAdmin & Net", value: "Terminal / CLI, TCP/IP" },
+      { label: "Environment", value: "VS Code, Termux, XAMPP" },
+      { label: "API & Testing", value: "Postman, REST API" },
+      { label: "Network & OS", value: "Terminal / CLI, TCP/IP" },
+      { label: "Exploring", value: ".NET Framework & Three.js" },
     ],
   },
   {
@@ -106,10 +93,10 @@ const CAPABILITIES = [
     title: "Design & Productivity Suite",
     items: [
       { label: "UI/UX & Visual", value: "Figma, Adobe Photoshop, Canva" },
-      { label: "Brand & Apparel", value: "Visual Identity & Streetwear Graphics" },
-      { label: "MS Office", value: "Excel (MOS Certified), Word, PowerPoint" },
-      { label: "Data Tools", value: "Google Workspace (Sheets & Docs)" },
-      { label: "Exploring", value: ".NET Framework" },
+      { label: "Brand & Apparel", value: "Visual Identity & Streetwear" },
+      { label: "MS Office", value: "Excel (MOS Certified), Word, PPT" },
+      { label: "Workspace", value: "Google Sheets & Docs" },
+      { label: "Direction", value: "Editorial & Kinetic Typography" },
     ],
   },
 ];
@@ -117,11 +104,11 @@ const CAPABILITIES = [
 const CERTIFICATES = [
   {
     year: "2025",
-    tag: "ACADEMIC DEGREE",
+    tag: "DEGREE",
     title: "Sarjana Teknik (S.T.) — Teknik Informatika",
     issuer: "Universitas Muhammadiyah Prof. DR. HAMKA (UHAMKA)",
     description:
-      "Lulusan Teknik Informatika dengan spesialisasi pengembangan web full-stack, perancangan sistem informasi, dan desain antarmuka.",
+      "Lulusan Teknik Informatika dengan fokus pada pengembangan web full-stack, sistem informasi, dan rekayasa antarmuka.",
   },
   {
     year: "2024",
@@ -129,7 +116,7 @@ const CERTIFICATES = [
     title: "Microsoft Office Specialist (MOS) — Excel® 2016",
     issuer: "Microsoft / Certiport",
     description:
-      "Sertifikasi internasional resmi dari Microsoft untuk penguasaan tingkat lanjut pengolahan data, formula, dan analisis spreadsheet Excel.",
+      "Sertifikasi internasional resmi Microsoft untuk analisis data tingkat lanjut, formula kompleks, dan otomasi spreadsheet.",
   },
   {
     year: "2024",
@@ -137,7 +124,7 @@ const CERTIFICATES = [
     title: "ITP TOEFL® Prediction Test",
     issuer: "Centre of Language Improvement",
     description:
-      "Validasi kecakapan Bahasa Inggris profesional (Listening: 63, Structure & Written: 60, Reading: 66).",
+      "Kecakapan Bahasa Inggris profesional (Listening: 63, Structure & Written: 60, Reading: 66).",
   },
   {
     year: "2022 – 2025",
@@ -145,7 +132,7 @@ const CERTIFICATES = [
     title: "Staf Tata Usaha (Pakelaring Resmi)",
     issuer: "MTs Imadun Najah",
     description:
-      "Administrasi operasional sekolah dan pengelolaan data institusi (03 Januari 2022 – 30 Juni 2025) dengan predikat 'Baik'.",
+      "Administrasi operasional sekolah dan pengelolaan data institusi (Januari 2022 – Juni 2025) dengan predikat 'Baik'.",
   },
   {
     year: "2022",
@@ -153,7 +140,7 @@ const CERTIFICATES = [
     title: "MBKM Praktek Kerja / Magang",
     issuer: "BPTI UHAMKA • Divisi Call Center & Layanan Informasi",
     description:
-      "Pelaksanaan program Magang Kampus Merdeka di Badan Pengembangan Teknologi Informasi (BPTI) UHAMKA dengan predikat 'Sangat Memuaskan'.",
+      "Program Magang Kampus Merdeka di Badan Pengembangan Teknologi Informasi UHAMKA dengan predikat 'Sangat Memuaskan'.",
   },
   {
     year: "2021 – 2022",
@@ -161,268 +148,67 @@ const CERTIFICATES = [
     title: "Webinar & Seminar Nasional",
     issuer: "Indosat Ooredoo Hutchison & LPKN Litera",
     description:
-      "Peserta 'GWS Education & Learning Upgrade' (Indosat x UHAMKA) dan Seminar 'Understanding Human Learning & Managing 4.0' (LPKN).",
+      "Peserta 'GWS Education & Learning Upgrade' & 'Understanding Human Learning & Managing 4.0'.",
   },
 ];
 
 const SOCIAL_LINKS = [
-  {
-    label: "WHATSAPP",
-    value: "+62 859-3041-1943",
-    href: "https://wa.me/6285930411943",
-  },
-  {
-    label: "EMAIL",
-    value: "faqihiqih@gmail.com",
-    href: "mailto:faqihiqih@gmail.com",
-  },
-  {
-    label: "LINKEDIN",
-    value: "achmad-faqihuddin",
-    href: "https://www.linkedin.com/in/achmad-faqihuddin-117336386/",
-  },
-  {
-    label: "FASTWORK",
-    value: "FQH Studio",
-    href: "https://fastwork.id/user/fqh.qih",
-  },
-  {
-    label: "GITHUB",
-    value: "@faqihiqih-sys",
-    href: "https://github.com/faqihiqih-sys",
-  },
-  {
-    label: "INSTAGRAM",
-    value: "@neoxs_creative",
-    href: "https://www.instagram.com/neoxs_creative/",
-  },
+  { label: "WHATSAPP", value: "+62 859-3041-1943", href: "https://wa.me/6285930411943" },
+  { label: "EMAIL", value: "faqihiqih@gmail.com", href: "mailto:faqihiqih@gmail.com" },
+  { label: "LINKEDIN", value: "achmad-faqihuddin", href: "https://www.linkedin.com/in/achmad-faqihuddin-117336386/" },
+  { label: "FASTWORK", value: "FQH Studio", href: "https://fastwork.id/user/fqh.qih" },
+  { label: "GITHUB", value: "@faqihiqih-sys", href: "https://github.com/faqihiqih-sys" },
+  { label: "INSTAGRAM", value: "@neoxs_creative", href: "https://www.instagram.com/neoxs_creative/" },
 ];
 
-const EDITORIAL_EASE = [0.16, 1, 0.3, 1];
-
-function TrailCard({ item }) {
-  const [hasLocalImg, setHasLocalImg] = useState(false);
-
-  return (
-    <motion.div
-      initial={{ opacity: 0, scale: 0.9 }}
-      animate={{ opacity: 1, scale: 1 }}
-      exit={{ opacity: 0, scale: 0.94 }}
-      transition={{
-        opacity: { duration: 0.28, ease: [0.22, 1, 0.36, 1] },
-        scale: { duration: 0.32, ease: [0.22, 1, 0.36, 1] },
-      }}
-      style={{
-        left: item.x,
-        top: item.y,
-        x: "-50%",
-        y: "-50%",
-      }}
-      className={`absolute z-[15] pointer-events-none w-44 h-44 sm:w-52 sm:h-52 md:w-56 md:h-56 overflow-hidden ${item.bg}`}
-    >
-      <div className="relative w-full h-full p-4 sm:p-5 flex flex-col justify-between overflow-hidden">
-        {item.motif === "typo" && (
-          <div
-            aria-hidden="true"
-            className={`absolute -right-3 top-6 font-display text-5xl font-semibold tracking-tighter opacity-20 select-none leading-none ${item.fg}`}
-          >
-            {item.title}
-            <br />
-            {item.title}
-          </div>
-        )}
-        {item.motif === "orb" && (
-          <div
-            aria-hidden="true"
-            className={`absolute -right-6 -bottom-6 w-28 h-28 rounded-full opacity-20 ${item.accent}`}
-          />
-        )}
-        {item.motif === "arch" && (
-          <div
-            aria-hidden="true"
-            className={`absolute right-4 top-1/2 -translate-y-1/2 w-20 h-24 rounded-t-full opacity-15 ${item.accent}`}
-          />
-        )}
-        {item.motif === "stripe" && (
-          <div
-            aria-hidden="true"
-            className="absolute inset-y-0 right-5 flex gap-2 opacity-20"
-          >
-            <span className={`w-2 h-full ${item.accent}`} />
-            <span className={`w-1 h-full ${item.accent}`} />
-          </div>
-        )}
-        {item.motif === "grid" && (
-          <div
-            aria-hidden="true"
-            className="absolute right-4 top-1/2 -translate-y-1/2 grid grid-cols-2 gap-1.5 opacity-20"
-          >
-            <span className={`w-7 h-7 ${item.accent}`} />
-            <span className={`w-7 h-7 ${item.accent}`} />
-            <span className={`w-7 h-7 ${item.accent}`} />
-            <span className={`w-7 h-7 ${item.accent}`} />
-          </div>
-        )}
-
-        <div className="relative z-10 flex items-center justify-between">
-          <span
-            className={`font-mono-editorial text-[10px] font-medium tracking-[0.18em] opacity-75 ${item.fg}`}
-          >
-            {item.id}
-          </span>
-          <span
-            className={`font-mono-editorial text-[9px] font-medium tracking-[0.18em] uppercase opacity-75 ${item.fg}`}
-          >
-            {item.tag}
-          </span>
-        </div>
-
-        <div className="relative z-10">
-          <p
-            className={`font-display text-xl sm:text-2xl font-medium leading-none tracking-tight ${item.fg}`}
-          >
-            {item.title}
-          </p>
-          <p
-            className={`font-mono-editorial text-[9px] tracking-[0.12em] uppercase mt-2 opacity-75 ${item.fg}`}
-          >
-            {item.subtitle}
-          </p>
-        </div>
-      </div>
-
-      <img
-        src={item.localImg}
-        alt={item.title}
-        onLoad={() => setHasLocalImg(true)}
-        onError={() => setHasLocalImg(false)}
-        className={`absolute inset-0 z-20 w-full h-full object-cover object-top transition-opacity duration-200 ${
-          hasLocalImg ? "opacity-100" : "opacity-0"
-        }`}
-      />
-    </motion.div>
-  );
-}
+const EASE = [0.16, 1, 0.3, 1];
 
 export default function App() {
-  const [fillProgress, setFillProgress] = useState(-18);
-  const [stage, setStage] = useState("filling");
-  const [trail, setTrail] = useState([]);
+  const [introDone, setIntroDone] = useState(false);
+  const [activeProject, setActiveProject] = useState(PROJECTS[0]);
   const [formData, setFormData] = useState({ name: "", email: "", message: "" });
   const [formSent, setFormSent] = useState(false);
 
   const heroTrackRef = useRef(null);
-  const heroSurfaceRef = useRef(null);
-  const lastPosRef = useRef({ x: -999, y: -999 });
-  const indexRef = useRef(0);
-  const idCounterRef = useRef(0);
+  const workTrackRef = useRef(null);
 
-  const isHeroReady = stage === "hero";
+  useEffect(() => {
+    const t = setTimeout(() => setIntroDone(true), 650);
+    return () => clearTimeout(t);
+  }, []);
 
-  // Track 185svh: selama scroll 0 -> 85svh, Hero tetap terkunci di layar (sticky)
-  // sementara tirai diagonal #0b0b0c naik menyapu dari bawah ke atas
-  const { scrollYProgress } = useScroll({
+  // 1. KINETIC TYPOGRAPHY + APERTURE SHUTTER WIPE ON SCROLL
+  const { scrollYProgress: heroProgress } = useScroll({
     target: heroTrackRef,
     offset: ["start start", "end end"],
   });
 
-  // Hero tetap diam di tempat (hanya menyusut sangat tipis 1 -> 0.965 tanpa naik ke navbar)
-  const heroScale = useTransform(scrollYProgress, [0, 1], [1, 0.965]);
-  const heroDimOpacity = useTransform(scrollYProgress, [0, 1], [0, 0.42]);
+  const smoothHero = useSpring(heroProgress, {
+    stiffness: 180,
+    damping: 28,
+    mass: 0.25,
+  });
 
-  // Sudut miring diagonal tirai: kiri lebih tinggi (0px), kanan lebih rendah (115px), lalu melurus (0px) di puncak
-  const slantPx = useTransform(scrollYProgress, [0, 0.82, 1], [115, 115, 0]);
-  const curtainClipPath = useMotionTemplate`polygon(0px 0px, 100% ${slantPx}px, 100% 100%, 0px 100%)`;
+  // Baris 1 geser kiri + miring, Baris 2 geser kanan + miring berlawanan
+  const topWordX = useTransform(smoothHero, [0, 0.75], ["0%", "-28%"]);
+  const topWordSkew = useTransform(smoothHero, [0, 0.5, 0.8], [0, -8, 0]);
+  const bottomWordX = useTransform(smoothHero, [0, 0.75], ["0%", "28%"]);
+  const bottomWordSkew = useTransform(smoothHero, [0, 0.5, 0.8], [0, 8, 0]);
+  const heroTextOpacity = useTransform(smoothHero, [0.45, 0.85], [1, 0]);
+  const heroScale = useTransform(smoothHero, [0, 0.85], [1, 1.12]);
 
-  useEffect(() => {
-    if (!isHeroReady) {
-      document.body.style.overflow = "hidden";
-      window.scrollTo(0, 0);
-    } else {
-      document.body.style.overflow = "";
-    }
-    return () => {
-      document.body.style.overflow = "";
-    };
-  }, [isHeroReady]);
+  // Celah aperture horizontal membuka tirai konten dari tengah (inset top/bottom 50% -> 0%)
+  const shutterInset = useTransform(smoothHero, [0.18, 0.88], [50, 0]);
+  const shutterClip = useMotionTemplate`inset(${shutterInset}% 0% ${shutterInset}% 0%)`;
+  const shutterLineOpacity = useTransform(smoothHero, [0.12, 0.24, 0.78, 0.9], [0, 1, 1, 0]);
 
-  useEffect(() => {
-    let startTime = null;
-    let rafId = null;
-    let holdTimer = null;
-    const fillDuration = 1100;
-
-    const animateFill = (timestamp) => {
-      if (!startTime) startTime = timestamp;
-      const elapsed = timestamp - startTime;
-      const raw = Math.min(1, elapsed / fillDuration);
-      const eased =
-        raw < 0.5 ? 2 * raw * raw : 1 - Math.pow(-2 * raw + 2, 2) / 2;
-
-      setFillProgress(-18 + eased * 118);
-
-      if (raw < 1) {
-        rafId = requestAnimationFrame(animateFill);
-      } else {
-        setFillProgress(100);
-        setStage("hold");
-        holdTimer = setTimeout(() => {
-          setStage("hero");
-        }, 320);
-      }
-    };
-
-    rafId = requestAnimationFrame(animateFill);
-
-    return () => {
-      if (rafId) cancelAnimationFrame(rafId);
-      if (holdTimer) clearTimeout(holdTimer);
-    };
-  }, []);
-
-  const spawnTrailCard = useCallback((clientX, clientY) => {
-    const surfaceEl = heroSurfaceRef.current;
-    if (!surfaceEl) return;
-
-    const rect = surfaceEl.getBoundingClientRect();
-    const localX = clientX - rect.left;
-    const localY = clientY - rect.top;
-
-    const dx = localX - lastPosRef.current.x;
-    const dy = localY - lastPosRef.current.y;
-    const dist = Math.hypot(dx, dy);
-
-    if (dist < 125) return;
-
-    lastPosRef.current = { x: localX, y: localY };
-    const template = TRAIL_ITEMS[indexRef.current % TRAIL_ITEMS.length];
-    indexRef.current += 1;
-    idCounterRef.current += 1;
-
-    const uid = idCounterRef.current;
-    const newCard = {
-      ...template,
-      uid,
-      x: localX,
-      y: localY,
-    };
-
-    setTrail((prev) => [...prev.slice(-2), newCard]);
-
-    setTimeout(() => {
-      setTrail((prev) => prev.filter((item) => item.uid !== uid));
-    }, 680);
-  }, []);
-
-  const handleHeroMouseMove = (e) => {
-    if (!isHeroReady) return;
-    spawnTrailCard(e.clientX, e.clientY);
-  };
-
-  const handleHeroTouchMove = (e) => {
-    if (!isHeroReady || !e.touches[0]) return;
-    spawnTrailCard(e.touches[0].clientX, e.touches[0].clientY);
-  };
+  // 2. KINETIC MARQUEE VELOCITY SHIFT ON WORK SECTION
+  const { scrollYProgress: workProgress } = useScroll({
+    target: workTrackRef,
+    offset: ["start end", "end start"],
+  });
+  const marqueeLeft = useTransform(workProgress, [0, 1], ["6%", "-18%"]);
+  const marqueeRight = useTransform(workProgress, [0, 1], ["-18%", "6%"]);
 
   const handleFormSubmit = (e) => {
     e.preventDefault();
@@ -430,47 +216,29 @@ export default function App() {
     const body = encodeURIComponent(
       `Nama: ${formData.name}\nEmail: ${formData.email}\n\nPesan:\n${formData.message}`
     );
-    window.open(
-      `mailto:faqihiqih@gmail.com?subject=${subject}&body=${body}`,
-      "_blank"
-    );
+    window.open(`mailto:faqihiqih@gmail.com?subject=${subject}&body=${body}`, "_blank");
     setFormSent(true);
     setFormData({ name: "", email: "", message: "" });
     setTimeout(() => setFormSent(false), 4000);
   };
 
-  const titleFillStyle =
-    stage === "filling"
-      ? {
-          backgroundImage: `linear-gradient(90deg, #ffffff 0%, #ffffff ${fillProgress.toFixed(
-            2
-          )}%, rgba(255, 255, 255, 0.18) ${(fillProgress + 18).toFixed(
-            2
-          )}%, rgba(255, 255, 255, 0.18) 100%)`,
-          WebkitBackgroundClip: "text",
-          backgroundClip: "text",
-          WebkitTextFillColor: "transparent",
-          color: "transparent",
-        }
-      : { color: "#ffffff" };
-
   return (
-    <div className="min-h-screen bg-[#0b0b0c] text-white selection:bg-white selection:text-[#0b0b0c]">
-      {/* MINIMALIST EDITORIAL NAVBAR */}
+    <div className="min-h-screen bg-[#0e0e10] text-white selection:bg-white selection:text-[#0e0e10]">
+      {/* EDITORIAL FIXED HEADER */}
       <motion.header
-        initial={{ opacity: 0, y: -8 }}
-        animate={isHeroReady ? { opacity: 1, y: 0 } : { opacity: 0, y: -8 }}
-        transition={{ duration: 0.65, delay: 0.06, ease: EDITORIAL_EASE }}
-        className="fixed top-0 inset-x-0 z-40 px-6 md:px-10 py-6 grid grid-cols-3 items-center mix-blend-difference"
+        initial={{ opacity: 0, y: -10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.7, ease: EASE }}
+        className="fixed top-0 inset-x-0 z-50 px-5 md:px-10 py-5 grid grid-cols-2 sm:grid-cols-3 items-center mix-blend-difference"
       >
         <a
           href="#home"
-          className="justify-self-start font-display text-[11px] sm:text-[12px] font-semibold tracking-[0.03em] text-white uppercase hover:opacity-70 transition-opacity"
+          className="justify-self-start font-display text-[11px] sm:text-[12px] font-bold tracking-[0.04em] text-white uppercase"
         >
           ACHMAD FAQIHUDDIN
         </a>
 
-        <nav className="justify-self-center flex items-center gap-5 sm:gap-8 font-display text-[11px] sm:text-[12px] font-semibold tracking-[0.03em] text-white uppercase">
+        <nav className="justify-self-end sm:justify-self-center flex items-center gap-5 sm:gap-8 font-display text-[11px] sm:text-[12px] font-bold tracking-[0.04em] text-white uppercase">
           <a href="#work" className="hover:opacity-60 transition-opacity">
             WORK
           </a>
@@ -482,104 +250,241 @@ export default function App() {
           </a>
         </nav>
 
-        <span className="justify-self-end hidden sm:inline-block font-display text-[11px] sm:text-[12px] font-semibold tracking-[0.02em] text-white">
-          ©2026
+        <span className="justify-self-end hidden sm:inline-block font-mono-editorial text-[11px] text-white/90">
+          JKT // ©2026
         </span>
       </motion.header>
 
-      {/* PINNED STICKY HERO TRACK (185svh: terkunci penuh selama sapuan tirai diagonal) */}
-      <div ref={heroTrackRef} id="home" className="relative w-full h-[185svh]">
-        <section
-          ref={heroSurfaceRef}
-          onMouseMove={handleHeroMouseMove}
-          onTouchMove={handleHeroTouchMove}
-          className="sticky top-0 w-full h-[100svh] overflow-hidden select-none hero-studio-surface"
-        >
-          <motion.div
-            style={isHeroReady ? { scale: heroScale } : undefined}
-            className="relative w-full h-full will-change-transform"
-          >
-            <AnimatePresence>
-              {trail.map((item) => (
-                <TrailCard key={item.uid} item={item} />
-              ))}
-            </AnimatePresence>
+      {/* HERO SECTION: KINETIC SPLIT TYPOGRAPHY + APERTURE SHUTTER */}
+      <div ref={heroTrackRef} id="home" className="relative w-full h-[210svh]">
+        <section className="sticky top-0 w-full h-[100svh] overflow-hidden select-none hero-editorial-grid flex flex-col justify-between">
+          {/* TOP EDITORIAL TELEMETRY */}
+          <div className="pt-20 px-5 md:px-10 flex items-center justify-between font-mono-editorial text-[10px] sm:text-[11px] tracking-[0.18em] text-white/45 uppercase">
+            <span>INDEX — 00 / STUDIO ARCHIVE</span>
+            <span className="hidden sm:inline">SCROLL TO UNLOCK SHUTTER ↓</span>
+            <span>6.2088° S, 106.8456° E</span>
+          </div>
 
-            <div className="absolute inset-0 z-20 flex items-center justify-center px-4 pt-3 pointer-events-none">
-              <motion.h1
-                initial={{ scale: 0.62 }}
-                animate={{ scale: isHeroReady ? 1 : 0.62 }}
-                transition={{
-                  duration: 0.78,
-                  ease: EDITORIAL_EASE,
-                }}
-                style={titleFillStyle}
-                className="font-display font-medium text-[clamp(2.35rem,9.5vw,10.8rem)] leading-[0.95] tracking-[-0.035em] whitespace-nowrap text-center will-change-transform"
+          {/* CENTER KINETIC SPLIT-TYPOGRAPHY */}
+          <motion.div
+            style={{ scale: heroScale, opacity: heroTextOpacity }}
+            className="relative z-10 px-4 md:px-10 flex flex-col items-center justify-center will-change-transform"
+          >
+            {/* LINE 1: ACHMAD (SLIDES LEFT + SKEW) */}
+            <div className="overflow-hidden py-1">
+              <motion.div
+                initial={{ y: "105%" }}
+                animate={{ y: "0%" }}
+                transition={{ duration: 0.85, ease: EASE }}
+                style={{ x: topWordX, skewX: topWordSkew }}
+                className="will-change-transform"
               >
-                Achmad Faqihuddin
-              </motion.h1>
+                <span className="block font-display font-extrabold text-[clamp(3.35rem,14.5vw,13.5rem)] leading-[0.86] tracking-[-0.045em] uppercase text-white">
+                  ACHMAD
+                </span>
+              </motion.div>
             </div>
 
-            <motion.div
-              initial={{ opacity: 0, y: 10 }}
-              animate={
-                isHeroReady ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }
-              }
-              transition={{ duration: 0.65, delay: 0.08, ease: EDITORIAL_EASE }}
-              className="absolute bottom-10 md:bottom-14 inset-x-0 z-10 px-4 pointer-events-none text-center"
-            >
-              <p className="max-w-[490px] mx-auto font-display text-[11px] sm:text-[13px] font-semibold uppercase tracking-[0.015em] text-white/95 leading-[1.38]">
-                JAKARTA-BASED FULLSTACK DEVELOPER &amp; CREATIVE DESIGNER
-                <br className="hidden sm:inline" /> FOCUSING ON WEB SYSTEMS,
-                UI/UX &amp; BRAND IDENTITY IN
-                <br className="hidden sm:inline" /> EXPRESSIVE FORMS.
-              </p>
-            </motion.div>
+            {/* CENTER APERTURE HAIRLINE */}
+            <div className="w-full max-w-5xl my-2 sm:my-3 flex items-center gap-3">
+              <span className="font-mono-editorial text-[9px] sm:text-[10px] tracking-[0.22em] text-white/50 uppercase whitespace-nowrap">
+                FULLSTACK DEV
+              </span>
+              <motion.div
+                initial={{ scaleX: 0 }}
+                animate={{ scaleX: 1 }}
+                transition={{ duration: 0.9, delay: 0.15, ease: EASE }}
+                className="h-[1px] flex-1 bg-white/25 origin-left"
+              />
+              <span className="font-mono-editorial text-[9px] sm:text-[10px] tracking-[0.22em] text-white/50 uppercase whitespace-nowrap">
+                UI/UX &amp; BRAND
+              </span>
+            </div>
+
+            {/* LINE 2: FAQIHUDDIN (SLIDES RIGHT + COUNTER-SKEW) */}
+            <div className="overflow-hidden py-1">
+              <motion.div
+                initial={{ y: "105%" }}
+                animate={{ y: "0%" }}
+                transition={{ duration: 0.85, delay: 0.08, ease: EASE }}
+                style={{ x: bottomWordX, skewX: bottomWordSkew }}
+                className="will-change-transform"
+              >
+                <span className="block font-display font-extrabold text-[clamp(2.55rem,11.2vw,10.5rem)] leading-[0.88] tracking-[-0.045em] uppercase text-transparent [-webkit-text-stroke:1.25px_rgba(255,255,255,0.92)]">
+                  FAQIHUDDIN
+                </span>
+              </motion.div>
+            </div>
           </motion.div>
 
-          {/* Lapisan peredup halus saat tirai diagonal naik menutupi Hero */}
+          {/* BOTTOM STATEMENT */}
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            animate={introDone ? { opacity: 1, y: 0 } : { opacity: 0, y: 12 }}
+            transition={{ duration: 0.7, ease: EASE }}
+            style={{ opacity: heroTextOpacity }}
+            className="pb-8 sm:pb-10 px-5 md:px-10 flex flex-col sm:flex-row items-start sm:items-end justify-between gap-4"
+          >
+            <p className="max-w-md font-display text-[11px] sm:text-xs font-semibold uppercase tracking-[0.02em] text-white/85 leading-relaxed">
+              JAKARTA-BASED FULLSTACK DEVELOPER &amp; CREATIVE DESIGNER BUILDING
+              EXPRESSIVE WEB SYSTEMS &amp; DIGITAL IDENTITIES.
+            </p>
+            <div className="font-mono-editorial text-[10px] tracking-[0.18em] text-white/50 uppercase">
+              [ SCROLL ↓ ]
+            </div>
+          </motion.div>
+
+          {/* GLOWING HORIZONTAL APERTURE LINE AT CENTER */}
           <motion.div
             aria-hidden="true"
-            style={{ opacity: heroDimOpacity }}
-            className="absolute inset-0 z-25 bg-black pointer-events-none"
+            style={{ opacity: shutterLineOpacity }}
+            className="pointer-events-none absolute inset-x-0 top-1/2 -translate-y-1/2 z-20 h-[1px] bg-white/75 shadow-[0_0_24px_rgba(255,255,255,0.85)]"
           />
+
+          {/* APERTURE CURTAIN LAYER THAT SPLITS OPEN FROM CENTER */}
+          <motion.div
+            aria-hidden="true"
+            style={{ clipPath: shutterClip }}
+            className="pointer-events-none absolute inset-0 z-30 bg-[#0e0e10] flex items-center justify-center"
+          >
+            <div className="text-center px-4">
+              <span className="font-mono-editorial text-[10px] sm:text-xs tracking-[0.28em] text-white/50 uppercase block mb-2">
+                (01) SELECTED ARCHIVE
+              </span>
+              <p className="font-display text-2xl sm:text-5xl font-bold tracking-tight text-white uppercase">
+                DIGITAL SYSTEMS &amp; CRAFT
+              </p>
+            </div>
+          </motion.div>
         </section>
       </div>
 
-      {/* DIAGONAL SLANTED CURTAIN WIPE CONTENT (Menyapu naik di atas Hero yang diam) */}
-      <motion.main
-        style={{ clipPath: curtainClipPath }}
-        className="relative z-30 -mt-[85svh] bg-[#0b0b0c] pt-24 will-change-[clip-path]"
-      >
-        {/* Garis batas diagonal 1px presisi mengikuti tepi atas tirai */}
-        <svg
-          aria-hidden="true"
-          viewBox="0 0 1000 120"
-          preserveAspectRatio="none"
-          className="pointer-events-none absolute top-0 inset-x-0 w-full h-[120px] z-40"
+      {/* MAIN CONTENT */}
+      <main className="relative z-40 bg-[#0e0e10]">
+        {/* KINETIC TYPOGRAPHY RIBBON */}
+        <div
+          ref={workTrackRef}
+          className="border-y border-white/10 py-6 overflow-hidden select-none bg-[#111114]"
         >
-          <motion.line
-            x1="0"
-            y1="1"
-            x2="1000"
-            y2={slantPx}
-            stroke="rgba(255, 255, 255, 0.16)"
-            strokeWidth="1.5"
-            vectorEffect="non-scaling-stroke"
-          />
-        </svg>
+          <motion.div
+            style={{ x: marqueeLeft }}
+            className="whitespace-nowrap font-display font-extrabold text-3xl sm:text-5xl uppercase tracking-tight text-white/90 will-change-transform"
+          >
+            FULLSTACK ENGINEERING — EDITORIAL UI/UX — BRAND ARCHITECTURE —
+            INTERACTIVE WEB — FULLSTACK ENGINEERING — EDITORIAL UI/UX —
+          </motion.div>
+          <motion.div
+            style={{ x: marqueeRight }}
+            className="mt-1 whitespace-nowrap font-display font-extrabold text-3xl sm:text-5xl uppercase tracking-tight text-transparent [-webkit-text-stroke:1px_rgba(255,255,255,0.38)] will-change-transform"
+          >
+            REACT • PHP • MYSQL • TAILWIND • THREE.JS • FIGMA — REACT • PHP •
+            MYSQL • TAILWIND • THREE.JS • FIGMA —
+          </motion.div>
+        </div>
 
-        {/* 01. WORK SHOWCASE (PARTICLE CARDS) */}
-        <motion.div
-          id="work"
-          initial={{ opacity: 0, y: 28 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.1 }}
-          transition={{ duration: 0.7, ease: EDITORIAL_EASE }}
-          className="relative z-10"
-        >
-          <ParticleWorkCards />
-        </motion.div>
+        {/* 01. INTERACTIVE INDEX WORK SHOWCASE */}
+        <section id="work" className="w-full max-w-6xl mx-auto px-5 md:px-10 py-24">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
+            <div>
+              <span className="font-mono-editorial text-[11px] tracking-[0.2em] text-white/45 uppercase block mb-2">
+                (01) SELECTED WORK
+              </span>
+              <h2 className="font-display text-3xl sm:text-5xl font-bold text-white">
+                Featured Projects
+              </h2>
+            </div>
+            <p className="font-mono-editorial text-xs text-white/50 uppercase">
+              TAP OR HOVER INDEX TO INSPECT
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            {/* INTERACTIVE PROJECT LIST */}
+            <div className="lg:col-span-7 divide-y divide-white/10 border-y border-white/10">
+              {PROJECTS.map((proj) => {
+                const isSelected = activeProject.id === proj.id;
+                return (
+                  <button
+                    key={proj.id}
+                    type="button"
+                    onMouseEnter={() => setActiveProject(proj)}
+                    onClick={() => setActiveProject(proj)}
+                    className="w-full text-left py-5 px-2 flex items-center justify-between gap-4 group transition-colors hover:bg-white/[0.02]"
+                  >
+                    <div className="flex items-baseline gap-4 sm:gap-6">
+                      <span
+                        className="font-mono-editorial text-xs transition-colors"
+                        style={{ color: isSelected ? proj.accent : "rgba(255,255,255,0.4)" }}
+                      >
+                        {proj.id}
+                      </span>
+                      <div>
+                        <h3
+                          className={`font-display text-xl sm:text-3xl font-bold transition-transform duration-300 ${
+                            isSelected
+                              ? "text-white translate-x-2"
+                              : "text-white/65 group-hover:text-white"
+                          }`}
+                        >
+                          {proj.title}
+                        </h3>
+                        <span className="block sm:hidden font-mono-editorial text-[10px] text-white/45 mt-1">
+                          {proj.category} • {proj.stack}
+                        </span>
+                      </div>
+                    </div>
+
+                    <div className="flex items-center gap-3">
+                      <span className="hidden sm:inline font-mono-editorial text-[11px] tracking-wider text-white/45 uppercase">
+                        {proj.category}
+                      </span>
+                      <ArrowUpRight
+                        size={18}
+                        className={`transition-transform duration-300 ${
+                          isSelected
+                            ? "text-white translate-x-0.5 -translate-y-0.5"
+                            : "text-white/30"
+                        }`}
+                      />
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* LIVE PREVIEW STAGE CARD */}
+            <div className="lg:col-span-5 lg:sticky lg:top-24">
+              <div
+                style={{ background: activeProject.bg }}
+                className="rounded-2xl border border-white/15 p-6 sm:p-8 min-h-[290px] flex flex-col justify-between transition-all duration-500"
+              >
+                <div className="flex items-center justify-between font-mono-editorial text-[11px] tracking-[0.18em] uppercase">
+                  <span style={{ color: activeProject.accent }}>
+                    ARCHIVE // {activeProject.id}
+                  </span>
+                  <span className="text-white/60">{activeProject.year}</span>
+                </div>
+
+                <div className="my-8">
+                  <p
+                    className="font-mono-editorial text-[11px] uppercase tracking-[0.16em] mb-2"
+                    style={{ color: activeProject.accent }}
+                  >
+                    {activeProject.category}
+                  </p>
+                  <h4 className="font-display text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+                    {activeProject.title}
+                  </h4>
+                </div>
+
+                <div className="pt-4 border-t border-white/15 flex items-center justify-between font-mono-editorial text-xs text-white/80">
+                  <span>{activeProject.stack}</span>
+                  <span style={{ color: activeProject.accent }}>ACTIVE ●</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
 
         {/* 02. ABOUT & CAPABILITIES */}
         <section
@@ -587,17 +492,11 @@ export default function App() {
           className="w-full max-w-6xl mx-auto px-5 md:px-10 py-24 border-t border-white/10"
         >
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-            <motion.div
-              initial={{ opacity: 0, y: 32 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.7, ease: EDITORIAL_EASE }}
-              className="lg:col-span-5"
-            >
+            <div className="lg:col-span-5">
               <span className="font-mono-editorial text-[11px] tracking-[0.2em] text-white/45 uppercase block mb-3">
                 (02) PROFILE &amp; DISCIPLINE
               </span>
-              <h2 className="font-display text-3xl sm:text-4xl font-semibold text-white leading-tight">
+              <h2 className="font-display text-3xl sm:text-4xl font-bold text-white leading-tight">
                 Engineering logic meets visual precision.
               </h2>
 
@@ -615,47 +514,33 @@ export default function App() {
                   <span className="text-white">Full-Time / Remote / Hybrid</span>
                 </div>
               </div>
-            </motion.div>
+            </div>
 
-            <motion.div
-              initial={{ opacity: 0, y: 36 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.75, delay: 0.08, ease: EDITORIAL_EASE }}
-              className="lg:col-span-7 space-y-6"
-            >
-              <p className="text-base sm:text-lg text-white/80 leading-relaxed font-normal">
+            <div className="lg:col-span-7 space-y-6">
+              <p className="text-base sm:text-lg text-white/80 leading-relaxed">
                 Lulusan Sarjana Teknik Informatika (UHAMKA) dengan spesialisasi
                 pada pengembangan aplikasi web{" "}
-                <span className="text-white font-medium">
+                <span className="text-white font-semibold">
                   Full-Stack (PHP, MySQL, React)
                 </span>{" "}
                 dan perancangan identitas visual{" "}
-                <span className="text-white font-medium">
+                <span className="text-white font-semibold">
                   (UI/UX &amp; Brand Design)
                 </span>
                 . Berfokus membangun sistem digital yang terstruktur, cepat, dan
-                memiliki karakter visual yang kuat.
+                memiliki karakter tipografi yang kuat.
               </p>
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-4">
-                {CAPABILITIES.map((group, idx) => (
-                  <motion.div
+                {CAPABILITIES.map((group) => (
+                  <div
                     key={group.index}
-                    initial={{ opacity: 0, y: 24 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, amount: 0.15 }}
-                    transition={{
-                      duration: 0.6,
-                      delay: 0.1 + idx * 0.07,
-                      ease: EDITORIAL_EASE,
-                    }}
                     className="p-5 rounded-xl bg-white/[0.02] border border-white/10 hover:border-white/25 transition-colors"
                   >
                     <span className="font-mono-editorial text-[11px] text-white/40 block mb-2">
                       {group.index}
                     </span>
-                    <h3 className="font-display text-base font-semibold text-white mb-4">
+                    <h3 className="font-display text-base font-bold text-white mb-4">
                       {group.title}
                     </h3>
                     <ul className="space-y-3">
@@ -670,10 +555,10 @@ export default function App() {
                         </li>
                       ))}
                     </ul>
-                  </motion.div>
+                  </div>
                 ))}
               </div>
-            </motion.div>
+            </div>
           </div>
         </section>
 
@@ -682,33 +567,19 @@ export default function App() {
           id="credentials"
           className="w-full max-w-6xl mx-auto px-5 md:px-10 py-24 border-t border-white/10"
         >
-          <motion.div
-            initial={{ opacity: 0, y: 28 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.65, ease: EDITORIAL_EASE }}
-            className="mb-12"
-          >
+          <div className="mb-12">
             <span className="font-mono-editorial text-[11px] tracking-[0.2em] text-white/45 uppercase block mb-3">
               (03) CREDENTIALS &amp; RECORD
             </span>
-            <h2 className="font-display text-3xl sm:text-4xl font-semibold text-white">
+            <h2 className="font-display text-3xl sm:text-4xl font-bold text-white">
               Certificates &amp; Experience
             </h2>
-          </motion.div>
+          </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-            {CERTIFICATES.map((cert, i) => (
-              <motion.div
+            {CERTIFICATES.map((cert) => (
+              <div
                 key={cert.title}
-                initial={{ opacity: 0, y: 26 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.15 }}
-                transition={{
-                  duration: 0.55,
-                  delay: i * 0.06,
-                  ease: EDITORIAL_EASE,
-                }}
                 className="p-6 rounded-xl bg-white/[0.02] border border-white/10 hover:border-white/25 transition-colors flex flex-col justify-between"
               >
                 <div>
@@ -716,7 +587,7 @@ export default function App() {
                     <span>{cert.tag}</span>
                     <span>{cert.year}</span>
                   </div>
-                  <h3 className="font-display text-lg font-semibold text-white leading-snug mb-1.5">
+                  <h3 className="font-display text-lg font-bold text-white leading-snug mb-1.5">
                     {cert.title}
                   </h3>
                   <p className="text-xs text-white/55 mb-4">{cert.issuer}</p>
@@ -724,28 +595,22 @@ export default function App() {
                     {cert.description}
                   </p>
                 </div>
-              </motion.div>
+              </div>
             ))}
           </div>
         </section>
 
-        {/* 04. CONTACT SECTION */}
+        {/* 04. CONTACT */}
         <section
           id="contact"
           className="w-full max-w-6xl mx-auto px-5 md:px-10 py-24 border-t border-white/10"
         >
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
-            <motion.div
-              initial={{ opacity: 0, y: 28 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.7, ease: EDITORIAL_EASE }}
-              className="lg:col-span-6"
-            >
+            <div className="lg:col-span-6">
               <span className="font-mono-editorial text-[11px] tracking-[0.2em] text-white/45 uppercase block mb-3">
                 (04) GET IN TOUCH
               </span>
-              <h2 className="font-display text-3xl sm:text-5xl font-semibold text-white leading-tight mb-8">
+              <h2 className="font-display text-3xl sm:text-5xl font-bold text-white leading-tight mb-8">
                 Let’s build something remarkable.
               </h2>
 
@@ -771,15 +636,9 @@ export default function App() {
                   </a>
                 ))}
               </div>
-            </motion.div>
+            </div>
 
-            <motion.div
-              initial={{ opacity: 0, y: 32 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.75, delay: 0.08, ease: EDITORIAL_EASE }}
-              className="lg:col-span-6 flex flex-col justify-end"
-            >
+            <div className="lg:col-span-6 flex flex-col justify-end">
               <form
                 onSubmit={handleFormSubmit}
                 className="p-6 sm:p-8 rounded-xl bg-white/[0.02] border border-white/10 space-y-4"
@@ -796,7 +655,7 @@ export default function App() {
                   onChange={(e) =>
                     setFormData({ ...formData, name: e.target.value })
                   }
-                  className="w-full px-4 py-3.5 rounded-lg bg-[#0b0b0c] border border-white/15 text-sm text-white placeholder-white/35 focus:outline-none focus:border-white/50 transition-colors"
+                  className="w-full px-4 py-3.5 rounded-lg bg-[#0e0e10] border border-white/15 text-sm text-white placeholder-white/35 focus:outline-none focus:border-white/50 transition-colors"
                 />
 
                 <input
@@ -807,7 +666,7 @@ export default function App() {
                   onChange={(e) =>
                     setFormData({ ...formData, email: e.target.value })
                   }
-                  className="w-full px-4 py-3.5 rounded-lg bg-[#0b0b0c] border border-white/15 text-sm text-white placeholder-white/35 focus:outline-none focus:border-white/50 transition-colors"
+                  className="w-full px-4 py-3.5 rounded-lg bg-[#0e0e10] border border-white/15 text-sm text-white placeholder-white/35 focus:outline-none focus:border-white/50 transition-colors"
                 />
 
                 <textarea
@@ -818,12 +677,12 @@ export default function App() {
                   onChange={(e) =>
                     setFormData({ ...formData, message: e.target.value })
                   }
-                  className="w-full px-4 py-3.5 rounded-lg bg-[#0b0b0c] border border-white/15 text-sm text-white placeholder-white/35 focus:outline-none focus:border-white/50 transition-colors"
+                  className="w-full px-4 py-3.5 rounded-lg bg-[#0e0e10] border border-white/15 text-sm text-white placeholder-white/35 focus:outline-none focus:border-white/50 transition-colors"
                 />
 
                 <button
                   type="submit"
-                  className="w-full py-3.5 rounded-lg bg-white text-[#0b0b0c] font-mono-editorial text-xs font-semibold tracking-[0.16em] uppercase hover:bg-white/90 transition-colors"
+                  className="w-full py-3.5 rounded-lg bg-white text-[#0e0e10] font-mono-editorial text-xs font-bold tracking-[0.16em] uppercase hover:bg-white/90 transition-colors"
                 >
                   SEND MESSAGE
                 </button>
@@ -835,13 +694,13 @@ export default function App() {
                   </div>
                 )}
               </form>
-            </motion.div>
+            </div>
           </div>
         </section>
-      </motion.main>
+      </main>
 
-      {/* MINIMALIST EDITORIAL FOOTER */}
-      <footer className="relative z-30 bg-[#0b0b0c] w-full max-w-6xl mx-auto px-5 md:px-10 py-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 font-display text-[11px] font-semibold tracking-[0.04em] text-white/50 uppercase">
+      {/* FOOTER */}
+      <footer className="relative z-40 bg-[#0e0e10] w-full max-w-6xl mx-auto px-5 md:px-10 py-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 font-display text-[11px] font-bold tracking-[0.04em] text-white/50 uppercase">
         <span>ACHMAD FAQIHUDDIN</span>
         <span>JAKARTA, ID — ©2026</span>
       </footer>
