@@ -17,7 +17,8 @@ import {
   Zap,
   Copy,
   ChevronDown,
-  Layers,
+  Maximize2,
+  X,
 } from "lucide-react";
 
 const BASE_PATH = import.meta.env.BASE_URL || "/";
@@ -91,30 +92,62 @@ const PROJECTS = [
   },
 ];
 
-const ABOUT_STACK_CARDS = [
+const ABOUT_EXPAND_CARDS = [
   {
-    id: "full-stack",
-    num: "01",
-    tag: "FULL-STACK & DATABASE",
-    headline: "Aplikasi Web & Sistem Data Terstruktur",
-    body: "Membangun aplikasi web responsif, sistem informasi operasional, dan pengelolaan basis data yang rapi menggunakan PHP, MySQL, JavaScript, React, TypeScript, Express.js, serta Supabase.",
-    chips: ["PHP & MySQL", "React & TS", "Express & Supabase", "Git / Vercel / Netlify"],
+    counter: "01 / 04",
+    title: "Profile",
+    subtitle: "Achmad Faqihuddin, S.T.",
+    previewUrl: "https://dapurbabali-demo.42web.io",
+    accent: "#e2e8f0",
+    summary:
+      "Sarjana Teknik Informatika (UHAMKA, 2025) berbasis di Jakarta yang membangun aplikasi web full-stack, antarmuka modern, dan alur kerja data yang terstruktur.",
+    highlights: [
+      "S.T. Teknik Informatika — UHAMKA",
+      "Full-Stack Web & UI/UX Development",
+      "Berbasis di Jakarta, Indonesia",
+    ],
   },
   {
-    id: "data-ops",
-    num: "02",
-    tag: "DATA & OPERATIONAL PRECISION",
-    headline: "Administrasi Operasional & Analitik Spreadsheet",
-    body: "Didukung sertifikasi resmi Microsoft Office Specialist (MOS) Excel 2016 serta pengalaman administrasi operasional dan koordinasi data di lingkungan kerja nyata.",
-    chips: ["MOS Excel 2016", "Data & Reporting", "Operational Admin", "Workflow Digital"],
+    counter: "02 / 04",
+    title: "Systems",
+    subtitle: "Web & Database Stack",
+    previewUrl: "https://lumea-depo.netlify.app/",
+    accent: "#38bdf8",
+    summary:
+      "Mengembangkan sistem informasi operasional, dashboard data, dan website responsif dengan PHP, MySQL, JavaScript, React, TypeScript, Express.js, serta Supabase.",
+    highlights: [
+      "PHP, MySQL, SQL & Supabase",
+      "JavaScript, React, TypeScript & Express.js",
+      "Git, GitHub, Vercel & Netlify",
+    ],
   },
   {
-    id: "creative-ui",
-    num: "03",
-    tag: "NEOXS CREATIVE & FQH STUDIO",
-    headline: "Antarmuka Modern & Identitas Visual",
-    body: "Merancang tampilan antarmuka web, template UMKM, aset grafis, dan presentasi visual yang jelas, fungsional, serta mudah digunakan oleh pengguna maupun klien.",
-    chips: ["UI / UX Layout", "Brand & Poster", "Responsive Web", "NEOXS & FQH Studio"],
+    counter: "03 / 04",
+    title: "Data",
+    subtitle: "MOS Excel & Reporting",
+    previewUrl: "https://fashionable-alpha.vercel.app/",
+    accent: "#fbbf24",
+    summary:
+      "Memiliki sertifikasi Microsoft Office Specialist (MOS) Excel 2016 serta pengalaman administrasi operasional, pengolahan data, dan penyusunan laporan terformat.",
+    highlights: [
+      "Microsoft Office Specialist (MOS) Excel 2016",
+      "Administrasi SPPG Kayu Putih & Staf TU",
+      "Pengolahan data & rekap laporan presisi",
+    ],
+  },
+  {
+    counter: "04 / 04",
+    title: "English",
+    subtitle: "ITP TOEFL Score 630",
+    previewUrl: "https://noctis-perfume-pi.vercel.app/",
+    accent: "#c084fc",
+    summary:
+      "Mencapai skor ITP TOEFL Prediction 630 dengan pemahaman dokumentasi teknis, bacaan akademik, dan komunikasi terstruktur.",
+    highlights: [
+      "ITP TOEFL Prediction: 630",
+      "Listening 63 • Structure 60 • Reading 66",
+      "Dokumentasi & riset teknis berbahasa Inggris",
+    ],
   },
 ];
 
@@ -134,7 +167,6 @@ const CLI_RESPONSES = {
     "DEGREE   : Sarjana Teknik Informatika — UHAMKA (2025)",
     "BASED IN : Jakarta, Indonesia",
     "ROLE     : Full-Stack Web Developer, UI/UX Designer & Operational Admin",
-    "STUDIO   : NEOXS CREATIVE & FQH Studio",
   ],
   projects: [
     "01. SPPG Dapur MBG   -> https://dapurbabali-demo.42web.io",
@@ -653,119 +685,170 @@ function DeckCard({ project, index, total, progress }) {
   );
 }
 
-// FRAMER-STYLE LAYERED STACKED ABOUT CARDS
-function StackedAboutSection() {
+// EXPANDING HORIZONTAL INDEX CARDS (INSPIRED BY FRAMER 01/04–04/04 DECK, DARK/MONOCHROME THEME)
+function ExpandingAboutCards() {
   const [activeIdx, setActiveIdx] = useState(0);
-
-  const cycleNextCard = () => {
-    setActiveIdx((prev) => (prev + 1) % ABOUT_STACK_CARDS.length);
-  };
+  const [modalCard, setModalCard] = useState(null);
 
   return (
-    <div className="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-      {/* Left Narrative */}
-      <div className="lg:col-span-5 space-y-4">
-        <span className="inline-flex items-center gap-1.5 font-mono-tech text-[10px] tracking-[0.2em] text-slate-300 uppercase">
-          <Layers size={12} /> LAYERED ABOUT CARDS
+    <div className="mt-8">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-6">
+        <div>
+          <span className="font-mono-tech text-[10px] sm:text-[11px] tracking-[0.22em] text-slate-400 uppercase block mb-1">
+            (02) ABOUT &amp; PROFILE OVERVIEW
+          </span>
+          <h2 className="font-brutal font-extrabold text-2xl sm:text-4xl uppercase chrome-text">
+            ACHMAD FAQIHUDDIN, S.T.
+          </h2>
+        </div>
+        <span className="font-mono-tech text-[10px] text-white/55 uppercase">
+          TAP CARD TO EXPAND • TAP ↗ FOR FULL VIEW
         </span>
-
-        <h2 className="font-brutal font-extrabold text-3xl sm:text-5xl uppercase chrome-text leading-[0.96]">
-          REKAYASA WEB, DATA &amp; VISUAL PRESISI.
-        </h2>
-
-        <p className="text-sm text-white/75 leading-relaxed">
-          Achmad Faqihuddin, S.T. — lulusan Teknik Informatika UHAMKA yang
-          menggabungkan pengembangan web full-stack, ketelitian data/administrasi,
-          serta desain antarmuka lewat <span className="text-white font-semibold">NEOXS CREATIVE</span> dan{" "}
-          <span className="text-white font-semibold">FQH Studio</span>.
-        </p>
-
-        {/* Card Selector Pills */}
-        <div className="flex flex-wrap items-center gap-2 pt-2">
-          {ABOUT_STACK_CARDS.map((card, idx) => {
-            const active = idx === activeIdx;
-            return (
-              <button
-                key={card.id}
-                type="button"
-                onClick={() => setActiveIdx(idx)}
-                className={`px-3.5 py-2 rounded-full font-mono-tech text-[10px] font-bold tracking-[0.16em] uppercase transition-colors ${
-                  active
-                    ? "bg-white text-[#050507]"
-                    : "bg-white/[0.06] text-white/70 hover:text-white border border-white/15"
-                }`}
-              >
-                {card.num} // {card.tag.split(" ")[0]}
-              </button>
-            );
-          })}
-        </div>
       </div>
 
-      {/* Right Stacked Card Deck */}
-      <div className="lg:col-span-7">
-        <div
-          onClick={cycleNextCard}
-          className="relative h-[330px] sm:h-[310px] w-full cursor-pointer select-none"
-        >
-          {ABOUT_STACK_CARDS.map((card, idx) => {
-            const offset =
-              (idx - activeIdx + ABOUT_STACK_CARDS.length) %
-              ABOUT_STACK_CARDS.length;
-            const isTop = offset === 0;
+      {/* Horizontal Expanding Strip on Desktop & Scrollable Row on Mobile */}
+      <div className="flex gap-3 overflow-x-auto pb-3 snap-x snap-mandatory">
+        {ABOUT_EXPAND_CARDS.map((card, idx) => {
+          const isExpanded = activeIdx === idx;
+          const shotUrl = `https://s0.wp.com/mshots/v1/${encodeURIComponent(
+            card.previewUrl
+          )}?w=800&h=500`;
 
-            return (
-              <motion.div
-                key={card.id}
-                animate={{
-                  scale: 1 - offset * 0.045,
-                  y: offset * 14,
-                  rotate: offset === 0 ? 0 : offset === 1 ? 1.6 : -1.4,
-                  opacity: 1 - offset * 0.22,
-                  zIndex: ABOUT_STACK_CARDS.length - offset,
-                }}
-                transition={{ type: "spring", stiffness: 280, damping: 24 }}
-                className="absolute inset-0 rounded-3xl chrome-bevel border border-white/25 p-6 sm:p-8 flex flex-col justify-between shadow-[0_24px_70px_rgba(0,0,0,0.85)]"
-              >
+          return (
+            <motion.div
+              key={card.counter}
+              layout
+              onClick={() => setActiveIdx(idx)}
+              transition={{ type: "spring", stiffness: 280, damping: 28 }}
+              className={`snap-start shrink-0 rounded-2xl border overflow-hidden cursor-pointer select-none flex flex-col justify-between transition-colors ${
+                isExpanded
+                  ? "w-[78vw] sm:w-[390px] bg-[#101218] border-white/35 shadow-[0_24px_60px_rgba(0,0,0,0.85)]"
+                  : "w-[44vw] sm:w-[195px] bg-[#090a0e] border-white/15 hover:border-white/30"
+              }`}
+            >
+              {/* Top Header Row (01 / 04 + Expand Button) */}
+              <div className="px-3.5 pt-3.5 pb-2.5 flex items-center justify-between gap-2">
+                <span
+                  className={`px-2.5 py-0.5 rounded-full font-mono-tech text-[10px] font-bold tracking-[0.12em] ${
+                    isExpanded
+                      ? "bg-white text-[#050507]"
+                      : "bg-white/10 text-white/80"
+                  }`}
+                >
+                  {card.counter}
+                </span>
+
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setModalCard(card);
+                  }}
+                  title="Buka detail penuh"
+                  className="w-7 h-7 rounded-full bg-white/10 hover:bg-white hover:text-[#050507] text-white/80 flex items-center justify-center transition-colors"
+                >
+                  <Maximize2 size={12} />
+                </button>
+              </div>
+
+              {/* Media Frame */}
+              <div className="relative h-36 sm:h-40 w-full bg-[#06070a] overflow-hidden border-y border-white/10">
+                <img
+                  src={shotUrl}
+                  alt={card.title}
+                  draggable={false}
+                  className={`w-full h-full object-cover object-top transition-all duration-500 ${
+                    isExpanded ? "opacity-90 scale-100" : "opacity-55 scale-105"
+                  }`}
+                />
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#101218] via-black/30 to-transparent" />
+              </div>
+
+              {/* Bottom Copy */}
+              <div className="p-4 flex-1 flex flex-col justify-between">
                 <div>
-                  <div className="flex items-center justify-between gap-2 mb-4">
-                    <span className="px-3 py-1 rounded-full bg-white text-[#050507] font-mono-tech text-[10px] font-bold tracking-[0.16em] uppercase">
-                      {card.num} / {card.tag}
-                    </span>
-                    <span className="font-mono-tech text-[10px] text-white/55 uppercase">
-                      {isTop ? "TAP CARD FOR NEXT →" : `STACK +${offset}`}
-                    </span>
-                  </div>
-
-                  <h3 className="font-brutal font-extrabold text-xl sm:text-3xl uppercase text-white leading-tight mb-3">
-                    {card.headline}
+                  <h3 className="font-brutal font-extrabold text-xl sm:text-2xl text-white leading-tight">
+                    {card.title}
                   </h3>
-
-                  <p className="text-xs sm:text-sm text-white/80 leading-relaxed">
-                    {card.body}
+                  <p
+                    style={{ color: card.accent }}
+                    className="font-mono-tech text-[10px] uppercase tracking-[0.12em] mt-0.5"
+                  >
+                    {card.subtitle}
                   </p>
+
+                  {isExpanded && (
+                    <p className="text-xs text-white/80 leading-relaxed mt-3">
+                      {card.summary}
+                    </p>
+                  )}
                 </div>
 
-                <div className="flex flex-wrap gap-1.5 pt-4 border-t border-white/10">
-                  {card.chips.map((chip) => (
-                    <span
-                      key={chip}
-                      className="px-2.5 py-1 rounded-full bg-white/[0.06] border border-white/15 font-mono-tech text-[10px] text-white/85"
-                    >
-                      {chip}
-                    </span>
-                  ))}
+                <div className="pt-3 mt-3 border-t border-white/10 flex items-center justify-between font-mono-tech text-[10px] text-white/55">
+                  <span>{isExpanded ? "ACTIVE" : "SELECT"}</span>
+                  <span>+</span>
                 </div>
-              </motion.div>
-            );
-          })}
-        </div>
+              </div>
+            </motion.div>
+          );
+        })}
       </div>
+
+      {/* Expanded Detail Modal when Maximize Button Clicked */}
+      <AnimatePresence>
+        {modalCard && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setModalCard(null)}
+            className="fixed inset-0 z-[90] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4"
+          >
+            <motion.div
+              initial={{ scale: 0.94, y: 16 }}
+              animate={{ scale: 1, y: 0 }}
+              exit={{ scale: 0.94, y: 16 }}
+              onClick={(e) => e.stopPropagation()}
+              className="w-full max-w-lg rounded-3xl chrome-bevel border border-white/25 p-6 sm:p-8 space-y-4"
+            >
+              <div className="flex items-center justify-between">
+                <span className="px-3 py-1 rounded-full bg-white text-[#050507] font-mono-tech text-[10px] font-bold">
+                  {modalCard.counter} • {modalCard.title.toUpperCase()}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setModalCard(null)}
+                  className="p-2 rounded-full bg-white/10 hover:bg-white hover:text-[#050507] text-white transition-colors"
+                >
+                  <X size={15} />
+                </button>
+              </div>
+
+              <h3 className="font-brutal font-extrabold text-2xl sm:text-3xl uppercase text-white">
+                {modalCard.subtitle}
+              </h3>
+
+              <p className="text-sm text-white/80 leading-relaxed">
+                {modalCard.summary}
+              </p>
+
+              <ul className="space-y-2 pt-2 border-t border-white/15 font-mono-tech text-xs text-white/85">
+                {modalCard.highlights.map((pt, i) => (
+                  <li key={i} className="flex items-center gap-2">
+                    <span className="text-white">✦</span>
+                    <span>{pt}</span>
+                  </li>
+                ))}
+              </ul>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }
 
-// INTERACTIVE CLI TERMINAL
+// INTERACTIVE CLI TERMINAL (RUN & CLEAR)
 function InteractiveCliTerminal() {
   const [history, setHistory] = useState([
     {
@@ -798,7 +881,7 @@ function InteractiveCliTerminal() {
   }, [history]);
 
   return (
-    <div className="mt-14 rounded-3xl chrome-bevel border border-white/20 overflow-hidden">
+    <div className="mt-12 rounded-3xl chrome-bevel border border-white/20 overflow-hidden">
       <div className="px-4 sm:px-6 py-3 bg-white/[0.03] border-b border-white/10 flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2">
           <span className="w-2.5 h-2.5 rounded-full bg-white/30" />
@@ -873,7 +956,7 @@ function InteractiveCliTerminal() {
           type="text"
           value={input}
           onChange={(e) => setInput(e.target.value)}
-          placeholder="Ketik perintah (help, projects, skills)..."
+          placeholder="Ketik perintah (help, projects, skills, clear)..."
           className="w-full bg-transparent text-white focus:outline-none placeholder:text-white/30"
         />
         <button
@@ -1423,11 +1506,7 @@ export default function App() {
         className="relative z-20 bg-[#07080b] border-y border-white/15 py-24 sm:py-32 px-4 sm:px-10"
       >
         <div className="max-w-5xl mx-auto">
-          <span className="font-mono-tech text-[10px] sm:text-[11px] tracking-[0.22em] text-slate-400 uppercase block">
-            (02) ABOUT &amp; ENGINEERING DISCIPLINE
-          </span>
-
-          <StackedAboutSection />
+          <ExpandingAboutCards />
 
           <InteractiveCliTerminal />
 
