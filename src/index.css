@@ -46,13 +46,13 @@
 
 .text-stroke-chrome {
   color: transparent;
-  -webkit-text-stroke: 1.25px rgba(226, 232, 240, 0.55);
+  -webkit-text-stroke: 1.25px rgba(226, 232, 240, 0.58);
 }
 
 .obsidian-mesh {
   background-color: #040406;
   background-image:
-    radial-gradient(ellipse 70% 50% at 50% 38%, rgba(148, 163, 184, 0.11) 0%, transparent 72%),
+    radial-gradient(ellipse 70% 50% at 50% 38%, rgba(148, 163, 184, 0.12) 0%, transparent 72%),
     linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
   background-size: 100% 100%, 46px 46px, 46px 46px;
@@ -96,6 +96,90 @@
 
 .animate-orbit-reverse {
   animation: spinSlow 18s linear infinite reverse;
+}
+
+/* FOOTER GLITCH & CHROMATIC ABERRATION ANIMATIONS */
+@keyframes glitchSkew {
+  0%, 88%, 100% {
+    transform: skewX(0deg) translate3d(0, 0, 0);
+  }
+  89% {
+    transform: skewX(-7deg) translate3d(-4px, 1px, 0);
+  }
+  91% {
+    transform: skewX(6deg) translate3d(4px, -1px, 0);
+  }
+  93% {
+    transform: skewX(-4deg) translate3d(-2px, 0, 0);
+  }
+  95% {
+    transform: skewX(0deg) translate3d(0, 0, 0);
+  }
+}
+
+@keyframes glitchSliceTop {
+  0%, 86%, 100% {
+    clip-path: inset(0 0 0 0);
+    transform: translate3d(0, 0, 0);
+    opacity: 0;
+  }
+  87% {
+    clip-path: inset(12% 0 62% 0);
+    transform: translate3d(-7px, -2px, 0);
+    opacity: 0.9;
+  }
+  89% {
+    clip-path: inset(38% 0 36% 0);
+    transform: translate3d(7px, 1px, 0);
+    opacity: 0.9;
+  }
+  91% {
+    clip-path: inset(64% 0 14% 0);
+    transform: translate3d(-5px, 2px, 0);
+    opacity: 0.85;
+  }
+  93% {
+    clip-path: inset(0 0 0 0);
+    transform: translate3d(0, 0, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes glitchSliceBottom {
+  0%, 87%, 100% {
+    clip-path: inset(0 0 0 0);
+    transform: translate3d(0, 0, 0);
+    opacity: 0;
+  }
+  88% {
+    clip-path: inset(55% 0 20% 0);
+    transform: translate3d(6px, 2px, 0);
+    opacity: 0.85;
+  }
+  90% {
+    clip-path: inset(22% 0 52% 0);
+    transform: translate3d(-6px, -1px, 0);
+    opacity: 0.85;
+  }
+  92% {
+    clip-path: inset(0 0 0 0);
+    transform: translate3d(0, 0, 0);
+    opacity: 0;
+  }
+}
+
+.glitch-master {
+  animation: glitchSkew 4.2s infinite;
+}
+
+.glitch-layer-cyan {
+  color: #38bdf8;
+  animation: glitchSliceTop 4.2s infinite;
+}
+
+.glitch-layer-rose {
+  color: #f43f5e;
+  animation: glitchSliceBottom 4.2s infinite;
 }
 
 ::-webkit-scrollbar {

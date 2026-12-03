@@ -16,7 +16,11 @@ import {
   Globe,
   Play,
   Eye,
+  Zap,
 } from "lucide-react";
+
+const BASE_PATH = import.meta.env.BASE_URL || "/";
+const PRIMARY_LOGO_SRC = `${BASE_PATH}assets/img/Logo.png`;
 
 const PROJECTS = [
   {
@@ -203,7 +207,6 @@ const SOCIALS = [
   { label: "INSTAGRAM", value: "@neoxs_creative", href: "https://www.instagram.com/neoxs_creative/" },
 ];
 
-// FOUR-POINT SIGNATURE SPARKLE SVG (MATCHES USER'S CHROME MONOGRAM STAR)
 function ChromeStar({ className = "w-4 h-4" }) {
   return (
     <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
@@ -222,122 +225,108 @@ function ChromeStar({ className = "w-4 h-4" }) {
   );
 }
 
-// CHROME "F" MONOGRAM COMPONENT (LOADS public/assets/img/Logo.png + AUTO-CROPS FAVICON)
+// INSTANT LOGO FROM public/assets/img/Logo.png + BACKGROUND FAVICON & WHITE-BG CLEANUP
 function ForgedChromeMonogram({ className = "w-28 h-28" }) {
-  const [processedUrl, setProcessedUrl] = useState(null);
+  const [logoSrc, setLogoSrc] = useState(PRIMARY_LOGO_SRC);
+  const [broken, setBroken] = useState(false);
 
   useEffect(() => {
     let active = true;
-    const base = import.meta.env.BASE_URL || "/";
-    const candidates = [
-      `${base}assets/img/Logo.png`,
-      `${base}assets/img/logo.png`,
-      `${base}logo.png`,
-    ];
+    const img = new Image();
+    img.crossOrigin = "anonymous";
+    img.onload = () => {
+      if (!active) return;
+      try {
+        const size = 256;
+        const canvas = document.createElement("canvas");
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext("2d");
+        ctx.drawImage(img, 0, 0, size, size);
 
-    const tryLoad = (idx) => {
-      if (idx >= candidates.length) return;
-      const img = new Image();
-      img.crossOrigin = "anonymous";
-      img.onload = () => {
-        if (!active) return;
-        try {
-          const canvas = document.createElement("canvas");
-          const size = 256;
-          canvas.width = size;
-          canvas.height = size;
-          const ctx = canvas.getContext("2d");
-          ctx.drawImage(img, 0, 0, size, size);
+        const imgData = ctx.getImageData(0, 0, size, size);
+        const d = imgData.data;
+        let minX = size, minY = size, maxX = 0, maxY = 0;
 
-          const imgData = ctx.getImageData(0, 0, size, size);
-          const d = imgData.data;
-          let minX = size, minY = size, maxX = 0, maxY = 0;
-
-          // Strip white background & detect tight bounding box of metallic F
-          for (let y = 0; y < size; y++) {
-            for (let x = 0; x < size; x++) {
-              const i = (y * size + x) * 4;
-              const r = d[i], g = d[i + 1], b = d[i + 2];
-              const brightness = (r + g + b) / 3;
-              if (brightness > 238) {
-                d[i + 3] = 0;
-              } else {
-                d[i] = Math.min(255, r + 35);
-                d[i + 1] = Math.min(255, g + 38);
-                d[i + 2] = Math.min(255, b + 44);
-                if (x < minX) minX = x;
-                if (x > maxX) maxX = x;
-                if (y < minY) minY = y;
-                if (y > maxY) maxY = y;
-              }
+        for (let y = 0; y < size; y++) {
+          for (let x = 0; x < size; x++) {
+            const i = (y * size + x) * 4;
+            const r = d[i], g = d[i + 1], b = d[i + 2];
+            if ((r + g + b) / 3 > 238) {
+              d[i + 3] = 0;
+            } else {
+              d[i] = Math.min(255, r + 35);
+              d[i + 1] = Math.min(255, g + 38);
+              d[i + 2] = Math.min(255, b + 44);
+              if (x < minX) minX = x;
+              if (x > maxX) maxX = x;
+              if (y < minY) minY = y;
+              if (y > maxY) maxY = y;
             }
           }
-          ctx.putImageData(imgData, 0, 0);
-
-          if (maxX > minX && maxY > minY) {
-            const cropW = maxX - minX;
-            const cropH = maxY - minY;
-            const out = document.createElement("canvas");
-            out.width = 256;
-            out.height = 256;
-            const octx = out.getContext("2d");
-            const scale = Math.min(236 / cropW, 236 / cropH);
-            const dw = cropW * scale;
-            const dh = cropH * scale;
-            octx.drawImage(
-              canvas,
-              minX,
-              minY,
-              cropW,
-              cropH,
-              (256 - dw) / 2,
-              (256 - dh) / 2,
-              dw,
-              dh
-            );
-            const dataUrl = out.toDataURL("image/png");
-            setProcessedUrl(dataUrl);
-
-            // Generate crisp full-bleed dark-framed browser tab favicon
-            const favCanvas = document.createElement("canvas");
-            favCanvas.width = 64;
-            favCanvas.height = 64;
-            const fctx = favCanvas.getContext("2d");
-            fctx.fillStyle = "#08090c";
-            fctx.beginPath();
-            fctx.roundRect(0, 0, 64, 64, 16);
-            fctx.fill();
-            fctx.strokeStyle = "rgba(226, 232, 240, 0.5)";
-            fctx.lineWidth = 2;
-            fctx.stroke();
-            fctx.drawImage(out, 2, 2, 60, 60);
-
-            document.querySelectorAll("link[rel*='icon']").forEach((el) => el.remove());
-            const link = document.createElement("link");
-            link.rel = "icon";
-            link.type = "image/png";
-            link.href = favCanvas.toDataURL("image/png");
-            document.head.appendChild(link);
-          }
-        } catch {
-          // Fallback to vector emblem if needed
         }
-      };
-      img.onerror = () => tryLoad(idx + 1);
-      img.src = candidates[idx];
-    };
+        ctx.putImageData(imgData, 0, 0);
 
-    tryLoad(0);
+        if (maxX > minX && maxY > minY) {
+          const cropW = maxX - minX;
+          const cropH = maxY - minY;
+          const out = document.createElement("canvas");
+          out.width = 256;
+          out.height = 256;
+          const octx = out.getContext("2d");
+          const scale = Math.min(238 / cropW, 238 / cropH);
+          const dw = cropW * scale;
+          const dh = cropH * scale;
+          octx.drawImage(
+            canvas,
+            minX,
+            minY,
+            cropW,
+            cropH,
+            (256 - dw) / 2,
+            (256 - dh) / 2,
+            dw,
+            dh
+          );
+          const croppedUrl = out.toDataURL("image/png");
+          setLogoSrc(croppedUrl);
+
+          const favCanvas = document.createElement("canvas");
+          favCanvas.width = 64;
+          favCanvas.height = 64;
+          const fctx = favCanvas.getContext("2d");
+          fctx.fillStyle = "#08090c";
+          fctx.beginPath();
+          fctx.roundRect(0, 0, 64, 64, 16);
+          fctx.fill();
+          fctx.strokeStyle = "rgba(226, 232, 240, 0.55)";
+          fctx.lineWidth = 2;
+          fctx.stroke();
+          fctx.drawImage(out, 2, 2, 60, 60);
+
+          document.querySelectorAll("link[rel*='icon']").forEach((el) => el.remove());
+          const link = document.createElement("link");
+          link.rel = "icon";
+          link.type = "image/png";
+          link.href = favCanvas.toDataURL("image/png");
+          document.head.appendChild(link);
+        }
+      } catch {
+        // Keep direct image if canvas security blocks pixel read
+      }
+    };
+    img.src = PRIMARY_LOGO_SRC;
     return () => {
       active = false;
     };
   }, []);
 
-  if (processedUrl) {
+  if (!broken) {
     return (
       <img
-        src={processedUrl}
-        alt="Faqih Chrome Monogram"
+        src={logoSrc}
+        alt="Faqih Monogram Logo"
+        onError={() => setBroken(true)}
         className={`${className} object-contain drop-shadow-[0_12px_28px_rgba(255,255,255,0.22)] select-none`}
         draggable={false}
       />
@@ -353,23 +342,15 @@ function ForgedChromeMonogram({ className = "w-28 h-28" }) {
           <stop offset="68%" stopColor="#64748B" />
           <stop offset="100%" stopColor="#F8FAFC" />
         </linearGradient>
-        <linearGradient id="slashOrbit" x1="20" y1="140" x2="180" y2="50" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#475569" />
-          <stop offset="50%" stopColor="#FFFFFF" />
-          <stop offset="100%" stopColor="#94A3B8" />
-        </linearGradient>
       </defs>
-      <circle cx="100" cy="100" r="82" stroke="url(#slashOrbit)" strokeWidth="2" strokeDasharray="340 80" />
       <path d="M54 38H156L142 64H88V92H134L122 114H88V166L58 176L66 56L54 38Z" fill="url(#metalF)" />
-      <path d="M34 138C56 106 104 88 158 88C124 98 76 118 46 152L34 138Z" fill="url(#slashOrbit)" />
-      <path d="M158 112L161.5 123.5L173 127L161.5 130.5L158 142L154.5 130.5L143 127L154.5 123.5L158 112Z" fill="#FFFFFF" />
     </svg>
   );
 }
 
-// INTERACTIVE 3D CHROME RELIC CARD IN HERO
+// INTERACTIVE 3D CHROME RELIC CARD (PLACED ON RIGHT SIDE OF HERO)
 function HeroChromeRelic() {
-  const [tilt, setTilt] = useState({ rx: 4, ry: -6, gx: 50, gy: 35 });
+  const [tilt, setTilt] = useState({ rx: 5, ry: -8, gx: 50, gy: 35 });
 
   const handleMove = (e) => {
     const rect = e.currentTarget.getBoundingClientRect();
@@ -385,7 +366,7 @@ function HeroChromeRelic() {
     });
   };
 
-  const resetTilt = () => setTilt({ rx: 4, ry: -6, gx: 50, gy: 35 });
+  const resetTilt = () => setTilt({ rx: 5, ry: -8, gx: 50, gy: 35 });
 
   return (
     <div
@@ -394,7 +375,7 @@ function HeroChromeRelic() {
       onTouchMove={handleMove}
       onTouchEnd={resetTilt}
       style={{ perspective: "1100px" }}
-      className="relative w-56 h-56 sm:w-64 sm:h-64 mx-auto cursor-grab active:cursor-grabbing select-none"
+      className="relative w-48 h-48 sm:w-64 sm:h-64 lg:w-72 lg:h-72 mx-auto lg:ml-auto lg:mr-0 cursor-grab active:cursor-grabbing select-none"
     >
       <motion.div
         animate={{ rotateX: tilt.rx, rotateY: tilt.ry }}
@@ -418,7 +399,7 @@ function HeroChromeRelic() {
         <ChromeStar className="absolute top-3.5 right-4 w-3.5 h-3.5 opacity-80" />
 
         <div style={{ transform: "translateZ(36px)" }} className="relative z-10">
-          <ForgedChromeMonogram className="w-32 h-32 sm:w-36 sm:h-36" />
+          <ForgedChromeMonogram className="w-28 h-28 sm:w-36 sm:h-36 lg:w-40 lg:h-40" />
         </div>
 
         <span className="absolute bottom-3 inset-x-0 text-center font-mono-tech text-[8.5px] tracking-[0.24em] text-white/45 uppercase">
@@ -670,16 +651,21 @@ function DeckCard({ project, index, total, progress }) {
   );
 }
 
-// LIQUID SILVER FILL LINE THAT FILLS 100% ON SCROLL
+// LIQUID SILVER FILL LINE + ALTERNATING SCROLL SHIFT
 function LiquidFillLine({ text, index, total, progress }) {
   const step = 0.82 / total;
   const start = index * step;
   const end = Math.min(0.92, start + step * 1.35);
 
   const bgSize = useTransform(progress, [start, end], ["0% 100%", "100% 100%"]);
+  const shiftX = useTransform(
+    progress,
+    [0, 0.5, 1],
+    [index % 2 === 0 ? -18 : 18, 0, index % 2 === 0 ? 12 : -12]
+  );
 
   return (
-    <div className="relative block overflow-visible">
+    <motion.div style={{ x: shiftX }} className="relative block overflow-visible will-change-transform">
       <span className="block font-brutal font-extrabold text-[clamp(1.25rem,4.4vw,3.25rem)] uppercase leading-[1.15] text-white/15 select-none">
         {text}
       </span>
@@ -697,12 +683,12 @@ function LiquidFillLine({ text, index, total, progress }) {
       >
         {text}
       </motion.span>
-    </div>
+    </motion.div>
   );
 }
 
-// INTERACTIVE CLI TERMINAL
-function InteractiveCliTerminal() {
+// SCROLL-REACTIVE CLI TERMINAL
+function InteractiveCliTerminal({ scrollProgress }) {
   const [history, setHistory] = useState([
     {
       cmd: "whoami",
@@ -711,6 +697,9 @@ function InteractiveCliTerminal() {
   ]);
   const [input, setInput] = useState("");
   const scrollBoxRef = useRef(null);
+
+  const cliRotateX = useTransform(scrollProgress, [0.15, 0.55, 0.9], [7, 0, -4]);
+  const cliScale = useTransform(scrollProgress, [0.15, 0.55, 0.95], [0.95, 1, 0.98]);
 
   const runCommand = (rawCmd) => {
     const clean = rawCmd.trim().toLowerCase();
@@ -734,101 +723,112 @@ function InteractiveCliTerminal() {
   }, [history]);
 
   return (
-    <div className="mt-14 rounded-2xl chrome-bevel border border-white/15 overflow-hidden">
-      <div className="px-4 sm:px-6 py-3 bg-white/[0.03] border-b border-white/10 flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-2">
-          <span className="w-2.5 h-2.5 rounded-full bg-white/25" />
-          <span className="w-2.5 h-2.5 rounded-full bg-white/45" />
-          <span className="w-2.5 h-2.5 rounded-full bg-white" />
-          <span className="ml-2 font-mono-tech text-[11px] text-white/60">
-            faqih@jakarta:~/system — bash
+    <div style={{ perspective: "1200px" }} className="mt-14">
+      <motion.div
+        style={{ rotateX: cliRotateX, scale: cliScale }}
+        className="rounded-2xl chrome-bevel border border-white/15 overflow-hidden will-change-transform"
+      >
+        <div className="px-4 sm:px-6 py-3 bg-white/[0.03] border-b border-white/10 flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-2">
+            <span className="w-2.5 h-2.5 rounded-full bg-white/25" />
+            <span className="w-2.5 h-2.5 rounded-full bg-white/45" />
+            <span className="w-2.5 h-2.5 rounded-full bg-white" />
+            <span className="ml-2 font-mono-tech text-[11px] text-white/60">
+              faqih@jakarta:~/system — bash
+            </span>
+          </div>
+          <span className="font-mono-tech text-[10px] tracking-[0.16em] text-slate-300 uppercase flex items-center gap-1.5">
+            <Terminal size={12} /> INTERACTIVE CLI
           </span>
         </div>
-        <span className="font-mono-tech text-[10px] tracking-[0.16em] text-slate-300 uppercase flex items-center gap-1.5">
-          <Terminal size={12} /> INTERACTIVE CLI
-        </span>
-      </div>
 
-      <div className="px-4 sm:px-6 py-3 bg-[#07080b] border-b border-white/10 flex flex-wrap gap-2">
-        {[
-          "whoami",
-          "projects",
-          "skills",
-          "certifications",
-          "experience",
-          "contact",
-          "clear",
-        ].map((cmd) => (
-          <button
-            key={cmd}
-            type="button"
-            onClick={() => runCommand(cmd)}
-            className="px-3 py-1.5 rounded-md bg-white/[0.04] hover:bg-white hover:text-[#040406] border border-white/15 font-mono-tech text-[11px] text-slate-200 font-semibold transition-colors inline-flex items-center gap-1.5"
-          >
-            <Play size={10} /> {cmd}
-          </button>
-        ))}
-      </div>
+        <div className="px-4 sm:px-6 py-3 bg-[#07080b] border-b border-white/10 flex flex-wrap gap-2">
+          {[
+            "whoami",
+            "projects",
+            "skills",
+            "certifications",
+            "experience",
+            "contact",
+            "clear",
+          ].map((cmd) => (
+            <button
+              key={cmd}
+              type="button"
+              onClick={() => runCommand(cmd)}
+              className="px-3 py-1.5 rounded-md bg-white/[0.04] hover:bg-white hover:text-[#040406] border border-white/15 font-mono-tech text-[11px] text-slate-200 font-semibold transition-colors inline-flex items-center gap-1.5"
+            >
+              <Play size={10} /> {cmd}
+            </button>
+          ))}
+        </div>
 
-      <div
-        ref={scrollBoxRef}
-        className="p-4 sm:p-6 h-60 overflow-y-auto font-mono-tech text-xs sm:text-[13px] space-y-4"
-      >
-        {history.length === 0 && (
-          <p className="text-white/40">
-            Terminal bersih. Klik perintah di atas atau ketik{" "}
-            <span className="text-white">help</span>.
-          </p>
-        )}
-        {history.map((entry, idx) => (
-          <div key={idx} className="space-y-1.5">
-            <div className="flex items-center gap-2 text-slate-300">
-              <span>faqih@jakarta:~$</span>
-              <span className="text-white font-semibold">{entry.cmd}</span>
-            </div>
-            <div className="pl-3 border-l border-white/30 space-y-1 text-white/85">
-              {entry.lines.map((line, lIdx) => (
-                <p key={lIdx} className="leading-relaxed break-words">
-                  {line}
-                </p>
-              ))}
-            </div>
-          </div>
-        ))}
-      </div>
-
-      <form
-        onSubmit={(e) => {
-          e.preventDefault();
-          runCommand(input);
-        }}
-        className="px-4 sm:px-6 py-3 bg-[#07080b] border-t border-white/10 flex items-center gap-2 font-mono-tech text-xs"
-      >
-        <span className="text-white shrink-0">✦</span>
-        <input
-          type="text"
-          value={input}
-          onChange={(e) => setInput(e.target.value)}
-          placeholder="Ketik perintah (help, projects, skills)..."
-          className="w-full bg-transparent text-white focus:outline-none placeholder:text-white/30"
-        />
-        <button
-          type="submit"
-          className="px-3 py-1 rounded bg-white text-[#040406] font-bold text-[10px] uppercase shrink-0"
+        <div
+          ref={scrollBoxRef}
+          className="p-4 sm:p-6 h-60 overflow-y-auto font-mono-tech text-xs sm:text-[13px] space-y-4"
         >
-          RUN
-        </button>
-      </form>
+          {history.length === 0 && (
+            <p className="text-white/40">
+              Terminal bersih. Klik perintah di atas atau ketik{" "}
+              <span className="text-white">help</span>.
+            </p>
+          )}
+          {history.map((entry, idx) => (
+            <div key={idx} className="space-y-1.5">
+              <div className="flex items-center gap-2 text-slate-300">
+                <span>faqih@jakarta:~$</span>
+                <span className="text-white font-semibold">{entry.cmd}</span>
+              </div>
+              <div className="pl-3 border-l border-white/30 space-y-1 text-white/85">
+                {entry.lines.map((line, lIdx) => (
+                  <p key={lIdx} className="leading-relaxed break-words">
+                    {line}
+                  </p>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <form
+          onSubmit={(e) => {
+            e.preventDefault();
+            runCommand(input);
+          }}
+          className="px-4 sm:px-6 py-3 bg-[#07080b] border-t border-white/10 flex items-center gap-2 font-mono-tech text-xs"
+        >
+          <span className="text-white shrink-0">✦</span>
+          <input
+            type="text"
+            value={input}
+            onChange={(e) => setInput(e.target.value)}
+            placeholder="Ketik perintah (help, projects, skills)..."
+            className="w-full bg-transparent text-white focus:outline-none placeholder:text-white/30"
+          />
+          <button
+            type="submit"
+            className="px-3 py-1 rounded bg-white text-[#040406] font-bold text-[10px] uppercase shrink-0"
+          >
+            RUN
+          </button>
+        </form>
+      </motion.div>
     </div>
   );
 }
 
-// INTERACTIVE KINETIC LEDGER
+// INTERACTIVE KINETIC LEDGER WITH CONTINUOUS SCROLL PARALLAX
 function KineticLedgerSection() {
   const [openIndex, setOpenIndex] = useState(0);
+  const ledgerRef = useRef(null);
+  const { scrollYProgress } = useScroll({
+    target: ledgerRef,
+    offset: ["start end", "end start"],
+  });
+  const smoothLedger = useSpring(scrollYProgress, { stiffness: 150, damping: 24 });
 
   return (
-    <div className="mt-20">
+    <div ref={ledgerRef} className="mt-20">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-8">
         <div>
           <span className="font-mono-tech text-[10px] sm:text-[11px] tracking-[0.22em] text-slate-400 uppercase block mb-1">
@@ -846,19 +846,18 @@ function KineticLedgerSection() {
       <div className="border-t border-white/15 divide-y divide-white/15">
         {LEDGER_RECORDS.map((item, idx) => {
           const isOpen = openIndex === idx;
+          const rowShift = useTransform(
+            smoothLedger,
+            [0, 0.5, 1],
+            [idx % 2 === 0 ? -14 : 14, 0, idx % 2 === 0 ? 10 : -10]
+          );
+
           return (
             <motion.div
               key={item.index}
-              initial={{ opacity: 0, y: 28, rotateX: -12 }}
-              whileInView={{ opacity: 1, y: 0, rotateX: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{
-                duration: 0.5,
-                delay: idx * 0.05,
-                ease: [0.22, 1, 0.36, 1],
-              }}
+              style={{ x: rowShift }}
               onClick={() => setOpenIndex(isOpen ? -1 : idx)}
-              className={`group cursor-pointer transition-colors duration-300 ${
+              className={`group cursor-pointer transition-colors duration-300 will-change-transform ${
                 isOpen
                   ? "bg-gradient-to-r from-white via-slate-100 to-slate-200 text-[#040406]"
                   : "hover:bg-white/[0.04] text-white"
@@ -937,9 +936,85 @@ function KineticLedgerSection() {
   );
 }
 
+// GLITCH FOOTER TYPOGRAPHY WITH SCROLL & TOUCH REACTIVITY
+function GlitchFaqihFooter({ footerScroll }) {
+  const [pulseGlitch, setPulseGlitch] = useState(false);
+
+  const baseScale = useTransform(footerScroll, [0, 1], [0.92, 1.03]);
+  const cyanShiftX = useTransform(footerScroll, [0, 1], ["-18px", "10px"]);
+  const roseShiftX = useTransform(footerScroll, [0, 1], ["18px", "-10px"]);
+
+  const triggerGlitchBurst = () => {
+    setPulseGlitch(true);
+    setTimeout(() => setPulseGlitch(false), 650);
+  };
+
+  return (
+    <div className="max-w-5xl mx-auto pt-10 border-t border-white/15 overflow-hidden select-none">
+      <div className="mb-3 flex items-center justify-between font-mono-tech text-[9px] sm:text-[10px] tracking-[0.2em] text-white/45 uppercase">
+        <span className="inline-flex items-center gap-1.5">
+          <Zap size={11} className="text-slate-300" /> CHROMATIC GLITCH SIGNAL
+        </span>
+        <button
+          type="button"
+          onClick={triggerGlitchBurst}
+          className="px-2.5 py-1 rounded border border-white/15 hover:border-white text-white/75 hover:text-white transition-colors"
+        >
+          PULSE GLITCH
+        </button>
+      </div>
+
+      <motion.div
+        style={{ scale: baseScale }}
+        onClick={triggerGlitchBurst}
+        className="relative py-3 w-full flex items-center justify-center text-center cursor-pointer will-change-transform"
+      >
+        {/* Cyan Channel Slice */}
+        <motion.div
+          style={{ x: cyanShiftX }}
+          aria-hidden="true"
+          className={`pointer-events-none absolute inset-0 flex items-center justify-center font-brutal font-extrabold text-[clamp(3.2rem,16vw,12.5rem)] leading-[0.86] uppercase glitch-layer-cyan ${
+            pulseGlitch ? "opacity-90 -translate-x-2" : ""
+          }`}
+        >
+          FAQIH.
+        </motion.div>
+
+        {/* Rose / Red Channel Slice */}
+        <motion.div
+          style={{ x: roseShiftX }}
+          aria-hidden="true"
+          className={`pointer-events-none absolute inset-0 flex items-center justify-center font-brutal font-extrabold text-[clamp(3.2rem,16vw,12.5rem)] leading-[0.86] uppercase glitch-layer-rose ${
+            pulseGlitch ? "opacity-90 translate-x-2" : ""
+          }`}
+        >
+          FAQIH.
+        </motion.div>
+
+        {/* Core Chrome Typography */}
+        <div
+          className={`relative z-10 w-full font-brutal font-extrabold text-[clamp(3.2rem,16vw,12.5rem)] leading-[0.86] uppercase chrome-text glitch-master ${
+            pulseGlitch ? "skew-x-6 scale-[1.03]" : ""
+          } transition-transform duration-150`}
+        >
+          FAQIH<span className="text-white">.</span>
+        </div>
+      </motion.div>
+
+      <div className="mt-8 flex flex-col sm:flex-row items-center justify-between gap-2 font-mono-tech text-[10px] tracking-[0.18em] text-white/50 uppercase">
+        <span className="inline-flex items-center gap-2">
+          <ChromeStar className="w-3 h-3" /> ACHMAD FAQIHUDDIN • NEOXS CREATIVE
+        </span>
+        <span>JAKARTA, ID — ©2026</span>
+      </div>
+    </div>
+  );
+}
+
 export default function App() {
   const [count, setCount] = useState(0);
   const [loaded, setLoaded] = useState(false);
+  const [scrolledNav, setScrolledNav] = useState(false);
   const [formData, setFormData] = useState({ name: "", email: "", message: "" });
   const [sent, setSent] = useState(false);
 
@@ -965,21 +1040,31 @@ export default function App() {
       }
     }, 36);
 
+    const onScroll = () => {
+      setScrolledNav(window.scrollY > 80);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+
     return () => {
       clearInterval(timer);
+      window.removeEventListener("scroll", onScroll);
       document.body.style.overflow = "";
     };
   }, []);
 
+  // HERO SCROLL CHOREOGRAPHY
   const { scrollYProgress: heroScroll } = useScroll({
     target: heroRef,
     offset: ["start start", "end start"],
   });
   const smoothHero = useSpring(heroScroll, { stiffness: 160, damping: 26 });
-  const heroLeftX = useTransform(smoothHero, [0, 1], ["0%", "-14%"]);
-  const heroRightX = useTransform(smoothHero, [0, 1], ["0%", "14%"]);
+  const heroTitleX = useTransform(smoothHero, [0, 1], ["0%", "-14%"]);
+  const heroSubX = useTransform(smoothHero, [0, 1], ["0%", "14%"]);
+  const heroRelicY = useTransform(smoothHero, [0, 1], [0, -56]);
+  const heroRelicRotate = useTransform(smoothHero, [0, 1], [0, 12]);
   const heroOpacity = useTransform(smoothHero, [0, 0.85], [1, 0]);
 
+  // 3D CARD DECK SCROLL
   const { scrollYProgress: deckScroll } = useScroll({
     target: deckRef,
     offset: ["start start", "end end"],
@@ -990,19 +1075,20 @@ export default function App() {
     mass: 0.25,
   });
 
+  // ABOUT SCROLL PROGRESS
   const { scrollYProgress: aboutScroll } = useScroll({
     target: aboutRef,
     offset: ["start 85%", "center 40%"],
   });
   const smoothAbout = useSpring(aboutScroll, { stiffness: 140, damping: 24 });
 
+  // FOOTER SCROLL PROGRESS
   const { scrollYProgress: footerScroll } = useScroll({
     target: footerRef,
     offset: ["start end", "end end"],
   });
-  const layer1X = useTransform(footerScroll, [0, 1], ["-3%", "0%"]);
-  const layer2X = useTransform(footerScroll, [0, 1], ["3%", "0%"]);
-  const layer3Y = useTransform(footerScroll, [0, 1], [16, 0]);
+  const smoothFooter = useSpring(footerScroll, { stiffness: 150, damping: 24 });
+  const formParallaxY = useTransform(smoothFooter, [0, 1], [32, -12]);
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -1018,7 +1104,7 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-[#040406] text-[#f4f4f6] selection:bg-white selection:text-[#040406]">
-      {/* CHROME MONOGRAM VAULT PRELOADER */}
+      {/* INSTANT LOGO VAULT PRELOADER */}
       <AnimatePresence>
         {!loaded && (
           <motion.div
@@ -1066,9 +1152,15 @@ export default function App() {
         )}
       </AnimatePresence>
 
-      {/* FLOATING CHROME CAPSULE NAVBAR */}
+      {/* SCROLL-REACTIVE FLOATING CAPSULE NAVBAR */}
       <header className="fixed top-4 inset-x-0 z-50 px-3 flex justify-center pointer-events-none">
-        <nav className="pointer-events-auto flex items-center gap-4 sm:gap-7 px-5 py-2.5 rounded-full bg-[#0a0b0f]/90 backdrop-blur-md border border-white/15 font-mono-tech text-[10px] sm:text-[11px] tracking-[0.16em] uppercase shadow-2xl">
+        <nav
+          className={`pointer-events-auto flex items-center gap-4 sm:gap-7 px-5 py-2.5 rounded-full backdrop-blur-md border font-mono-tech text-[10px] sm:text-[11px] tracking-[0.16em] uppercase transition-all duration-300 ${
+            scrolledNav
+              ? "bg-[#11131a]/95 border-white/30 shadow-[0_12px_35px_rgba(0,0,0,0.85)] scale-[0.98]"
+              : "bg-[#0a0b0f]/80 border-white/15 shadow-xl"
+          }`}
+        >
           <a href="#home" className="inline-flex items-center gap-1.5 font-bold text-white">
             <ChromeStar className="w-3 h-3" /> FAQIH
           </a>
@@ -1084,7 +1176,7 @@ export default function App() {
         </nav>
       </header>
 
-      {/* 1. BESPOKE LIQUID-CHROME & 3D RELIC HERO */}
+      {/* 1. SPLIT EDITORIAL HERO WITH LOGO ON THE RIGHT */}
       <section
         ref={heroRef}
         id="home"
@@ -1099,52 +1191,60 @@ export default function App() {
 
         <motion.div
           style={{ opacity: heroOpacity }}
-          className="relative z-10 my-auto py-6 px-4 sm:px-10 max-w-6xl w-full mx-auto flex flex-col items-center text-center"
+          className="relative z-10 my-auto py-6 px-4 sm:px-10 max-w-6xl w-full mx-auto grid grid-cols-1 lg:grid-cols-12 items-center gap-8"
         >
+          {/* Left Stage: Bold Editorial Typography */}
+          <div className="lg:col-span-8 text-center lg:text-left">
+            <div className="overflow-hidden">
+              <motion.h1
+                initial={{ y: "100%" }}
+                animate={loaded ? { y: "0%" } : {}}
+                transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1], delay: 0.12 }}
+                style={{ x: heroTitleX }}
+                className="font-brutal font-extrabold text-[clamp(3.1rem,11.5vw,9.2rem)] leading-[0.88] uppercase chrome-text will-change-transform"
+              >
+                FAQIH<span className="text-white">.</span>
+              </motion.h1>
+            </div>
+
+            <div className="overflow-hidden mt-1.5">
+              <motion.p
+                initial={{ y: "100%" }}
+                animate={loaded ? { y: "0%" } : {}}
+                transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1], delay: 0.2 }}
+                style={{ x: heroSubX }}
+                className="font-brutal font-extrabold text-[clamp(1.25rem,4.6vw,3.9rem)] leading-[0.98] uppercase text-stroke-chrome will-change-transform"
+              >
+                WEB &amp; VISUAL ARCHITECT
+              </motion.p>
+            </div>
+
+            <p className="mt-5 text-xs sm:text-sm text-white/70 max-w-xl mx-auto lg:mx-0 leading-relaxed">
+              Membangun aplikasi web full-stack, sistem operasional berbasis data, dan
+              pengalaman antarmuka modern di bawah{" "}
+              <span className="text-white font-semibold">NEOXS CREATIVE ✦ FQH STUDIO</span>.
+            </p>
+
+            <div className="mt-6 flex flex-wrap items-center justify-center lg:justify-start gap-3">
+              <a
+                href="#work"
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-white text-[#040406] font-mono-tech text-[11px] font-bold tracking-[0.16em] uppercase hover:bg-slate-200 transition-colors"
+              >
+                EXPLORE 05 LIVE WEBSITES <ArrowUpRight size={15} />
+              </a>
+            </div>
+          </div>
+
+          {/* Right Stage: 3D Chrome Relic Emblem */}
           <motion.div
-            initial={{ scale: 0.85, opacity: 0 }}
+            initial={{ scale: 0.88, opacity: 0 }}
             animate={loaded ? { scale: 1, opacity: 1 } : {}}
-            transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1], delay: 0.1 }}
-            className="mb-6"
+            transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1], delay: 0.16 }}
+            style={{ y: heroRelicY, rotate: heroRelicRotate }}
+            className="lg:col-span-4 will-change-transform"
           >
             <HeroChromeRelic />
           </motion.div>
-
-          <div className="overflow-hidden">
-            <motion.h1
-              initial={{ y: "100%" }}
-              animate={loaded ? { y: "0%" } : {}}
-              transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1], delay: 0.18 }}
-              style={{ x: heroLeftX }}
-              className="font-brutal font-extrabold text-[clamp(2.8rem,12vw,9.5rem)] leading-[0.88] uppercase chrome-text"
-            >
-              FAQIH<span className="text-white">.</span>
-            </motion.h1>
-          </div>
-
-          <div className="overflow-hidden mt-1">
-            <motion.p
-              initial={{ y: "100%" }}
-              animate={loaded ? { y: "0%" } : {}}
-              transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1], delay: 0.25 }}
-              style={{ x: heroRightX }}
-              className="font-brutal font-extrabold text-[clamp(1.2rem,5.2vw,4.4rem)] leading-[0.98] uppercase text-stroke-chrome"
-            >
-              WEB &amp; VISUAL ARCHITECT
-            </motion.p>
-          </div>
-
-          <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
-            <a
-              href="#work"
-              className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-white text-[#040406] font-mono-tech text-[11px] font-bold tracking-[0.16em] uppercase hover:bg-slate-200 transition-colors"
-            >
-              EXPLORE 05 LIVE WEBSITES <ArrowUpRight size={15} />
-            </a>
-            <span className="px-4 py-3 rounded-full border border-white/15 bg-white/[0.03] font-mono-tech text-[10px] tracking-[0.16em] text-white/75 uppercase">
-              NEOXS CREATIVE ✦ FQH STUDIO
-            </span>
-          </div>
         </motion.div>
 
         <div className="relative z-10 bg-gradient-to-r from-slate-200 via-white to-slate-200 text-[#040406] py-2.5 overflow-hidden select-none border-t border-white">
@@ -1196,7 +1296,7 @@ export default function App() {
         </div>
       </section>
 
-      {/* 3. ABOUT: 100% LIQUID SILVER TEXT FILL + CLI TERMINAL + KINETIC LEDGER */}
+      {/* 3. ABOUT: SCROLL SHIFT + 100% LIQUID SILVER FILL + SCROLL CLI + KINETIC LEDGER */}
       <section
         ref={aboutRef}
         id="about"
@@ -1219,13 +1319,13 @@ export default function App() {
             ))}
           </div>
 
-          <InteractiveCliTerminal />
+          <InteractiveCliTerminal scrollProgress={smoothAbout} />
 
           <KineticLedgerSection />
         </div>
       </section>
 
-      {/* 4. CONTACT & MONUMENTAL 3-LAYER "FAQIH." CHROME FOOTER */}
+      {/* 4. CONTACT & GLITCH "FAQIH." FOOTER */}
       <footer
         id="contact"
         ref={footerRef}
@@ -1264,7 +1364,10 @@ export default function App() {
             </div>
           </div>
 
-          <div className="lg:col-span-6 flex flex-col justify-end">
+          <motion.div
+            style={{ y: formParallaxY }}
+            className="lg:col-span-6 flex flex-col justify-end will-change-transform"
+          >
             <form
               onSubmit={handleSubmit}
               className="p-6 rounded-2xl chrome-bevel border border-white/15 space-y-3.5"
@@ -1309,43 +1412,10 @@ export default function App() {
                 </p>
               )}
             </form>
-          </div>
+          </motion.div>
         </div>
 
-        {/* MONUMENTAL 3-LAYER CHROME "FAQIH." SCULPTURE */}
-        <div className="max-w-5xl mx-auto pt-10 border-t border-white/15 overflow-hidden select-none">
-          <div className="relative py-2 w-full flex flex-col items-center justify-center text-center">
-            <motion.div
-              style={{ x: layer1X }}
-              aria-hidden="true"
-              className="w-full font-brutal font-extrabold text-[clamp(3.1rem,15.5vw,12rem)] leading-[0.84] uppercase text-stroke-chrome opacity-45 will-change-transform"
-            >
-              FAQIH.
-            </motion.div>
-
-            <motion.div
-              style={{ y: layer3Y }}
-              className="-mt-[0.58em] w-full font-brutal font-extrabold text-[clamp(3.1rem,15.5vw,12rem)] leading-[0.84] uppercase chrome-text will-change-transform"
-            >
-              FAQIH<span className="text-white">.</span>
-            </motion.div>
-
-            <motion.div
-              style={{ x: layer2X }}
-              aria-hidden="true"
-              className="-mt-[0.56em] w-full font-brutal font-extrabold text-[clamp(3.1rem,15.5vw,12rem)] leading-[0.84] uppercase text-stroke-chrome opacity-30 will-change-transform"
-            >
-              FAQIH.
-            </motion.div>
-          </div>
-
-          <div className="mt-8 flex flex-col sm:flex-row items-center justify-between gap-2 font-mono-tech text-[10px] tracking-[0.18em] text-white/50 uppercase">
-            <span className="inline-flex items-center gap-2">
-              <ChromeStar className="w-3 h-3" /> ACHMAD FAQIHUDDIN • NEOXS CREATIVE
-            </span>
-            <span>JAKARTA, ID — ©2026</span>
-          </div>
-        </div>
+        <GlitchFaqihFooter footerScroll={smoothFooter} />
       </footer>
     </div>
   );
