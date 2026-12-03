@@ -203,7 +203,6 @@ const SOCIALS = [
   { label: "INSTAGRAM", value: "@neoxs_creative", href: "https://www.instagram.com/neoxs_creative/" },
 ];
 
-// LIVE SCREENSHOT PREVIEW COMPONENT WITH MULTI-SOURCE FALLBACK
 function WebsiteScreenshot({ project }) {
   const primaryShot = `https://s0.wp.com/mshots/v1/${encodeURIComponent(
     project.url
@@ -224,7 +223,6 @@ function WebsiteScreenshot({ project }) {
 
   return (
     <div className="relative w-full h-full bg-[#0b0b0f] overflow-hidden select-none">
-      {/* Subtle Loading Shimmer */}
       {!imgLoaded && !failedAll && (
         <div className="absolute inset-0 flex flex-col items-center justify-center bg-[#0d0d12] animate-pulse">
           <Globe size={24} style={{ color: project.accent }} className="mb-2 opacity-80" />
@@ -240,6 +238,7 @@ function WebsiteScreenshot({ project }) {
           alt={`Preview ${project.title}`}
           onLoad={() => setImgLoaded(true)}
           onError={handleImgError}
+          draggable={false}
           className={`w-full h-full object-cover object-top transition-all duration-700 ${
             imgLoaded ? "opacity-100 scale-100" : "opacity-0 scale-105"
           }`}
@@ -252,19 +251,32 @@ function WebsiteScreenshot({ project }) {
         </div>
       )}
 
-      {/* Dark Gradient Vignette so overlay text stays razor-sharp */}
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#050505] via-[#050505]/30 to-black/45" />
     </div>
   );
 }
 
-// 3D DECK CARD: FRONT = WEBSITE SCREENSHOT, CLICK/TAP = 180deg 3D FLIP TO DETAILS
+// 3D DECK CARD: SUPPORTS BOTH TAP-TO-FLIP AND HORIZONTAL SWIPE-TO-ROTATE
 function DeckCard({ project, index, total, progress }) {
   const [flipped, setFlipped] = useState(false);
+  const [isInteractable, setIsInteractable] = useState(index === 0);
+  const touchStartX = useRef(0);
+  const touchStartY = useRef(0);
 
   const step = 1 / total;
   const start = index * step;
   const end = start + step;
+
+  useEffect(() => {
+    const unsubscribe = progress.on("change", (latest) => {
+      const activeIndex = Math.min(
+        total - 1,
+        Math.max(0, Math.floor(latest * total + 0.32))
+      );
+      setIsInteractable(activeIndex === index);
+    });
+    return () => unsubscribe();
+  }, [progress, index, total]);
 
   const y = useTransform(
     progress,
@@ -292,6 +304,21 @@ function DeckCard({ project, index, total, progress }) {
     [index === 0 ? 1 : 0, 1, 1, index === total - 1 ? 1 : 0]
   );
 
+  const handleTouchStart = (e) => {
+    touchStartX.current = e.touches[0].clientX;
+    touchStartY.current = e.touches[0].clientY;
+  };
+
+  const handleTouchEnd = (e) => {
+    const dx = e.changedTouches[0].clientX - touchStartX.current;
+    const dy = e.changedTouches[0].clientY - touchStartY.current;
+    // Horizontal swipe (> 35px) flips the card in 3D
+    if (Math.abs(dx) > 35 && Math.abs(dx) > Math.abs(dy)) {
+      e.stopPropagation();
+      setFlipped((prev) => !prev);
+    }
+  };
+
   return (
     <motion.div
       style={{
@@ -302,19 +329,32 @@ function DeckCard({ project, index, total, progress }) {
         opacity,
         zIndex: total - index,
       }}
-      onClick={() => setFlipped((prev) => !prev)}
-      className="absolute inset-0 flex items-center justify-center px-4 sm:px-8 cursor-pointer will-change-transform"
+      className="pointer-events-none absolute inset-0 flex items-center justify-center px-4 sm:px-8 will-change-transform"
     >
-      <motion.div
-        animate={{ rotateY: flipped ? 180 : 0 }}
-        transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-        className="relative w-full max-w-xl h-[470px] sm:h-[510px] rounded-3xl preserve-3d shadow-[0_30px_90px_rgba(0,0,0,0.9)]"
+      <div
+        onClick={() => setFlipped((prev) => !prev)}
+        onTouchStart={handleTouchStart}
+        onTouchEnd={handleTouchEnd}
+        style={{
+          perspective: "1400px",
+          pointerEvents: isInteractable ? "auto" : "none",
+        }}
+        className="relative w-full max-w-xl h-[470px] sm:h-[510px] cursor-pointer select-none"
       >
-        {/* FRONT FACE: FULL-BLEED WEBSITE IMAGE + MINIMAL TITLE OVERLAY */}
-        <div className="absolute inset-0 backface-hidden rounded-3xl border border-white/20 overflow-hidden bg-[#08080a]">
+        {/* FRONT FACE (0deg -> 180deg) */}
+        <motion.div
+          initial={false}
+          animate={{ rotateY: flipped ? 180 : 0 }}
+          transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+          style={{
+            backfaceVisibility: "hidden",
+            WebkitBackfaceVisibility: "hidden",
+            pointerEvents: flipped ? "none" : "auto",
+          }}
+          className="absolute inset-0 rounded-3xl border border-white/25 overflow-hidden bg-[#08080a] shadow-[0_30px_90px_rgba(0,0,0,0.92)]"
+        >
           <WebsiteScreenshot project={project} />
 
-          {/* Top Browser Pill */}
           <div className="absolute top-4 inset-x-4 flex items-center justify-between gap-2">
             <span
               style={{ backgroundColor: project.accent }}
@@ -327,7 +367,6 @@ function DeckCard({ project, index, total, progress }) {
             </span>
           </div>
 
-          {/* Bottom Title + Tap to Flip Prompt */}
           <div className="absolute bottom-0 inset-x-0 p-5 sm:p-7 flex flex-col justify-end">
             <span
               style={{ color: project.accent }}
@@ -339,19 +378,26 @@ function DeckCard({ project, index, total, progress }) {
               {project.title}
             </h3>
 
-            <div className="pt-3.5 border-t border-white/20 flex items-center justify-between font-mono-tech text-[10px] sm:text-[11px] tracking-[0.16em] uppercase">
+            <div className="pt-3.5 border-t border-white/20 flex items-center justify-between font-mono-tech text-[10px] sm:text-[11px] tracking-[0.14em] uppercase">
               <span className="inline-flex items-center gap-1.5 text-white font-bold">
-                <RotateCw size={13} style={{ color: project.accent }} /> TAP CARD FOR DETAILS
+                <RotateCw size={13} style={{ color: project.accent }} /> TAP / SWIPE TO FLIP
               </span>
               <span className="text-white/60">{project.id} / 05</span>
             </div>
           </div>
-        </div>
+        </motion.div>
 
-        {/* BACK FACE: FULL DESCRIPTION, TECH STACK & LIVE DEMO LINK */}
-        <div
-          style={{ transform: "rotateY(180deg)" }}
-          className="absolute inset-0 backface-hidden rounded-3xl border border-white/25 bg-[#09090c] p-6 sm:p-9 flex flex-col justify-between"
+        {/* BACK FACE (-180deg -> 0deg) */}
+        <motion.div
+          initial={false}
+          animate={{ rotateY: flipped ? 0 : -180 }}
+          transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+          style={{
+            backfaceVisibility: "hidden",
+            WebkitBackfaceVisibility: "hidden",
+            pointerEvents: flipped ? "auto" : "none",
+          }}
+          className="absolute inset-0 rounded-3xl border border-white/25 bg-[#09090c] p-6 sm:p-9 flex flex-col justify-between shadow-[0_30px_90px_rgba(0,0,0,0.92)]"
         >
           <div className="flex items-center justify-between font-mono-tech text-[10px] sm:text-[11px] tracking-[0.2em] uppercase">
             <span style={{ color: project.accent }}>PROJECT SPECIFICATION</span>
@@ -392,13 +438,13 @@ function DeckCard({ project, index, total, progress }) {
           </div>
 
           <div className="pt-3.5 border-t border-white/15 flex items-center justify-between font-mono-tech text-[10px] tracking-[0.16em] text-white/60 uppercase">
-            <span className="truncate max-w-[190px]">{project.domain}</span>
+            <span className="truncate max-w-[180px]">{project.domain}</span>
             <span className="inline-flex items-center gap-1.5 text-white font-semibold">
-              <Eye size={13} style={{ color: project.accent }} /> TAP TO SEE PREVIEW
+              <Eye size={13} style={{ color: project.accent }} /> TAP / SWIPE BACK
             </span>
           </div>
-        </div>
-      </motion.div>
+        </motion.div>
+      </div>
     </motion.div>
   );
 }
@@ -413,11 +459,9 @@ function LiquidFillLine({ text, index, total, progress }) {
 
   return (
     <div className="relative block overflow-visible">
-      {/* Base Ghost Layer */}
       <span className="block font-brutal font-extrabold text-[clamp(1.3rem,4.5vw,3.35rem)] uppercase leading-[1.15] text-white/15 select-none">
         {text}
       </span>
-      {/* Liquid Fill Layer */}
       <motion.span
         style={{
           backgroundImage: "linear-gradient(90deg, #ccff00 0%, #ffffff 35%, #ffffff 100%)",
@@ -557,7 +601,7 @@ function InteractiveCliTerminal() {
   );
 }
 
-// INTERACTIVE KINETIC LEDGER (REPLACES PLAIN COLORED CARDS)
+// INTERACTIVE KINETIC LEDGER
 function KineticLedgerSection() {
   const [openIndex, setOpenIndex] = useState(0);
 
@@ -681,7 +725,6 @@ export default function App() {
   const aboutRef = useRef(null);
   const footerRef = useRef(null);
 
-  // 1. 5-COLUMN ARCHITECTURAL PRELOADER
   useEffect(() => {
     document.body.style.overflow = "hidden";
     let current = 0;
@@ -705,7 +748,6 @@ export default function App() {
     };
   }, []);
 
-  // 2. HERO SCROLL CHOREOGRAPHY
   const { scrollYProgress: heroScroll } = useScroll({
     target: heroRef,
     offset: ["start start", "end start"],
@@ -716,7 +758,6 @@ export default function App() {
   const heroRightX = useTransform(smoothHero, [0, 1], ["0%", "18%"]);
   const heroOpacity = useTransform(smoothHero, [0, 0.85], [1, 0]);
 
-  // 3. 3D CARD DECK SCROLL
   const { scrollYProgress: deckScroll } = useScroll({
     target: deckRef,
     offset: ["start start", "end end"],
@@ -727,14 +768,12 @@ export default function App() {
     mass: 0.25,
   });
 
-  // 4. ABOUT LIQUID FILL PROGRESS (REACHES 100% BEFORE LEAVING VIEWPORT)
   const { scrollYProgress: aboutScroll } = useScroll({
     target: aboutRef,
     offset: ["start 85%", "center 40%"],
   });
   const smoothAbout = useSpring(aboutScroll, { stiffness: 140, damping: 24 });
 
-  // 5. FOOTER 3-LAYER SCULPTURE PARALLAX
   const { scrollYProgress: footerScroll } = useScroll({
     target: footerRef,
     offset: ["start end", "end end"],
@@ -790,7 +829,6 @@ export default function App() {
               />
             ))}
 
-            {/* Centered Kinetic Emblem Over Columns */}
             <motion.div
               exit={{ scale: 0.85, opacity: 0 }}
               transition={{ duration: 0.3 }}
@@ -834,7 +872,7 @@ export default function App() {
         </nav>
       </header>
 
-      {/* 1. AVANT-GARDE SWISS-BRUTALIST POSTER HERO WITH INTERACTIVE SPOTLIGHT REVEAL */}
+      {/* 1. HERO STAGE */}
       <section
         ref={heroRef}
         id="home"
@@ -842,7 +880,6 @@ export default function App() {
         onTouchMove={handleHeroPointer}
         className="relative w-full h-[100svh] overflow-hidden brutal-grid flex flex-col justify-between pt-20 pb-0"
       >
-        {/* Interactive Radial Acid-Lime Reveal Glow */}
         <div
           style={{
             background: `radial-gradient(circle 260px at ${spot.x}% ${spot.y}%, rgba(204, 255, 0, 0.16), transparent 75%)`,
@@ -850,13 +887,11 @@ export default function App() {
           className="pointer-events-none absolute inset-0 transition-opacity duration-300"
         />
 
-        {/* Top Architectural Metadata Bar */}
         <div className="relative z-10 px-4 sm:px-10 flex items-center justify-between font-mono-tech text-[10px] sm:text-[11px] tracking-[0.18em] text-white/55 uppercase">
           <span>[00] ACHMAD FAQIHUDDIN, S.T.</span>
           <span className="text-[#ccff00]">JKT // 2026</span>
         </div>
 
-        {/* Asymmetric Kinetic Poster Typography */}
         <motion.div
           style={{ opacity: heroOpacity, skewY: heroSkew }}
           className="relative z-10 my-auto px-4 sm:px-10 max-w-6xl w-full mx-auto will-change-transform"
@@ -909,22 +944,21 @@ export default function App() {
           </div>
         </motion.div>
 
-        {/* High-Contrast Brutalist Hazard Ribbon */}
         <div className="relative z-10 bg-[#ccff00] text-[#050505] py-2.5 overflow-hidden select-none border-t border-black">
           <div className="animate-tape font-mono-tech text-[11px] font-bold tracking-[0.2em] uppercase">
             <span className="mx-4">
               SPPG DAPUR MBG • NEOXS CREATIVE • LUMEA DEPO • FASHIONABLE • NOCTIS
-              PERFUME • TAP ANY 3D CARD TO FLIP •
+              PERFUME • TAP OR SWIPE CARD TO FLIP •
             </span>
             <span className="mx-4">
               SPPG DAPUR MBG • NEOXS CREATIVE • LUMEA DEPO • FASHIONABLE • NOCTIS
-              PERFUME • TAP ANY 3D CARD TO FLIP •
+              PERFUME • TAP OR SWIPE CARD TO FLIP •
             </span>
           </div>
         </div>
       </section>
 
-      {/* 2. PINNED 3D INTERACTIVE CARD DECK (SCREENSHOT FRONT + 3D FLIP BACK) */}
+      {/* 2. PINNED 3D INTERACTIVE CARD DECK */}
       <section ref={deckRef} id="work" className="relative w-full h-[430svh] bg-[#050505]">
         <div className="sticky top-0 w-full h-[100svh] overflow-hidden brutal-grid flex flex-col justify-between py-20">
           <div className="max-w-5xl w-full mx-auto px-4 sm:px-8 flex items-end justify-between">
@@ -937,11 +971,11 @@ export default function App() {
               </h2>
             </div>
             <span className="font-mono-tech text-[10px] sm:text-xs text-white/60 uppercase">
-              TAP CARD TO FLIP 3D
+              TAP / SWIPE CARD
             </span>
           </div>
 
-          <div className="relative flex-1 w-full max-w-5xl mx-auto perspective-stage my-2">
+          <div className="relative flex-1 w-full max-w-5xl mx-auto my-2">
             {PROJECTS.map((project, idx) => (
               <DeckCard
                 key={project.id}
@@ -954,7 +988,7 @@ export default function App() {
           </div>
 
           <div className="text-center font-mono-tech text-[10px] tracking-[0.2em] text-white/50 uppercase">
-            SCROLL TO CYCLE • TAP CARD TO VIEW SPECS &amp; DEMO LINK
+            SCROLL TO CYCLE • TAP OR SWIPE CARD TO ROTATE 3D
           </div>
         </div>
       </section>
@@ -970,7 +1004,6 @@ export default function App() {
             (02) ABOUT &amp; ENGINEERING DISCIPLINE
           </span>
 
-          {/* TRUE LIQUID INK FILL LINES (REACHES 100% FILL CLEANLY) */}
           <div className="space-y-1">
             {ABOUT_LINES.map((line, idx) => (
               <LiquidFillLine
@@ -983,10 +1016,8 @@ export default function App() {
             ))}
           </div>
 
-          {/* INTERACTIVE CLI TERMINAL */}
           <InteractiveCliTerminal />
 
-          {/* INTERACTIVE KINETIC LEDGER (REPLACES PLAIN COLORED CARDS) */}
           <KineticLedgerSection />
         </div>
       </section>
@@ -1081,7 +1112,6 @@ export default function App() {
         {/* MONUMENTAL 3-LAYER KINETIC "FAQIH" TYPOGRAPHIC SCULPTURE */}
         <div className="max-w-5xl mx-auto pt-10 border-t border-white/15 overflow-hidden select-none">
           <div className="relative py-2 flex flex-col items-center justify-center">
-            {/* Layer 1: Lime Wireframe Stroke (Shifts Left) */}
             <motion.div
               style={{ x: layer1X }}
               aria-hidden="true"
@@ -1090,7 +1120,6 @@ export default function App() {
               FAQIH
             </motion.div>
 
-            {/* Layer 2: Solid Stark White Core (Overlapping Center) */}
             <motion.div
               style={{ y: layer3Y }}
               className="-mt-[0.58em] font-brutal font-extrabold text-[clamp(4.8rem,23vw,18rem)] leading-[0.82] uppercase text-white will-change-transform"
@@ -1098,7 +1127,6 @@ export default function App() {
               FAQIH<span className="text-[#ccff00]">.</span>
             </motion.div>
 
-            {/* Layer 3: White Outline Echo (Shifts Right) */}
             <motion.div
               style={{ x: layer2X }}
               aria-hidden="true"
