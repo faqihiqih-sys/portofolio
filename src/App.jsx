@@ -6,128 +6,288 @@ import {
   useTransform,
   useSpring,
 } from "framer-motion";
-import { ArrowUpRight, RotateCw, Sparkles, Check } from "lucide-react";
+import {
+  ArrowUpRight,
+  RotateCw,
+  Check,
+  Terminal,
+  Layers,
+  Cpu,
+  Award,
+  Briefcase,
+  GraduationCap,
+} from "lucide-react";
 
 const PROJECTS = [
   {
     id: "01",
     code: "SYS // MBG-01",
     title: "SPPG DAPUR MBG",
-    category: "OPERATIONAL SYSTEM",
+    category: "OPERATIONAL SYSTEM & ANALYTICS",
     year: "2026",
-    stack: ["PHP", "MySQL", "Chart Analytics", "PDF/Excel Export"],
+    url: "https://dapurbabali-demo.42web.io",
+    stack: ["PHP", "MySQL", "Data Charts", "Excel & PDF Export"],
     summary:
-      "Sistem kendali operasional dapur skala besar dengan dashboard monitoring harian, manajemen relawan, dan ekspor laporan otomatis.",
+      "Sistem informasi manajemen operasional dapur skala besar dengan dasbor monitoring distribusi harian, manajemen data pekerja, serta ekspor laporan terformat otomatis.",
     accent: "#2dd4bf",
-    glow: "rgba(45, 212, 191, 0.28)",
-    bg: "linear-gradient(145deg, #0f2927 0%, #091313 55%, #060909 100%)",
+    glow: "rgba(45, 212, 191, 0.26)",
+    bg: "linear-gradient(155deg, #0d2624 0%, #091313 55%, #050808 100%)",
+    visualType: "bars",
   },
   {
     id: "02",
     code: "STD // NXS-02",
     title: "NEOXS CREATIVE",
-    category: "DIGITAL STUDIO & BRAND",
+    category: "WEB & VISUAL BRAND STUDIO",
     year: "2026",
-    stack: ["React", "Tailwind CSS", "Brand System", "UI/UX"],
+    url: "https://neoxscreative.netlify.app/",
+    stack: ["HTML5/CSS3", "JavaScript", "UI/UX Design", "Brand Identity"],
     summary:
-      "Platform identitas studio kreatif independen untuk layanan pengembangan web full-stack, desain antarmuka, dan sistem visual.",
+      "Identitas digital dan etalase layanan kreatif untuk pengembangan website UMKM, desain antarmuka modern, poster, dan sistem branding visual.",
     accent: "#f472b6",
-    glow: "rgba(244, 114, 182, 0.28)",
-    bg: "linear-gradient(145deg, #2b1122 0%, #140910 55%, #090608 100%)",
+    glow: "rgba(244, 114, 182, 0.26)",
+    bg: "linear-gradient(155deg, #281020 0%, #130810 55%, #070507 100%)",
+    visualType: "orbit",
   },
   {
     id: "03",
-    code: "LOG // LUM-03",
-    title: "LUMEA DEPOT",
-    category: "CONTAINER LOGISTICS",
-    year: "2025",
-    stack: ["Vite", "GSAP Motion", "Lenis Scroll", "UI Architecture"],
+    code: "ARC // FQH-03",
+    title: "FQH STUDIO 3D",
+    category: "3D STREETWEAR E-COMMERCE",
+    year: "2026",
+    url: "https://fastwork.id/user/fqh.qih",
+    stack: ["Three.js", "Vite", "3D Clothing Rack", "Custom Preloader"],
     summary:
-      "Situs korporat logistik depo kontainer maritim dengan koreografi scroll sinematik dan visualisasi alur penyimpanan.",
-    accent: "#fbbf24",
-    glow: "rgba(251, 191, 36, 0.26)",
-    bg: "linear-gradient(145deg, #2a1d09 0%, #140f07 55%, #090705 100%)",
+      "Template e-commerce streetwear modern dengan rak pakaian 3D interaktif berbasis Three.js, partikel kustom, dan tipografi monokrom kontras tinggi.",
+    accent: "#60a5fa",
+    glow: "rgba(96, 165, 250, 0.26)",
+    bg: "linear-gradient(155deg, #0f213d 0%, #08111f 55%, #05080e 100%)",
+    visualType: "wireframe",
   },
   {
     id: "04",
     code: "LUX // NCT-04",
     title: "NOCTIS PERFUME",
-    category: "INTERACTIVE FRAGRANCE",
+    category: "INTERACTIVE LUXURY SHOWCASE",
     year: "2026",
-    stack: ["Interactive Web", "Motion Choreography", "Dark Luxury UI"],
+    url: "#contact",
+    stack: ["Scroll Choreography", "Vite", "Editorial UI", "Micro-Motion"],
     summary:
-      "Pengalaman etalase parfum mewah interaktif dengan transisi berlapis dan tipografi editorial berkarakter.",
-    accent: "#a78bfa",
-    glow: "rgba(167, 139, 250, 0.28)",
-    bg: "linear-gradient(145deg, #1f143d 0%, #100b1f 55%, #07060d 100%)",
+      "Eksplorasi katalog parfum mewah berbasis web interaktif dengan koreografi transisi berlapis, tipografi besar, dan atmosfer gelap.",
+    accent: "#c084fc",
+    glow: "rgba(192, 132, 252, 0.26)",
+    bg: "linear-gradient(155deg, #20123b 0%, #10091e 55%, #06050b 100%)",
+    visualType: "monolith",
   },
   {
     id: "05",
-    code: "ARC // FQH-05",
-    title: "FQH STUDIO 3D",
-    category: "3D APPAREL SHOWCASE",
-    year: "2026",
-    stack: ["Three.js", "Vite", "3D Clothing Rack", "Streetwear"],
+    code: "LOG // LUM-05",
+    title: "LUMEA DEPOT",
+    category: "MARITIME CONTAINER LOGISTICS",
+    year: "2025",
+    url: "#contact",
+    stack: ["Vite", "Parallax Layers", "UI Architecture", "Responsive"],
     summary:
-      "Etalase digital UMKM streetwear dengan rak pakaian 3D interaktif, partikel kustom, dan estetika monokrom kontras tinggi.",
-    accent: "#60a5fa",
-    glow: "rgba(96, 165, 250, 0.28)",
-    bg: "linear-gradient(145deg, #10233f 0%, #091220 55%, #060910 100%)",
+      "Platform korporat logistik depo kontainer maritim dengan struktur tata letak presisi dan visualisasi alur operasional.",
+    accent: "#fbbf24",
+    glow: "rgba(251, 191, 36, 0.24)",
+    bg: "linear-gradient(155deg, #271b09 0%, #130e06 55%, #070604 100%)",
+    visualType: "grid",
   },
 ];
 
 const MANIFESTO_WORDS = [
-  "MERANCANG",
-  "SISTEM",
-  "WEB",
-  "PRESISI",
-  "DENGAN",
-  "EKSPLORASI",
-  "TIPOGRAFI",
+  "MENGGABUNGKAN",
+  "REKAYASA",
+  "PERANGKAT",
+  "LUNAK",
   "DAN",
-  "INTERAKSI",
+  "ESTETIKA",
+  "TIPOGRAFI",
+  "UNTUK",
+  "PRODUK",
+  "DIGITAL",
   "BERKARAKTER.",
 ];
 
-const CREDENTIALS = [
+const SKILL_TABS = [
   {
-    tag: "2025 // DEGREE",
-    title: "S.T. Teknik Informatika",
-    place: "Universitas Muhammadiyah Prof. DR. HAMKA",
-    detail: "Rekayasa Perangkat Lunak, Sistem Informasi & UI/UX",
-    span: "md:col-span-7",
+    id: "web",
+    label: "WEB & BACKEND",
+    icon: Terminal,
+    items: [
+      { name: "Frontend Core", detail: "HTML5, CSS3, JavaScript (ES6+), React, TypeScript" },
+      { name: "Backend & API", detail: "PHP, Express.js, REST API, .NET (Exploring)" },
+      { name: "Database & Cloud", detail: "MySQL, SQL, Supabase, XAMPP" },
+      { name: "3D & Motion", detail: "Three.js, Framer Motion, Tailwind CSS" },
+    ],
   },
   {
-    tag: "2024 // CERTIFIED",
-    title: "MOS Excel® Specialist",
-    place: "Microsoft / Certiport",
-    detail: "Sertifikasi Internasional Analisis Data & Spreadsheet",
-    span: "md:col-span-5",
+    id: "design",
+    label: "UI/UX & BRAND",
+    icon: Layers,
+    items: [
+      { name: "Interface & Web", detail: "Figma, Responsive Design Systems, Editorial Layout" },
+      { name: "Graphic & Apparel", detail: "Adobe Photoshop, Canva, Streetwear Graphics" },
+      { name: "Brand Identity", detail: "Monogram, Logo Direction, Visual Guidelines" },
+      { name: "AI Creative Flow", detail: "Generative Mockups & Visual Concepting" },
+    ],
   },
   {
-    tag: "2022–2025 // RECORD",
-    title: "Staf Administrasi & Tata Usaha",
-    place: "MTs Imadun Najah",
-    detail: "Pengelolaan Data Institusi & Operasional",
-    span: "md:col-span-5",
+    id: "ops",
+    label: "OFFICE & SYSTEM",
+    icon: Cpu,
+    items: [
+      { name: "Microsoft Excel", detail: "MOS Certified (2016) — Pivot, Formula & Reporting" },
+      { name: "Productivity Suite", detail: "Word, PowerPoint, Google Sheets & Docs" },
+      { name: "Dev Workflow", detail: "Git, GitHub, VS Code, Netlify, Vercel" },
+      { name: "Administration", detail: "Operational Data Management & Documentation" },
+    ],
+  },
+];
+
+const TIMELINE_RECORDS = [
+  {
+    type: "EDUCATION",
+    period: "2025",
+    title: "Sarjana Teknik (S.T.) — Teknik Informatika",
+    org: "Universitas Muhammadiyah Prof. DR. HAMKA (UHAMKA)",
+    desc: "Fokus pada rekayasa web full-stack, perancangan sistem informasi, basis data, dan antarmuka pengguna.",
+    icon: GraduationCap,
   },
   {
-    tag: "2022 // MBKM",
-    title: "IT Call Center & Layanan Informasi",
-    place: "BPTI UHAMKA",
-    detail: "Magang Kampus Merdeka — Predikat Sangat Memuaskan",
-    span: "md:col-span-7",
+    type: "CERTIFICATION",
+    period: "2024",
+    title: "Microsoft Office Specialist (MOS) — Excel® 2016",
+    org: "Microsoft / Certiport",
+    desc: "Sertifikasi resmi internasional untuk analisis data kompleks, formula tingkat lanjut, dan pelaporan.",
+    icon: Award,
+  },
+  {
+    type: "CERTIFICATION",
+    period: "2024",
+    title: "ITP TOEFL® Prediction — Skor 630",
+    org: "Centre of Language Improvement",
+    desc: "Listening: 63 • Structure & Written Expression: 60 • Reading Comprehension: 66.",
+    icon: Award,
+  },
+  {
+    type: "EXPERIENCE",
+    period: "JUN – JUL 2026",
+    title: "Administrasi SPPG Kayu Putih",
+    org: "Dapur MBG Kayu Putih • Jakarta Timur",
+    desc: "Mengelola administrasi operasional harian, pendataan tenaga kerja, serta koordinasi rekrutmen unit.",
+    icon: Briefcase,
+  },
+  {
+    type: "EXPERIENCE",
+    period: "2022 – 2025",
+    title: "Staf Tata Usaha & Administrasi",
+    org: "MTs Imadun Najah",
+    desc: "Pengelolaan arsip administrasi sekolah, pelaporan data institusi, dan operasional perkantoran.",
+    icon: Briefcase,
+  },
+  {
+    type: "INTERNSHIP",
+    period: "OKT 2021 – FEB 2022",
+    title: "MBKM IT Support & Layanan Informasi",
+    org: "BPTI UHAMKA",
+    desc: "Magang Kampus Merdeka di Badan Pengembangan Teknologi Informasi UHAMKA dengan predikat Sangat Memuaskan.",
+    icon: Briefcase,
   },
 ];
 
 const SOCIALS = [
   { label: "WHATSAPP", value: "+62 859-3041-1943", href: "https://wa.me/6285930411943" },
+  { label: "TELEPON", value: "0896-0912-9926", href: "tel:+6289609129926" },
   { label: "EMAIL", value: "faqihiqih@gmail.com", href: "mailto:faqihiqih@gmail.com" },
   { label: "GITHUB", value: "@faqihiqih-sys", href: "https://github.com/faqihiqih-sys" },
   { label: "LINKEDIN", value: "achmad-faqihuddin", href: "https://www.linkedin.com/in/achmad-faqihuddin-117336386/" },
   { label: "FASTWORK", value: "FQH Studio", href: "https://fastwork.id/user/fqh.qih" },
   { label: "INSTAGRAM", value: "@neoxs_creative", href: "https://www.instagram.com/neoxs_creative/" },
 ];
+
+function CardVisualArtwork({ type, accent }) {
+  if (type === "bars") {
+    return (
+      <div className="w-full h-24 rounded-xl bg-black/35 border border-white/10 p-3 flex items-end gap-2 overflow-hidden">
+        {[38, 65, 52, 88, 74, 96, 68, 84].map((h, i) => (
+          <div
+            key={i}
+            style={{
+              height: `${h}%`,
+              backgroundColor: i % 2 === 0 ? accent : "rgba(255,255,255,0.22)",
+            }}
+            className="flex-1 rounded-t-sm"
+          />
+        ))}
+      </div>
+    );
+  }
+  if (type === "orbit") {
+    return (
+      <div className="w-full h-24 rounded-xl bg-black/35 border border-white/10 relative flex items-center justify-center overflow-hidden">
+        <div
+          style={{ borderColor: accent }}
+          className="w-28 h-28 rounded-full border border-dashed opacity-45 animate-spin"
+        />
+        <div
+          style={{ backgroundColor: accent }}
+          className="absolute w-3 h-3 rounded-full shadow-lg"
+        />
+        <span className="absolute font-mono-tech text-[9px] tracking-[0.26em] text-white/70 uppercase">
+          STUDIO // IDENTITY
+        </span>
+      </div>
+    );
+  }
+  if (type === "wireframe") {
+    return (
+      <div className="w-full h-24 rounded-xl bg-black/35 border border-white/10 p-3 flex items-center justify-between overflow-hidden">
+        <div className="space-y-1.5">
+          <div className="w-20 h-2 rounded bg-white/25" />
+          <div style={{ backgroundColor: accent }} className="w-12 h-2 rounded opacity-80" />
+          <div className="w-16 h-2 rounded bg-white/15" />
+        </div>
+        <div
+          style={{ borderColor: accent }}
+          className="w-16 h-16 rounded-xl border rotate-12 flex items-center justify-center font-mono-tech text-[10px] text-white/80"
+        >
+          3D // OBJ
+        </div>
+      </div>
+    );
+  }
+  if (type === "monolith") {
+    return (
+      <div className="w-full h-24 rounded-xl bg-black/35 border border-white/10 flex items-center justify-center gap-3 overflow-hidden">
+        {[1, 2, 3, 4].map((n) => (
+          <div
+            key={n}
+            style={{
+              borderColor: n === 2 ? accent : "rgba(255,255,255,0.16)",
+              height: n === 2 ? "68px" : "48px",
+            }}
+            className="w-8 rounded-md border bg-white/[0.03]"
+          />
+        ))}
+      </div>
+    );
+  }
+  return (
+    <div className="w-full h-24 rounded-xl bg-black/35 border border-white/10 p-3 grid grid-cols-4 gap-1.5 overflow-hidden">
+      {Array.from({ length: 8 }).map((_, i) => (
+        <div
+          key={i}
+          style={{
+            backgroundColor: i === 2 || i === 5 ? accent : "rgba(255,255,255,0.08)",
+          }}
+          className="rounded-sm opacity-75"
+        />
+      ))}
+    </div>
+  );
+}
 
 function DeckCard({ project, index, total, progress }) {
   const [flipped, setFlipped] = useState(false);
@@ -136,30 +296,29 @@ function DeckCard({ project, index, total, progress }) {
   const start = index * step;
   const end = start + step;
 
-  // Kartu muncul dari tumpukan bawah, tegak di tengah, lalu terlempar miring 3D ke atas
   const y = useTransform(
     progress,
     [Math.max(0, start - step), start, end, Math.min(1, end + step)],
-    [260, index * 10, -340, -520]
+    [280, index * 8, -360, -540]
   );
   const scale = useTransform(
     progress,
     [Math.max(0, start - step), start, end],
-    [0.86, 1 - index * 0.015, 0.88]
+    [0.88, 1 - index * 0.012, 0.88]
   );
   const rotateZ = useTransform(
     progress,
     [Math.max(0, start - step), start, end],
-    [index % 2 === 0 ? 5 : -5, 0, index % 2 === 0 ? -11 : 11]
+    [index % 2 === 0 ? 4.5 : -4.5, 0, index % 2 === 0 ? -10 : 10]
   );
   const rotateX = useTransform(
     progress,
     [Math.max(0, start - step), start, end],
-    [16, 0, -18]
+    [15, 0, -16]
   );
   const opacity = useTransform(
     progress,
-    [Math.max(0, start - step * 1.1), start, end - step * 0.15, end],
+    [Math.max(0, start - step * 1.15), start, end - step * 0.12, end],
     [index === 0 ? 1 : 0, 1, 1, index === total - 1 ? 1 : 0]
   );
 
@@ -179,42 +338,45 @@ function DeckCard({ project, index, total, progress }) {
       <motion.div
         animate={{ rotateY: flipped ? 180 : 0 }}
         transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-        style={{ boxShadow: `0 25px 70px -15px ${project.glow}` }}
-        className="relative w-full max-w-2xl h-[430px] sm:h-[460px] rounded-3xl preserve-3d"
+        style={{ boxShadow: `0 28px 80px -18px ${project.glow}` }}
+        className="relative w-full max-w-xl h-[455px] sm:h-[485px] rounded-3xl preserve-3d"
       >
-        {/* SISI DEPAN KARTU */}
+        {/* FRONT FACE */}
         <div
           style={{ background: project.bg }}
-          className="absolute inset-0 backface-hidden rounded-3xl border border-white/20 p-6 sm:p-10 flex flex-col justify-between overflow-hidden"
+          className="absolute inset-0 backface-hidden rounded-3xl card-glass-border p-6 sm:p-9 flex flex-col justify-between overflow-hidden"
         >
-          {/* ORNAMEN LINGKARAN CAHAYA */}
           <div
             style={{ background: project.accent }}
-            className="pointer-events-none absolute -top-24 -right-24 w-64 h-64 rounded-full blur-3xl opacity-20"
+            className="pointer-events-none absolute -top-24 -right-24 w-60 h-60 rounded-full blur-3xl opacity-20"
           />
 
-          <div className="flex items-center justify-between font-mono-tech text-[11px] tracking-[0.2em] uppercase">
+          <div className="flex items-center justify-between font-mono-tech text-[10px] sm:text-[11px] tracking-[0.2em] uppercase">
             <span style={{ color: project.accent }}>{project.code}</span>
             <span className="px-3 py-1 rounded-full bg-white/5 border border-white/15 text-white/80">
               {project.year}
             </span>
           </div>
 
-          <div className="my-auto py-4">
+          <div className="my-3">
+            <CardVisualArtwork type={project.visualType} accent={project.accent} />
+          </div>
+
+          <div>
             <span
-              className="font-mono-tech text-[11px] tracking-[0.22em] uppercase block mb-2"
+              className="font-mono-tech text-[10px] sm:text-[11px] tracking-[0.2em] uppercase block mb-1.5"
               style={{ color: project.accent }}
             >
               {project.category}
             </span>
-            <h3 className="font-brutal font-extrabold text-3xl sm:text-5xl uppercase text-white leading-[0.96] mb-4">
+            <h3 className="font-brutal font-extrabold text-2xl sm:text-4xl uppercase text-white leading-[0.98] mb-3">
               {project.title}
             </h3>
             <div className="flex flex-wrap gap-1.5">
               {project.stack.map((tech) => (
                 <span
                   key={tech}
-                  className="px-2.5 py-1 rounded-md bg-black/40 border border-white/10 font-mono-tech text-[10px] text-white/75"
+                  className="px-2.5 py-1 rounded-md bg-black/45 border border-white/10 font-mono-tech text-[10px] text-white/80"
                 >
                   {tech}
                 </span>
@@ -222,48 +384,51 @@ function DeckCard({ project, index, total, progress }) {
             </div>
           </div>
 
-          <div className="pt-4 border-t border-white/15 flex items-center justify-between font-mono-tech text-[10px] sm:text-[11px] tracking-[0.16em] text-white/65 uppercase">
-            <span>CARD {project.id} / 05</span>
-            <span className="inline-flex items-center gap-1.5 text-white">
-              <RotateCw size={13} style={{ color: project.accent }} /> TAP TO FLIP
+          <div className="pt-3.5 border-t border-white/15 flex items-center justify-between font-mono-tech text-[10px] tracking-[0.16em] text-white/65 uppercase">
+            <span>ARCHIVE {project.id} / 05</span>
+            <span className="inline-flex items-center gap-1.5 text-white font-semibold">
+              <RotateCw size={12} style={{ color: project.accent }} /> TAP TO FLIP
             </span>
           </div>
         </div>
 
-        {/* SISI BELAKANG KARTU (3D FLIP) */}
+        {/* BACK FACE */}
         <div
           style={{
             background: project.bg,
             transform: "rotateY(180deg)",
           }}
-          className="absolute inset-0 backface-hidden rounded-3xl border border-white/25 p-6 sm:p-10 flex flex-col justify-between"
+          className="absolute inset-0 backface-hidden rounded-3xl card-glass-border p-6 sm:p-9 flex flex-col justify-between"
         >
-          <div className="flex items-center justify-between font-mono-tech text-[11px] tracking-[0.2em] uppercase">
-            <span style={{ color: project.accent }}>ARCHITECTURE SPEC</span>
+          <div className="flex items-center justify-between font-mono-tech text-[10px] sm:text-[11px] tracking-[0.2em] uppercase">
+            <span style={{ color: project.accent }}>SYSTEM OVERVIEW</span>
             <span className="text-white/60">#{project.id}</span>
           </div>
 
           <div className="my-auto">
-            <h4 className="font-brutal font-bold text-2xl sm:text-3xl text-white uppercase mb-4">
+            <h4 className="font-brutal font-bold text-2xl sm:text-3xl text-white uppercase mb-3">
               {project.title}
             </h4>
             <p className="text-sm sm:text-base text-white/85 leading-relaxed mb-6">
               {project.summary}
             </p>
             <a
-              href="#contact"
+              href={project.url}
+              target={project.url.startsWith("http") ? "_blank" : undefined}
+              rel={project.url.startsWith("http") ? "noopener noreferrer" : undefined}
               onClick={(e) => e.stopPropagation()}
               style={{ backgroundColor: project.accent }}
-              className="inline-flex items-center gap-2 px-5 py-3 rounded-xl text-[#060608] font-mono-tech text-xs font-bold tracking-[0.14em] uppercase"
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-xl text-[#050507] font-mono-tech text-xs font-bold tracking-[0.14em] uppercase"
             >
-              INQUIRE PROJECT <ArrowUpRight size={15} />
+              {project.url.startsWith("http") ? "LAUNCH LIVE DEMO" : "REQUEST ACCESS"}{" "}
+              <ArrowUpRight size={15} />
             </a>
           </div>
 
-          <div className="pt-4 border-t border-white/15 flex items-center justify-between font-mono-tech text-[10px] tracking-[0.16em] text-white/60 uppercase">
-            <span>FQH STUDIO ARCHIVE</span>
+          <div className="pt-3.5 border-t border-white/15 flex items-center justify-between font-mono-tech text-[10px] tracking-[0.16em] text-white/60 uppercase">
+            <span>NEOXS // FQH STUDIO</span>
             <span className="inline-flex items-center gap-1.5 text-white">
-              <RotateCw size={13} /> TAP TO RETURN
+              <RotateCw size={12} /> TAP TO RETURN
             </span>
           </div>
         </div>
@@ -275,12 +440,12 @@ function DeckCard({ project, index, total, progress }) {
 function ScrubWord({ word, index, total, progress }) {
   const start = index / total;
   const end = Math.min(1, start + 1 / total + 0.08);
-  const opacity = useTransform(progress, [start, end], [0.18, 1]);
-  const scale = useTransform(progress, [start, end], [0.96, 1]);
+  const opacity = useTransform(progress, [start, end], [0.16, 1]);
+  const y = useTransform(progress, [start, end], [8, 0]);
 
   return (
     <motion.span
-      style={{ opacity, scale }}
+      style={{ opacity, y }}
       className="inline-block mr-[0.26em] will-change-transform"
     >
       {word}
@@ -291,6 +456,7 @@ function ScrubWord({ word, index, total, progress }) {
 export default function App() {
   const [count, setCount] = useState(0);
   const [loaded, setLoaded] = useState(false);
+  const [activeSkillTab, setActiveSkillTab] = useState("web");
   const [formData, setFormData] = useState({ name: "", email: "", message: "" });
   const [sent, setSent] = useState(false);
 
@@ -298,56 +464,61 @@ export default function App() {
   const deckRef = useRef(null);
   const manifestoRef = useRef(null);
 
-  // 1. BRUTALIST COUNTER PRELOADER (000 -> 100%)
+  // 1. PRELOADER COUNTER (000% -> 100%)
   useEffect(() => {
     document.body.style.overflow = "hidden";
-    let n = 0;
-    const interval = setInterval(() => {
-      n += Math.floor(Math.random() * 16) + 8;
-      if (n >= 100) {
+    let current = 0;
+    const timer = setInterval(() => {
+      current += Math.floor(Math.random() * 16) + 9;
+      if (current >= 100) {
         setCount(100);
-        clearInterval(interval);
+        clearInterval(timer);
         setTimeout(() => {
           setLoaded(true);
           document.body.style.overflow = "";
-        }, 300);
+        }, 280);
       } else {
-        setCount(n);
+        setCount(current);
       }
-    }, 45);
+    }, 40);
+
     return () => {
-      clearInterval(interval);
+      clearInterval(timer);
       document.body.style.overflow = "";
     };
   }, []);
 
-  // 2. HERO HORIZON SPLIT SCROLL
+  // 2. HERO SCROLL CHOREOGRAPHY
   const { scrollYProgress: heroScroll } = useScroll({
     target: heroRef,
     offset: ["start start", "end start"],
   });
   const smoothHero = useSpring(heroScroll, { stiffness: 160, damping: 26 });
-  const topLineX = useTransform(smoothHero, [0, 1], ["0%", "-24%"]);
-  const bottomLineX = useTransform(smoothHero, [0, 1], ["0%", "24%"]);
+  const topWordX = useTransform(smoothHero, [0, 1], ["0%", "-20%"]);
+  const bottomWordX = useTransform(smoothHero, [0, 1], ["0%", "20%"]);
+  const tickerLeft = useTransform(smoothHero, [0, 1], ["0%", "-25%"]);
+  const tickerRight = useTransform(smoothHero, [0, 1], ["-25%", "0%"]);
   const heroFade = useTransform(smoothHero, [0, 0.85], [1, 0]);
-  const heroScale = useTransform(smoothHero, [0, 1], [1, 1.15]);
 
-  // 3. 3D STICKY CARD DECK SCROLL
+  // 3. 3D CARD DECK SCROLL
   const { scrollYProgress: deckScroll } = useScroll({
     target: deckRef,
     offset: ["start start", "end end"],
   });
   const smoothDeck = useSpring(deckScroll, {
-    stiffness: 150,
+    stiffness: 155,
     damping: 26,
     mass: 0.25,
   });
 
-  // 4. MANIFESTO SCRUB
+  // 4. MANIFESTO WORD SCRUB
   const { scrollYProgress: manifestoScroll } = useScroll({
     target: manifestoRef,
-    offset: ["start 78%", "end 38%"],
+    offset: ["start 80%", "end 40%"],
   });
+
+  const activeSkillGroup =
+    SKILL_TABS.find((t) => t.id === activeSkillTab) || SKILL_TABS[0];
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -362,32 +533,32 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#060608] text-white selection:bg-teal-300 selection:text-[#060608]">
-      {/* SPLIT SHUTTER PRELOADER */}
+    <div className="min-h-screen bg-[#050507] text-white selection:bg-teal-300 selection:text-[#050507]">
+      {/* SPLIT-SHUTTER PRELOADER */}
       <AnimatePresence>
         {!loaded && (
           <motion.div
             key="loader"
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.4 }}
+            transition={{ duration: 0.35 }}
             className="fixed inset-0 z-[100] flex flex-col justify-between"
           >
             <motion.div
               exit={{ y: "-100%" }}
-              transition={{ duration: 0.72, ease: [0.76, 0, 0.24, 1] }}
-              className="w-full h-1/2 bg-[#040406] border-b border-white/15 px-5 pt-6 flex justify-between items-start"
+              transition={{ duration: 0.7, ease: [0.76, 0, 0.24, 1] }}
+              className="w-full h-1/2 bg-[#030305] border-b border-white/15 px-5 pt-6 flex justify-between items-start"
             >
               <span className="font-mono-tech text-[10px] tracking-[0.22em] text-white/50 uppercase">
-                FQH // ARCHIVE INIT
+                ACHMAD FAQIHUDDIN // 2026
               </span>
               <span className="font-mono-tech text-[10px] tracking-[0.22em] text-teal-300">
-                JKT — 2026
+                STUDIO INDEX
               </span>
             </motion.div>
             <motion.div
               exit={{ y: "100%" }}
-              transition={{ duration: 0.72, ease: [0.76, 0, 0.24, 1] }}
-              className="w-full h-1/2 bg-[#040406] px-5 pb-8 flex justify-between items-end"
+              transition={{ duration: 0.7, ease: [0.76, 0, 0.24, 1] }}
+              className="w-full h-1/2 bg-[#030305] px-5 pb-8 flex justify-between items-end"
             >
               <div className="w-32 sm:w-56 h-[2px] bg-white/15 overflow-hidden">
                 <div
@@ -403,94 +574,107 @@ export default function App() {
         )}
       </AnimatePresence>
 
-      {/* FLOATING CAPSULE NAVBAR */}
+      {/* FLOATING DOCK NAVBAR */}
       <header className="fixed top-4 inset-x-0 z-50 px-3 flex justify-center pointer-events-none">
-        <nav className="pointer-events-auto flex items-center gap-4 sm:gap-7 px-4 sm:px-6 py-2.5 rounded-full bg-[#0d0d12]/85 backdrop-blur-md border border-white/15 font-mono-tech text-[10px] sm:text-[11px] tracking-[0.16em] uppercase">
+        <nav className="pointer-events-auto flex items-center gap-4 sm:gap-7 px-4 sm:px-6 py-2.5 rounded-full bg-[#0c0c10]/85 backdrop-blur-md border border-white/15 font-mono-tech text-[10px] sm:text-[11px] tracking-[0.16em] uppercase">
           <a href="#home" className="font-bold text-teal-300">
             FAQIH.
           </a>
-          <a href="#work" className="text-white/70 hover:text-white transition-colors">
-            DECK
+          <a href="#work" className="text-white/75 hover:text-white transition-colors">
+            WORK
           </a>
-          <a href="#about" className="text-white/70 hover:text-white transition-colors">
-            ABOUT
+          <a href="#about" className="text-white/75 hover:text-white transition-colors">
+            PROFILE
           </a>
-          <a href="#contact" className="text-white/70 hover:text-white transition-colors">
+          <a href="#contact" className="text-white/75 hover:text-white transition-colors">
             CONTACT
           </a>
         </nav>
       </header>
 
-      {/* 1. HERO: RESPONSIVE SPLIT-HORIZON TYPOGRAPHY */}
+      {/* 1. HERO STAGE WITH DUAL KINETIC RIBBONS */}
       <section
         ref={heroRef}
         id="home"
-        className="relative w-full h-[100svh] overflow-hidden architectural-grid flex flex-col justify-between px-4 sm:px-10 pt-20 pb-8"
+        className="relative w-full h-[100svh] overflow-hidden studio-grid flex flex-col justify-between pt-20 pb-6"
       >
-        <div className="flex items-center justify-between font-mono-tech text-[10px] sm:text-[11px] tracking-[0.18em] text-white/45 uppercase">
-          <span>[00] FULLSTACK &amp; UI/UX</span>
-          <span>6.2088° S, 106.8456° E</span>
+        <div className="px-4 sm:px-10 flex items-center justify-between font-mono-tech text-[10px] sm:text-[11px] tracking-[0.18em] text-white/45 uppercase">
+          <span>S.T. INFORMATICS // FULLSTACK</span>
+          <span>JAKARTA, ID</span>
         </div>
 
         <motion.div
-          style={{ opacity: heroFade, scale: heroScale }}
-          className="my-auto text-center will-change-transform"
+          style={{ opacity: heroFade }}
+          className="my-auto px-4 text-center will-change-transform"
         >
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-teal-300/30 bg-teal-300/10 font-mono-tech text-[10px] tracking-[0.2em] text-teal-300 uppercase mb-5">
-            <Sparkles size={12} /> PORTFOLIO ARCHIVE 2026
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-white/15 bg-white/[0.03] font-mono-tech text-[10px] tracking-[0.2em] text-teal-300 uppercase mb-4">
+            <span className="w-1.5 h-1.5 rounded-full bg-teal-300 animate-pulse" />
+            AVAILABLE FOR OPPORTUNITIES
           </div>
 
           <div className="overflow-hidden">
             <motion.h1
-              style={{ x: topLineX }}
-              className="font-brutal font-extrabold text-[clamp(2.5rem,12vw,10.5rem)] leading-[0.9] uppercase text-white"
+              style={{ x: topWordX }}
+              className="font-brutal font-extrabold text-[clamp(2.45rem,11.5vw,10rem)] leading-[0.9] uppercase text-white"
             >
               ACHMAD
             </motion.h1>
           </div>
 
-          <div className="my-2 sm:my-3 flex items-center justify-center gap-3 max-w-4xl mx-auto">
-            <span className="h-[1px] flex-1 bg-gradient-to-r from-transparent via-teal-300/60 to-white/30" />
-            <span className="font-mono-tech text-[9px] sm:text-[11px] tracking-[0.24em] text-white/60 uppercase">
-              JAKARTA — INDONESIA
+          <div className="my-2.5 flex items-center justify-center gap-3 max-w-3xl mx-auto">
+            <span className="h-[1px] flex-1 bg-gradient-to-r from-transparent via-teal-300/60 to-white/25" />
+            <span className="font-mono-tech text-[9px] sm:text-[11px] tracking-[0.22em] text-white/60 uppercase">
+              NEOXS CREATIVE &amp; FQH STUDIO
             </span>
-            <span className="h-[1px] flex-1 bg-gradient-to-l from-transparent via-teal-300/60 to-white/30" />
+            <span className="h-[1px] flex-1 bg-gradient-to-l from-transparent via-teal-300/60 to-white/25" />
           </div>
 
           <div className="overflow-hidden">
             <motion.p
-              style={{ x: bottomLineX }}
-              className="font-brutal font-extrabold text-[clamp(1.75rem,8.4vw,7.8rem)] leading-[0.94] uppercase text-stroke-white"
+              style={{ x: bottomWordX }}
+              className="font-brutal font-extrabold text-[clamp(1.7rem,8.1vw,7.4rem)] leading-[0.94] uppercase text-outline-hero"
             >
               FAQIHUDDIN
             </motion.p>
           </div>
         </motion.div>
 
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-3 font-mono-tech text-[10px] sm:text-[11px] tracking-[0.16em] text-white/55 uppercase">
-          <span>WEB SYSTEMS • BRAND IDENTITY • 3D</span>
-          <span className="text-teal-300">SCROLL TO DEAL 3D DECK ↓</span>
+        {/* DUAL KINETIC TICKER AT HERO BASE */}
+        <div className="space-y-1.5 overflow-hidden border-y border-white/10 py-2.5 bg-white/[0.015] select-none">
+          <motion.div
+            style={{ x: tickerLeft }}
+            className="whitespace-nowrap font-mono-tech text-[10px] sm:text-xs tracking-[0.22em] text-white/70 uppercase"
+          >
+            FULLSTACK WEB ENGINEERING • REACT &amp; PHP • UI/UX ARCHITECTURE •
+            THREE.JS INTERACTIVE • FULLSTACK WEB ENGINEERING • REACT &amp; PHP •
+          </motion.div>
+          <motion.div
+            style={{ x: tickerRight }}
+            className="whitespace-nowrap font-mono-tech text-[10px] sm:text-xs tracking-[0.22em] text-teal-300/80 uppercase"
+          >
+            SCROLL DOWN TO EXPLORE 3D PROJECT DECK ↓ • TAP ANY CARD TO FLIP •
+            SCROLL DOWN TO EXPLORE 3D PROJECT DECK ↓ • TAP ANY CARD TO FLIP •
+          </motion.div>
         </div>
       </section>
 
-      {/* 2. PINNED 3D CARD DECK (420SVH STICKY STAGE) */}
-      <section ref={deckRef} id="work" className="relative w-full h-[420svh] bg-[#060608]">
-        <div className="sticky top-0 w-full h-[100svh] overflow-hidden architectural-grid flex flex-col justify-between py-20">
+      {/* 2. PINNED 3D INTERACTIVE CARD DECK */}
+      <section ref={deckRef} id="work" className="relative w-full h-[430svh] bg-[#050507]">
+        <div className="sticky top-0 w-full h-[100svh] overflow-hidden studio-grid flex flex-col justify-between py-20">
           <div className="max-w-5xl w-full mx-auto px-4 sm:px-8 flex items-end justify-between">
             <div>
               <span className="font-mono-tech text-[10px] sm:text-[11px] tracking-[0.22em] text-teal-300 uppercase block mb-1">
-                (01) INTERACTIVE 3D ARCHIVE
+                (01) 3D COLLECTOR ARCHIVE
               </span>
               <h2 className="font-brutal font-extrabold text-2xl sm:text-5xl uppercase text-white">
                 SELECTED WORK
               </h2>
             </div>
-            <span className="font-mono-tech text-[10px] sm:text-xs text-white/50 uppercase">
+            <span className="font-mono-tech text-[10px] sm:text-xs text-white/55 uppercase">
               SCROLL / TAP CARD
             </span>
           </div>
 
-          {/* 3D CARD STAGE */}
           <div className="relative flex-1 w-full max-w-5xl mx-auto perspective-stage my-2">
             {PROJECTS.map((project, idx) => (
               <DeckCard
@@ -503,23 +687,24 @@ export default function App() {
             ))}
           </div>
 
-          <div className="text-center font-mono-tech text-[10px] tracking-[0.2em] text-white/40 uppercase">
-            KEEP SCROLLING TO CYCLE ALL 05 CARDS
+          <div className="text-center font-mono-tech text-[10px] tracking-[0.2em] text-white/45 uppercase">
+            SCROLL CONTINUOUSLY TO DEAL ALL 05 CARDS
           </div>
         </div>
       </section>
 
-      {/* 3. SCRUBBED MANIFESTO (RESPONSIVE FIT) */}
+      {/* 3. MANIFESTO + INTERACTIVE SKILL MATRIX + CREDENTIALS */}
       <section
         ref={manifestoRef}
         id="about"
-        className="relative z-20 bg-[#08080b] border-y border-white/10 py-24 sm:py-32 px-5 sm:px-10"
+        className="relative z-20 bg-[#07070a] border-y border-white/10 py-24 sm:py-32 px-4 sm:px-10"
       >
         <div className="max-w-5xl mx-auto">
           <span className="font-mono-tech text-[10px] sm:text-[11px] tracking-[0.22em] text-teal-300 uppercase block mb-6">
-            (02) PHILOSOPHY &amp; DISCIPLINE
+            (02) DESIGN &amp; ENGINEERING DISCIPLINE
           </span>
-          <p className="font-brutal font-extrabold text-[clamp(1.65rem,5.2vw,3.85rem)] uppercase leading-[1.12] text-white break-words">
+
+          <p className="font-brutal font-extrabold text-[clamp(1.6rem,4.9vw,3.6rem)] uppercase leading-[1.14] text-white break-words">
             {MANIFESTO_WORDS.map((word, idx) => (
               <ScrubWord
                 key={idx}
@@ -531,23 +716,84 @@ export default function App() {
             ))}
           </p>
 
-          {/* ASYMMETRIC CREDENTIALS BENTO */}
-          <div className="mt-16 grid grid-cols-1 md:grid-cols-12 gap-4">
-            {CREDENTIALS.map((item) => (
-              <div
-                key={item.title}
-                className={`${item.span} p-6 rounded-2xl bg-[#0d0d12] border border-white/10 hover:border-teal-300/40 transition-colors`}
+          {/* INTERACTIVE SKILL TABS */}
+          <div className="mt-16 p-5 sm:p-8 rounded-3xl bg-[#0c0c11] border border-white/10">
+            <div className="flex flex-wrap gap-2 mb-7">
+              {SKILL_TABS.map((tab) => {
+                const Icon = tab.icon;
+                const active = tab.id === activeSkillTab;
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    onClick={() => setActiveSkillTab(tab.id)}
+                    className={`relative px-4 py-2.5 rounded-xl font-mono-tech text-[10px] sm:text-xs tracking-[0.14em] uppercase flex items-center gap-2 transition-colors ${
+                      active ? "text-[#050507] font-bold" : "text-white/65 hover:text-white"
+                    }`}
+                  >
+                    {active && (
+                      <motion.span
+                        layoutId="skillPill"
+                        transition={{ type: "spring", stiffness: 320, damping: 28 }}
+                        className="absolute inset-0 rounded-xl bg-teal-300"
+                      />
+                    )}
+                    <Icon size={14} className="relative z-10" />
+                    <span className="relative z-10">{tab.label}</span>
+                  </button>
+                );
+              })}
+            </div>
+
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={activeSkillGroup.id}
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: 0.25 }}
+                className="grid grid-cols-1 sm:grid-cols-2 gap-4"
               >
-                <span className="font-mono-tech text-[10px] tracking-[0.2em] text-teal-300 block mb-2">
-                  {item.tag}
-                </span>
-                <h3 className="font-brutal font-bold text-xl text-white mb-1">
-                  {item.title}
-                </h3>
-                <p className="font-mono-tech text-xs text-white/50 mb-2">{item.place}</p>
-                <p className="text-sm text-white/75">{item.detail}</p>
-              </div>
-            ))}
+                {activeSkillGroup.items.map((skill) => (
+                  <div
+                    key={skill.name}
+                    className="p-4 rounded-2xl bg-[#07070a] border border-white/10"
+                  >
+                    <span className="font-mono-tech text-[10px] tracking-[0.16em] text-teal-300 uppercase block mb-1">
+                      {skill.name}
+                    </span>
+                    <p className="text-sm text-white/85 font-medium">{skill.detail}</p>
+                  </div>
+                ))}
+              </motion.div>
+            </AnimatePresence>
+          </div>
+
+          {/* EDUCATION & RECORD BENTO */}
+          <div className="mt-12 grid grid-cols-1 md:grid-cols-2 gap-4">
+            {TIMELINE_RECORDS.map((rec) => {
+              const Icon = rec.icon;
+              return (
+                <div
+                  key={rec.title}
+                  className="p-6 rounded-2xl bg-[#0c0c11] border border-white/10 hover:border-teal-300/35 transition-colors flex flex-col justify-between"
+                >
+                  <div>
+                    <div className="flex items-center justify-between font-mono-tech text-[10px] tracking-[0.18em] text-teal-300 mb-3">
+                      <span className="inline-flex items-center gap-1.5">
+                        <Icon size={13} /> {rec.type}
+                      </span>
+                      <span className="text-white/50">{rec.period}</span>
+                    </div>
+                    <h3 className="font-brutal font-bold text-lg sm:text-xl text-white mb-1">
+                      {rec.title}
+                    </h3>
+                    <p className="font-mono-tech text-xs text-white/50 mb-2.5">{rec.org}</p>
+                  </div>
+                  <p className="text-sm text-white/75 leading-relaxed">{rec.desc}</p>
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -555,15 +801,15 @@ export default function App() {
       {/* 4. CONTACT & FOOTER */}
       <footer
         id="contact"
-        className="relative z-20 bg-[#060608] pt-20 pb-10 px-5 sm:px-10 overflow-hidden"
+        className="relative z-20 bg-[#050507] pt-20 pb-10 px-4 sm:px-10 overflow-hidden"
       >
         <div className="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 pb-16">
           <div className="lg:col-span-6">
             <span className="font-mono-tech text-[10px] sm:text-[11px] tracking-[0.22em] text-teal-300 uppercase block mb-2">
-              (03) DIRECT CHANNEL
+              (03) DIRECT CONNECTION
             </span>
             <h2 className="font-brutal font-extrabold text-3xl sm:text-5xl uppercase text-white leading-[0.98] mb-7">
-              LET&apos;S BUILD SOMETHING ICONIC.
+              LET&apos;S BUILD YOUR NEXT SYSTEM.
             </h2>
 
             <div className="divide-y divide-white/10 border-y border-white/10">
@@ -571,8 +817,8 @@ export default function App() {
                 <a
                   key={s.label}
                   href={s.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  target={s.href.startsWith("http") ? "_blank" : undefined}
+                  rel={s.href.startsWith("http") ? "noopener noreferrer" : undefined}
                   className="py-3.5 flex items-center justify-between hover:px-2 transition-all"
                 >
                   <span className="font-mono-tech text-[11px] text-white/45">{s.label}</span>
@@ -587,7 +833,7 @@ export default function App() {
           <div className="lg:col-span-6 flex flex-col justify-end">
             <form
               onSubmit={handleSubmit}
-              className="p-6 rounded-2xl bg-[#0d0d12] border border-white/15 space-y-3.5"
+              className="p-6 rounded-2xl bg-[#0c0c11] border border-white/15 space-y-3.5"
             >
               <span className="font-mono-tech text-[11px] tracking-[0.18em] text-white/55 uppercase block">
                 SEND BRIEF
@@ -598,7 +844,7 @@ export default function App() {
                 placeholder="Nama / Perusahaan"
                 value={formData.name}
                 onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                className="w-full px-4 py-3 rounded-xl bg-[#060608] border border-white/15 text-sm text-white focus:outline-none focus:border-teal-300"
+                className="w-full px-4 py-3 rounded-xl bg-[#050507] border border-white/15 text-sm text-white focus:outline-none focus:border-teal-300"
               />
               <input
                 type="email"
@@ -606,19 +852,19 @@ export default function App() {
                 placeholder="Email Anda"
                 value={formData.email}
                 onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                className="w-full px-4 py-3 rounded-xl bg-[#060608] border border-white/15 text-sm text-white focus:outline-none focus:border-teal-300"
+                className="w-full px-4 py-3 rounded-xl bg-[#050507] border border-white/15 text-sm text-white focus:outline-none focus:border-teal-300"
               />
               <textarea
                 rows="3"
                 required
-                placeholder="Detail proyek atau kolaborasi..."
+                placeholder="Detail proyek, website, desain, atau kolaborasi..."
                 value={formData.message}
                 onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                className="w-full px-4 py-3 rounded-xl bg-[#060608] border border-white/15 text-sm text-white focus:outline-none focus:border-teal-300"
+                className="w-full px-4 py-3 rounded-xl bg-[#050507] border border-white/15 text-sm text-white focus:outline-none focus:border-teal-300"
               />
               <button
                 type="submit"
-                className="w-full py-3.5 rounded-xl bg-teal-300 text-[#060608] font-mono-tech text-xs font-bold tracking-[0.16em] uppercase hover:bg-teal-200 transition-colors"
+                className="w-full py-3.5 rounded-xl bg-teal-300 text-[#050507] font-mono-tech text-xs font-bold tracking-[0.16em] uppercase hover:bg-teal-200 transition-colors"
               >
                 DISPATCH MESSAGE
               </button>
