@@ -18,7 +18,6 @@ import {
   Copy,
   ChevronDown,
   Layers,
-  Cpu,
 } from "lucide-react";
 
 const BASE_PATH = import.meta.env.BASE_URL || "/";
@@ -92,28 +91,30 @@ const PROJECTS = [
   },
 ];
 
-const ABOUT_LINES = [
-  "SAYA MERANCANG SISTEM WEB PRESISI",
-  "YANG MENYATUKAN REKAYASA DATA,",
-  "ARSITEKTUR FULL-STACK, DAN",
-  "ESTETIKA DIGITAL BERKARAKTER.",
-];
-
-const CORE_PILLARS = [
+const ABOUT_STACK_CARDS = [
   {
-    tag: "01 / FULL-STACK",
-    title: "Web Apps & Databases",
-    detail: "PHP, MySQL, React, TypeScript, Express.js, Supabase",
+    id: "full-stack",
+    num: "01",
+    tag: "FULL-STACK & DATABASE",
+    headline: "Aplikasi Web & Sistem Data Terstruktur",
+    body: "Membangun aplikasi web responsif, sistem informasi operasional, dan pengelolaan basis data yang rapi menggunakan PHP, MySQL, JavaScript, React, TypeScript, Express.js, serta Supabase.",
+    chips: ["PHP & MySQL", "React & TS", "Express & Supabase", "Git / Vercel / Netlify"],
   },
   {
-    tag: "02 / DATA & OPS",
-    title: "Structured Reporting",
-    detail: "MOS Excel 2016 Certified, Operational Admin & Workflows",
+    id: "data-ops",
+    num: "02",
+    tag: "DATA & OPERATIONAL PRECISION",
+    headline: "Administrasi Operasional & Analitik Spreadsheet",
+    body: "Didukung sertifikasi resmi Microsoft Office Specialist (MOS) Excel 2016 serta pengalaman administrasi operasional dan koordinasi data di lingkungan kerja nyata.",
+    chips: ["MOS Excel 2016", "Data & Reporting", "Operational Admin", "Workflow Digital"],
   },
   {
-    tag: "03 / VISUAL UI",
-    title: "Editorial & Brand Craft",
-    detail: "UI/UX Architecture, NEOXS CREATIVE & FQH Studio",
+    id: "creative-ui",
+    num: "03",
+    tag: "NEOXS CREATIVE & FQH STUDIO",
+    headline: "Antarmuka Modern & Identitas Visual",
+    body: "Merancang tampilan antarmuka web, template UMKM, aset grafis, dan presentasi visual yang jelas, fungsional, serta mudah digunakan oleh pengguna maupun klien.",
+    chips: ["UI / UX Layout", "Brand & Poster", "Responsive Web", "NEOXS & FQH Studio"],
   },
 ];
 
@@ -164,77 +165,6 @@ const CLI_RESPONSES = {
     "GITHUB   : https://github.com/faqihiqih-sys",
     "STUDIO   : https://neoxscreative.netlify.app/",
   ],
-};
-
-const INSPECTOR_PRESETS = {
-  whoami: {
-    badge: "IDENTITY NODE",
-    heading: "Achmad Faqihuddin, S.T.",
-    sub: "S1 Teknik Informatika UHAMKA • Jakarta",
-    points: [
-      "Full-stack web developer & UI/UX designer",
-      "Founder / operator NEOXS CREATIVE & FQH Studio",
-      "Berpengalaman di sistem informasi & administrasi operasional",
-    ],
-  },
-  projects: {
-    badge: "LIVE DEPLOYMENTS",
-    heading: "5 Production Web Demos",
-    sub: "SPPG Dapur MBG • NEOXS • Lumea • Fashionable • Noctis",
-    points: [
-      "dapurbabali-demo.42web.io (PHP & MySQL + Excel/PDF)",
-      "neoxscreative.netlify.app & lumea-depo.netlify.app",
-      "fashionable-alpha.vercel.app & noctis-perfume-pi.vercel.app",
-    ],
-  },
-  skills: {
-    badge: "TECH & DATA STACK",
-    heading: "Engineering & Design Stack",
-    sub: "Web, Backend, Database & Office Automation",
-    points: [
-      "PHP, MySQL, JavaScript, React, TypeScript, Express.js, Supabase",
-      "Figma, Tailwind CSS, Adobe Photoshop, Canva, Git/GitHub",
-      "Microsoft Excel (MOS Certified), Word, PowerPoint",
-    ],
-  },
-  certifications: {
-    badge: "VERIFIED CREDENTIALS",
-    heading: "MOS Excel 2016 & ITP TOEFL 630",
-    sub: "Certiport Official & Centre of Language Improvement",
-    points: [
-      "Microsoft Office Specialist — Excel® 2016",
-      "ITP TOEFL® Prediction Score 630 (L:63 | S:60 | R:66)",
-    ],
-  },
-  experience: {
-    badge: "FIELD & INSTITUTIONAL LOG",
-    heading: "Operational & IT Track Record",
-    sub: "Dapur MBG Kayu Putih • PT Maersk • MTs Imadun Najah • BPTI",
-    points: [
-      "Administrasi SPPG Kayu Putih (2026) & Picker PT Maersk (2026)",
-      "Staf Tata Usaha MTs Imadun Najah (2022–2025)",
-      "MBKM IT Support BPTI UHAMKA (2021–2022)",
-    ],
-  },
-  contact: {
-    badge: "DIRECT CHANNELS",
-    heading: "Fast Response & Studio Links",
-    sub: "Jakarta, Indonesia",
-    points: [
-      "WA: +62 859-3041-1943 | Telp: 0896-0912-9926",
-      "Email: faqihiqih@gmail.com",
-      "GitHub: github.com/faqihiqih-sys",
-    ],
-  },
-  help: {
-    badge: "CLI COMMAND INDEX",
-    heading: "Interactive Shell Commands",
-    sub: "Klik tombol perintah atau ketik manual",
-    points: [
-      "Gunakan whoami, projects, skills, certifications, experience, contact",
-      "Ketik clear untuk mengosongkan log terminal",
-    ],
-  },
 };
 
 const DOSSIER_ITEMS = [
@@ -723,41 +653,120 @@ function DeckCard({ project, index, total, progress }) {
   );
 }
 
-// STAGGERED WORD-MASK SCROLL LINE (NOT SIMPLE BLOCK FADE OR TILT)
-function StaggeredWordAboutLine({ line, lineIdx, totalLines, progress }) {
-  const words = line.split(" ");
-  const lineStart = (lineIdx / totalLines) * 0.72;
-  const lineSpan = 0.28;
+// FRAMER-STYLE LAYERED STACKED ABOUT CARDS
+function StackedAboutSection() {
+  const [activeIdx, setActiveIdx] = useState(0);
+
+  const cycleNextCard = () => {
+    setActiveIdx((prev) => (prev + 1) % ABOUT_STACK_CARDS.length);
+  };
 
   return (
-    <div className="flex flex-wrap gap-x-2.5 sm:gap-x-3.5 gap-y-1">
-      {words.map((word, wIdx) => {
-        const wStart = lineStart + (wIdx / words.length) * lineSpan;
-        const wEnd = Math.min(0.98, wStart + lineSpan * 0.65);
-        const maskTop = useTransform(progress, [wStart, wEnd], [100, 0]);
-        const clipPath = useTransform(maskTop, (v) => `inset(${v}% 0 0 0)`);
+    <div className="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      {/* Left Narrative */}
+      <div className="lg:col-span-5 space-y-4">
+        <span className="inline-flex items-center gap-1.5 font-mono-tech text-[10px] tracking-[0.2em] text-slate-300 uppercase">
+          <Layers size={12} /> LAYERED ABOUT CARDS
+        </span>
 
-        return (
-          <span key={wIdx} className="relative inline-block">
-            <span className="font-brutal font-extrabold text-[clamp(1.25rem,4.4vw,3.1rem)] uppercase leading-[1.12] text-white/15 select-none">
-              {word}
-            </span>
-            <motion.span
-              style={{ clipPath }}
-              className="absolute inset-0 font-brutal font-extrabold text-[clamp(1.25rem,4.4vw,3.1rem)] uppercase leading-[1.12] chrome-text will-change-[clip-path]"
-            >
-              {word}
-            </motion.span>
-          </span>
-        );
-      })}
+        <h2 className="font-brutal font-extrabold text-3xl sm:text-5xl uppercase chrome-text leading-[0.96]">
+          REKAYASA WEB, DATA &amp; VISUAL PRESISI.
+        </h2>
+
+        <p className="text-sm text-white/75 leading-relaxed">
+          Achmad Faqihuddin, S.T. — lulusan Teknik Informatika UHAMKA yang
+          menggabungkan pengembangan web full-stack, ketelitian data/administrasi,
+          serta desain antarmuka lewat <span className="text-white font-semibold">NEOXS CREATIVE</span> dan{" "}
+          <span className="text-white font-semibold">FQH Studio</span>.
+        </p>
+
+        {/* Card Selector Pills */}
+        <div className="flex flex-wrap items-center gap-2 pt-2">
+          {ABOUT_STACK_CARDS.map((card, idx) => {
+            const active = idx === activeIdx;
+            return (
+              <button
+                key={card.id}
+                type="button"
+                onClick={() => setActiveIdx(idx)}
+                className={`px-3.5 py-2 rounded-full font-mono-tech text-[10px] font-bold tracking-[0.16em] uppercase transition-colors ${
+                  active
+                    ? "bg-white text-[#050507]"
+                    : "bg-white/[0.06] text-white/70 hover:text-white border border-white/15"
+                }`}
+              >
+                {card.num} // {card.tag.split(" ")[0]}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Right Stacked Card Deck */}
+      <div className="lg:col-span-7">
+        <div
+          onClick={cycleNextCard}
+          className="relative h-[330px] sm:h-[310px] w-full cursor-pointer select-none"
+        >
+          {ABOUT_STACK_CARDS.map((card, idx) => {
+            const offset =
+              (idx - activeIdx + ABOUT_STACK_CARDS.length) %
+              ABOUT_STACK_CARDS.length;
+            const isTop = offset === 0;
+
+            return (
+              <motion.div
+                key={card.id}
+                animate={{
+                  scale: 1 - offset * 0.045,
+                  y: offset * 14,
+                  rotate: offset === 0 ? 0 : offset === 1 ? 1.6 : -1.4,
+                  opacity: 1 - offset * 0.22,
+                  zIndex: ABOUT_STACK_CARDS.length - offset,
+                }}
+                transition={{ type: "spring", stiffness: 280, damping: 24 }}
+                className="absolute inset-0 rounded-3xl chrome-bevel border border-white/25 p-6 sm:p-8 flex flex-col justify-between shadow-[0_24px_70px_rgba(0,0,0,0.85)]"
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-2 mb-4">
+                    <span className="px-3 py-1 rounded-full bg-white text-[#050507] font-mono-tech text-[10px] font-bold tracking-[0.16em] uppercase">
+                      {card.num} / {card.tag}
+                    </span>
+                    <span className="font-mono-tech text-[10px] text-white/55 uppercase">
+                      {isTop ? "TAP CARD FOR NEXT →" : `STACK +${offset}`}
+                    </span>
+                  </div>
+
+                  <h3 className="font-brutal font-extrabold text-xl sm:text-3xl uppercase text-white leading-tight mb-3">
+                    {card.headline}
+                  </h3>
+
+                  <p className="text-xs sm:text-sm text-white/80 leading-relaxed">
+                    {card.body}
+                  </p>
+                </div>
+
+                <div className="flex flex-wrap gap-1.5 pt-4 border-t border-white/10">
+                  {card.chips.map((chip) => (
+                    <span
+                      key={chip}
+                      className="px-2.5 py-1 rounded-full bg-white/[0.06] border border-white/15 font-mono-tech text-[10px] text-white/85"
+                    >
+                      {chip}
+                    </span>
+                  ))}
+                </div>
+              </motion.div>
+            );
+          })}
+        </div>
+      </div>
     </div>
   );
 }
 
-// DUAL-PANE CLI + LIVE STRUCTURED INSPECTOR (NON-FLAT)
-function InteractiveCliAndInspector({ scrollProgress }) {
-  const [activeTopic, setActiveTopic] = useState("whoami");
+// INTERACTIVE CLI TERMINAL
+function InteractiveCliTerminal() {
   const [history, setHistory] = useState([
     {
       cmd: "whoami",
@@ -767,9 +776,6 @@ function InteractiveCliAndInspector({ scrollProgress }) {
   const [input, setInput] = useState("");
   const scrollBoxRef = useRef(null);
 
-  const panelReveal = useTransform(scrollProgress, [0.15, 0.55], [100, 0]);
-  const panelClip = useTransform(panelReveal, (v) => `inset(0 ${v}% 0 0)`);
-
   const runCommand = (rawCmd) => {
     const clean = rawCmd.trim().toLowerCase();
     if (!clean) return;
@@ -778,11 +784,8 @@ function InteractiveCliAndInspector({ scrollProgress }) {
       setInput("");
       return;
     }
-    if (INSPECTOR_PRESETS[clean]) {
-      setActiveTopic(clean);
-    }
     const output = CLI_RESPONSES[clean] || [
-      `Command not found: '${clean}'. Ketik 'help' atau klik tombol perintah.`,
+      `Command not found: '${clean}'. Ketik 'help' atau klik tombol perintah di atas.`,
     ];
     setHistory((prev) => [...prev, { cmd: clean, lines: output }]);
     setInput("");
@@ -794,147 +797,93 @@ function InteractiveCliAndInspector({ scrollProgress }) {
     }
   }, [history]);
 
-  const inspectorData = INSPECTOR_PRESETS[activeTopic] || INSPECTOR_PRESETS.whoami;
-
   return (
-    <motion.div
-      style={{ clipPath: panelClip }}
-      className="mt-14 grid grid-cols-1 lg:grid-cols-12 gap-5 will-change-[clip-path]"
-    >
-      {/* Left / Main Shell Pane */}
-      <div className="lg:col-span-7 chrome-bevel border border-white/20 overflow-hidden flex flex-col justify-between">
-        <div>
-          <div className="px-4 sm:px-5 py-3 bg-white/[0.03] border-b border-white/10 flex items-center justify-between gap-2">
-            <div className="flex items-center gap-2">
-              <span className="w-2.5 h-2.5 bg-white rotate-45" />
-              <span className="font-mono-tech text-[11px] text-white/75">
-                faqih@jakarta:~/core-shell
-              </span>
-            </div>
-            <span className="font-mono-tech text-[10px] tracking-[0.16em] text-slate-300 uppercase inline-flex items-center gap-1">
-              <Terminal size={12} /> SHELL
-            </span>
-          </div>
-
-          <div className="px-4 sm:px-5 py-2.5 bg-[#07080b] border-b border-white/10 flex flex-wrap gap-1.5">
-            {[
-              "whoami",
-              "projects",
-              "skills",
-              "certifications",
-              "experience",
-              "contact",
-              "clear",
-            ].map((cmd) => {
-              const isSelected = activeTopic === cmd;
-              return (
-                <button
-                  key={cmd}
-                  type="button"
-                  onClick={() => runCommand(cmd)}
-                  className={`px-2.5 py-1 border font-mono-tech text-[10.5px] font-semibold transition-colors inline-flex items-center gap-1 ${
-                    isSelected
-                      ? "bg-white text-[#050507] border-white"
-                      : "bg-white/[0.04] text-slate-200 border-white/15 hover:border-white/40"
-                  }`}
-                >
-                  <Play size={9} /> {cmd}
-                </button>
-              );
-            })}
-          </div>
-
-          <div
-            ref={scrollBoxRef}
-            className="p-4 sm:p-5 h-52 overflow-y-auto font-mono-tech text-xs space-y-3.5"
-          >
-            {history.length === 0 && (
-              <p className="text-white/40">
-                Log dibersihkan. Pilih perintah di atas atau ketik{" "}
-                <span className="text-white">help</span>.
-              </p>
-            )}
-            {history.map((entry, idx) => (
-              <div key={idx} className="space-y-1">
-                <div className="flex items-center gap-2 text-slate-300">
-                  <span>$</span>
-                  <span className="text-white font-bold">{entry.cmd}</span>
-                </div>
-                <div className="pl-3 border-l border-white/25 space-y-0.5 text-white/80">
-                  {entry.lines.map((line, lIdx) => (
-                    <p key={lIdx} className="leading-relaxed break-words">
-                      {line}
-                    </p>
-                  ))}
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        <form
-          onSubmit={(e) => {
-            e.preventDefault();
-            runCommand(input);
-          }}
-          className="px-4 sm:px-5 py-3 bg-[#07080b] border-t border-white/10 flex items-center gap-2 font-mono-tech text-xs"
-        >
-          <span className="text-white shrink-0">✦</span>
-          <input
-            type="text"
-            value={input}
-            onChange={(e) => setInput(e.target.value)}
-            placeholder="Ketik perintah lalu tekan RUN..."
-            className="w-full bg-transparent text-white focus:outline-none placeholder:text-white/30"
-          />
-          <button
-            type="submit"
-            className="px-3 py-1 bg-white text-[#050507] font-bold text-[10px] uppercase shrink-0"
-          >
-            RUN
-          </button>
-        </form>
-      </div>
-
-      {/* Right / Live Inspector Card (Synced With Active Command) */}
-      <div className="lg:col-span-5 bg-[#090b10] border border-white/20 p-5 sm:p-6 flex flex-col justify-between">
-        <div>
-          <div className="flex items-center justify-between gap-2 pb-3 border-b border-white/15">
-            <span className="px-2.5 py-0.5 bg-white text-[#050507] font-mono-tech text-[9.5px] font-bold uppercase">
-              {inspectorData.badge}
-            </span>
-            <span className="font-mono-tech text-[10px] text-slate-400 uppercase inline-flex items-center gap-1">
-              <Cpu size={11} /> {activeTopic}
-            </span>
-          </div>
-
-          <h4 className="font-brutal font-extrabold text-xl sm:text-2xl uppercase text-white mt-4 leading-tight">
-            {inspectorData.heading}
-          </h4>
-          <p className="font-mono-tech text-[11px] text-slate-300 mt-1">
-            {inspectorData.sub}
-          </p>
-
-          <ul className="mt-4 space-y-2.5 text-xs sm:text-sm text-white/80">
-            {inspectorData.points.map((pt, i) => (
-              <li
-                key={i}
-                className="pl-3 border-l-2 border-white/40 leading-relaxed"
-              >
-                {pt}
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <div className="pt-4 mt-6 border-t border-white/10 flex items-center justify-between font-mono-tech text-[10px] text-white/50 uppercase">
-          <span className="inline-flex items-center gap-1">
-            <Layers size={11} /> NEOXS CREATIVE
+    <div className="mt-14 rounded-3xl chrome-bevel border border-white/20 overflow-hidden">
+      <div className="px-4 sm:px-6 py-3 bg-white/[0.03] border-b border-white/10 flex flex-wrap items-center justify-between gap-2">
+        <div className="flex items-center gap-2">
+          <span className="w-2.5 h-2.5 rounded-full bg-white/30" />
+          <span className="w-2.5 h-2.5 rounded-full bg-white/60" />
+          <span className="w-2.5 h-2.5 rounded-full bg-white" />
+          <span className="ml-2 font-mono-tech text-[11px] text-white/60">
+            faqih@jakarta:~/system — bash
           </span>
-          <span>SYNCED WITH SHELL</span>
         </div>
+        <span className="font-mono-tech text-[10px] tracking-[0.16em] text-slate-300 uppercase flex items-center gap-1.5">
+          <Terminal size={12} /> INTERACTIVE CLI
+        </span>
       </div>
-    </motion.div>
+
+      <div className="px-4 sm:px-6 py-3 bg-[#07080b] border-b border-white/10 flex flex-wrap gap-2">
+        {[
+          "whoami",
+          "projects",
+          "skills",
+          "certifications",
+          "experience",
+          "contact",
+          "clear",
+        ].map((cmd) => (
+          <button
+            key={cmd}
+            type="button"
+            onClick={() => runCommand(cmd)}
+            className="px-3 py-1.5 rounded-full bg-white/[0.04] hover:bg-white hover:text-[#050507] border border-white/15 font-mono-tech text-[11px] text-slate-200 font-semibold transition-colors inline-flex items-center gap-1.5"
+          >
+            <Play size={10} /> {cmd}
+          </button>
+        ))}
+      </div>
+
+      <div
+        ref={scrollBoxRef}
+        className="p-4 sm:p-6 h-56 overflow-y-auto font-mono-tech text-xs sm:text-[13px] space-y-4"
+      >
+        {history.length === 0 && (
+          <p className="text-white/40">
+            Terminal bersih. Klik perintah di atas atau ketik{" "}
+            <span className="text-white">help</span>.
+          </p>
+        )}
+        {history.map((entry, idx) => (
+          <div key={idx} className="space-y-1.5">
+            <div className="flex items-center gap-2 text-slate-300">
+              <span>faqih@jakarta:~$</span>
+              <span className="text-white font-semibold">{entry.cmd}</span>
+            </div>
+            <div className="pl-3 border-l border-white/30 space-y-1 text-white/85">
+              {entry.lines.map((line, lIdx) => (
+                <p key={lIdx} className="leading-relaxed break-words">
+                  {line}
+                </p>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <form
+        onSubmit={(e) => {
+          e.preventDefault();
+          runCommand(input);
+        }}
+        className="px-4 sm:px-6 py-3 bg-[#07080b] border-t border-white/10 flex items-center gap-2 font-mono-tech text-xs"
+      >
+        <span className="text-white shrink-0">✦</span>
+        <input
+          type="text"
+          value={input}
+          onChange={(e) => setInput(e.target.value)}
+          placeholder="Ketik perintah (help, projects, skills)..."
+          className="w-full bg-transparent text-white focus:outline-none placeholder:text-white/30"
+        />
+        <button
+          type="submit"
+          className="px-3.5 py-1 rounded-full bg-white text-[#050507] font-bold text-[10px] uppercase shrink-0"
+        >
+          RUN
+        </button>
+      </form>
+    </div>
   );
 }
 
@@ -1007,7 +956,7 @@ function ExpandableDossierList() {
                         <p className="font-mono-tech text-xs text-slate-300 uppercase tracking-[0.1em]">
                           {item.org}
                         </p>
-                        <span className="px-2.5 py-0.5 bg-white text-[#050507] font-mono-tech text-[9.5px] font-bold uppercase">
+                        <span className="px-2.5 py-0.5 rounded-full bg-white text-[#050507] font-mono-tech text-[9.5px] font-bold uppercase">
                           {item.badge}
                         </span>
                       </div>
@@ -1071,7 +1020,7 @@ function EditorialContactSplit({ formData, setFormData, handleSubmit, sent }) {
                   type="button"
                   onClick={() => copyText(s.label, s.value)}
                   title={`Salin ${s.label}`}
-                  className="ml-2 p-1.5 border border-white/15 hover:border-white text-white/60 hover:text-white transition-colors"
+                  className="ml-2 p-1.5 rounded-lg border border-white/15 hover:border-white text-white/60 hover:text-white transition-colors"
                 >
                   {copiedKey === s.label ? <Check size={12} /> : <Copy size={12} />}
                 </button>
@@ -1136,7 +1085,7 @@ function EditorialContactSplit({ formData, setFormData, handleSubmit, sent }) {
 
           <button
             type="submit"
-            className="w-full py-4 bg-white text-[#050507] font-mono-tech text-xs font-bold tracking-[0.2em] uppercase hover:bg-slate-200 transition-colors flex items-center justify-between px-5"
+            className="w-full py-4 rounded-xl bg-white text-[#050507] font-mono-tech text-xs font-bold tracking-[0.2em] uppercase hover:bg-slate-200 transition-colors flex items-center justify-between px-5"
           >
             <span>SEND DISPATCH</span>
             <span>↗</span>
@@ -1170,7 +1119,7 @@ function SharpMetalCrownFooter() {
           <button
             type="button"
             onClick={triggerBurst}
-            className="inline-flex items-center gap-1 px-2.5 py-1 border border-white/25 hover:bg-white hover:text-[#050507] text-white transition-colors"
+            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full border border-white/25 hover:bg-white hover:text-[#050507] text-white transition-colors"
           >
             <Zap size={10} /> GLITCH
           </button>
@@ -1221,7 +1170,6 @@ export default function App() {
 
   const heroRef = useRef(null);
   const deckRef = useRef(null);
-  const aboutRef = useRef(null);
 
   useEffect(() => {
     document.body.style.overflow = "hidden";
@@ -1279,12 +1227,6 @@ export default function App() {
     damping: 26,
     mass: 0.25,
   });
-
-  const { scrollYProgress: aboutScroll } = useScroll({
-    target: aboutRef,
-    offset: ["start 85%", "center 40%"],
-  });
-  const smoothAbout = useSpring(aboutScroll, { stiffness: 140, damping: 24 });
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -1421,7 +1363,7 @@ export default function App() {
             </p>
             <a
               href="#work"
-              className="self-start sm:self-auto inline-flex items-center gap-2 px-5 py-3 bg-white text-[#050507] font-mono-tech text-[11px] font-bold tracking-[0.16em] uppercase hover:bg-slate-200 transition-colors"
+              className="self-start sm:self-auto inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white text-[#050507] font-mono-tech text-[11px] font-bold tracking-[0.16em] uppercase hover:bg-slate-200 transition-colors"
             >
               EXPLORE 05 LIVE WEBSITES <ArrowUpRight size={15} />
             </a>
@@ -1477,47 +1419,17 @@ export default function App() {
       </section>
 
       <section
-        ref={aboutRef}
         id="about"
         className="relative z-20 bg-[#07080b] border-y border-white/15 py-24 sm:py-32 px-4 sm:px-10"
       >
         <div className="max-w-5xl mx-auto">
-          <span className="font-mono-tech text-[10px] sm:text-[11px] tracking-[0.22em] text-slate-400 uppercase block mb-6">
+          <span className="font-mono-tech text-[10px] sm:text-[11px] tracking-[0.22em] text-slate-400 uppercase block">
             (02) ABOUT &amp; ENGINEERING DISCIPLINE
           </span>
 
-          <div className="space-y-2">
-            {ABOUT_LINES.map((line, idx) => (
-              <StaggeredWordAboutLine
-                key={idx}
-                line={line}
-                lineIdx={idx}
-                totalLines={ABOUT_LINES.length}
-                progress={smoothAbout}
-              />
-            ))}
-          </div>
+          <StackedAboutSection />
 
-          <div className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-3">
-            {CORE_PILLARS.map((pillar) => (
-              <div
-                key={pillar.tag}
-                className="px-4 py-3.5 bg-[#090b10] border-l-2 border-white/50 flex flex-col justify-between"
-              >
-                <span className="font-mono-tech text-[10px] text-slate-400 uppercase">
-                  {pillar.tag}
-                </span>
-                <p className="font-brutal font-bold text-base uppercase text-white mt-1">
-                  {pillar.title}
-                </p>
-                <p className="font-mono-tech text-[11px] text-white/65 mt-1 leading-snug">
-                  {pillar.detail}
-                </p>
-              </div>
-            ))}
-          </div>
-
-          <InteractiveCliAndInspector scrollProgress={smoothAbout} />
+          <InteractiveCliTerminal />
 
           <ExpandableDossierList />
         </div>
