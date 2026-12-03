@@ -86,7 +86,6 @@
   animation: tapeScroll 20s linear infinite;
 }
 
-/* RAPID GLITCH FOR SHARP-METAL FOOTER */
 @keyframes rapidGlitchSkew {
   0%, 66%, 100% {
     transform: skewX(0deg) translate3d(0, 0, 0);
