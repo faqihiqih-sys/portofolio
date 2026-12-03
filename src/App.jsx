@@ -354,7 +354,7 @@ function InstantLogoAsset({ className = "w-20 h-20" }) {
   return <span className="font-sharp-metal text-5xl text-white select-none">F</span>;
 }
 
-// 00. ULTRA-CLEAN ARCHITECTURAL SPLIT-SHUTTER APERTURE PRELOADER (ZERO STAR CLUTTER)
+// 00. ARCHITECTURAL SPLIT-SHUTTER APERTURE PRELOADER
 function ArchitecturalAperturePreloader({ count, visible }) {
   const radius = 58;
   const circumference = 2 * Math.PI * radius;
@@ -367,7 +367,6 @@ function ArchitecturalAperturePreloader({ count, visible }) {
           key="aperture-shutter"
           className="fixed inset-0 z-[100] pointer-events-auto flex items-center justify-center overflow-hidden select-none"
         >
-          {/* Left Obsidian Shutter Blade */}
           <motion.div
             initial={{ x: "0%" }}
             exit={{ x: "-100%" }}
@@ -375,7 +374,6 @@ function ArchitecturalAperturePreloader({ count, visible }) {
             className="absolute inset-y-0 left-0 w-1/2 bg-[#050507] border-r border-white/15 will-change-transform"
           />
 
-          {/* Right Obsidian Shutter Blade */}
           <motion.div
             initial={{ x: "0%" }}
             exit={{ x: "100%" }}
@@ -383,7 +381,6 @@ function ArchitecturalAperturePreloader({ count, visible }) {
             className="absolute inset-y-0 right-0 w-1/2 bg-[#050507] border-l border-white/15 will-change-transform"
           />
 
-          {/* Subtle Architectural Crosshair Hairlines */}
           <motion.div
             exit={{ opacity: 0 }}
             transition={{ duration: 0.25 }}
@@ -392,7 +389,7 @@ function ArchitecturalAperturePreloader({ count, visible }) {
             <div className="absolute inset-x-0 top-1/2 h-[1px] bg-white/[0.07]" />
             <div className="absolute inset-y-0 left-1/2 w-[1px] bg-white/[0.07]" />
             <div className="absolute top-6 left-6 font-mono-tech text-[10px] tracking-[0.22em] text-white/45 uppercase">
-              FAQIH // SYSTEM BOOT
+              FAQIH // PORTFOLIO
             </div>
             <div className="absolute top-6 right-6 font-mono-tech text-[10px] tracking-[0.22em] text-white/45 uppercase">
               {String(Math.round((count / 100) * 360)).padStart(3, "0")}°
@@ -405,7 +402,6 @@ function ArchitecturalAperturePreloader({ count, visible }) {
             </div>
           </motion.div>
 
-          {/* Center Precision Aperture Ring + Logo */}
           <motion.div
             exit={{ scale: 0.85, opacity: 0 }}
             transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
@@ -451,219 +447,159 @@ function ArchitecturalAperturePreloader({ count, visible }) {
   );
 }
 
-// 00B. HERO — ASYMMETRIC ARCHITECTURAL SPLIT-GRID + 3D INTERACTIVE POINTER MONOLITH
+// 00B. HERO — PURE MONUMENTAL ARCHITECTURAL STAGE (ZERO EXTRA CARDS, 100% PERSONAL PORTFOLIO)
 function HeroArchitecturalSection({ heroRef, loaded, scrollPct }) {
   const { scrollYProgress } = useScroll({
     target: heroRef,
     offset: ["start start", "end start"],
   });
 
-  const smoothScroll = useSpring(scrollYProgress, { stiffness: 160, damping: 26 });
-  const xLeft = useTransform(smoothScroll, [0, 1], ["0%", "-14%"]);
-  const xRight = useTransform(smoothScroll, [0, 1], ["0%", "14%"]);
+  const smoothScroll = useSpring(scrollYProgress, { stiffness: 165, damping: 28 });
+  const xTop = useTransform(smoothScroll, [0, 1], ["0%", "-10%"]);
+  const xBottom = useTransform(smoothScroll, [0, 1], ["0%", "10%"]);
   const heroScale = useTransform(smoothScroll, [0, 1], [1, 0.94]);
-  const heroOpacity = useTransform(smoothScroll, [0, 0.85, 1], [1, 0.92, 0.35]);
+  const heroY = useTransform(smoothScroll, [0, 1], [0, 55]);
+  const heroOpacity = useTransform(smoothScroll, [0, 0.85, 1], [1, 0.95, 0.25]);
+  const lineExpand = useTransform(smoothScroll, [0, 0.7], ["36%", "100%"]);
 
-  // Interactive 3D Pointer Tilt & Radial Spotlight for Identity Slab
-  const mouseX = useMotionValue(0.5);
-  const mouseY = useMotionValue(0.5);
-  const spotX = useMotionValue(180);
-  const spotY = useMotionValue(180);
+  // Subtle Ambient Light Field Following Pointer / Touch
+  const lightX = useMotionValue(50);
+  const lightY = useMotionValue(42);
+  const ambientSpotlight = useMotionTemplate`radial-gradient(540px circle at ${lightX}% ${lightY}%, rgba(255,255,255,0.085), transparent 68%)`;
 
-  const rotateX = useSpring(useTransform(mouseY, [0, 1], [9, -9]), {
-    stiffness: 220,
-    damping: 22,
-  });
-  const rotateY = useSpring(useTransform(mouseX, [0, 1], [-11, 11]), {
-    stiffness: 220,
-    damping: 22,
-  });
-  const spotlightBg = useMotionTemplate`radial-gradient(280px circle at ${spotX}px ${spotY}px, rgba(255,255,255,0.16), transparent 75%)`;
-
-  const handleSlabMove = (e) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    const px = (e.clientX - rect.left) / rect.width;
-    const py = (e.clientY - rect.top) / rect.height;
-    mouseX.set(px);
-    mouseY.set(py);
-    spotX.set(e.clientX - rect.left);
-    spotY.set(e.clientY - rect.top);
-  };
-
-  const handleSlabLeave = () => {
-    mouseX.set(0.5);
-    mouseY.set(0.5);
+  const updateLightPosition = (clientX, clientY, target) => {
+    const rect = target.getBoundingClientRect();
+    lightX.set(((clientX - rect.left) / rect.width) * 100);
+    lightY.set(((clientY - rect.top) / rect.height) * 100);
   };
 
   return (
     <section
       ref={heroRef}
       id="home"
-      className="relative w-full min-h-[100svh] bg-[#050507] overflow-hidden flex flex-col justify-between pt-20 pb-8 px-4 sm:px-10"
+      onMouseMove={(e) => updateLightPosition(e.clientX, e.clientY, e.currentTarget)}
+      onTouchMove={(e) => {
+        if (e.touches[0]) {
+          updateLightPosition(e.touches[0].clientX, e.touches[0].clientY, e.currentTarget);
+        }
+      }}
+      className="relative w-full h-[100svh] min-h-[620px] bg-[#050507] overflow-hidden flex flex-col justify-between pt-20 pb-7 px-5 sm:px-10 select-none"
     >
-      {/* Subtle Architectural Blueprint Grid Background */}
+      {/* Ultra-Subtle Architectural Grid & Interactive Light Field */}
       <div
-        className="pointer-events-none absolute inset-0 opacity-[0.14]"
+        className="pointer-events-none absolute inset-0 opacity-[0.12]"
         style={{
           backgroundImage:
             "linear-gradient(to right, rgba(255,255,255,0.14) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.14) 1px, transparent 1px)",
-          backgroundSize: "64px 64px",
+          backgroundSize: "72px 72px",
         }}
       />
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_75%_30%,rgba(255,255,255,0.08),transparent_55%)]" />
+      <motion.div
+        style={{ background: ambientSpotlight }}
+        className="pointer-events-none absolute inset-0"
+      />
 
-      {/* Top Architectural Telemetry Strip */}
-      <div className="relative z-10 max-w-6xl w-full mx-auto flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-white/15 font-mono-tech text-[10px] sm:text-[11px] tracking-[0.2em] text-white/55 uppercase">
-        <span>[00] ACHMAD FAQIHUDDIN, S.T.</span>
-        <span className="inline-flex items-center gap-2 text-white/85">
+      {/* Top Architectural Frame Line */}
+      <div className="relative z-10 max-w-6xl w-full mx-auto flex items-center justify-between gap-3 pb-4 border-b border-white/15 font-mono-tech text-[10px] sm:text-[11px] tracking-[0.2em] text-white/55 uppercase">
+        <span className="truncate">[00] ACHMAD FAQIHUDDIN, S.T.</span>
+        <span className="inline-flex items-center gap-2 text-white/85 shrink-0">
           <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-          AVAILABLE FOR SYSTEMS &amp; WEB
-        </span>
-        <span className="hidden sm:inline text-slate-300">
-          JKT // {String(scrollPct).padStart(3, "0")}%
+          PORTFOLIO // 2026
         </span>
       </div>
 
-      {/* Main Asymmetric 12-Column Editorial Stage */}
+      {/* Center Monumental Editorial Stage — Pure Typography & Negative Space */}
       <motion.div
-        style={{ scale: heroScale, opacity: heroOpacity }}
-        className="relative z-10 max-w-6xl w-full mx-auto my-auto py-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center will-change-transform"
+        style={{ scale: heroScale, y: heroY, opacity: heroOpacity }}
+        className="relative z-10 max-w-6xl w-full mx-auto my-auto flex flex-col justify-center will-change-transform"
       >
-        {/* Left 7 Columns: Dual-Axis Scroll-Driven Kinetic Typography + Editorial Statement */}
-        <div className="lg:col-span-7 space-y-6">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="px-3 py-1 rounded-full bg-white text-[#050507] font-mono-tech text-[10px] font-bold tracking-[0.18em] uppercase">
-              FULL-STACK DEVELOPER
-            </span>
-            <span className="px-3 py-1 rounded-full border border-white/25 text-white/80 font-mono-tech text-[10px] tracking-[0.18em] uppercase">
-              UI/UX ARCHITECT
-            </span>
-          </div>
+        {/* Role Discipline Chips */}
+        <motion.div
+          initial={{ opacity: 0, y: 14 }}
+          animate={loaded ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.55, delay: 0.1 }}
+          className="flex flex-wrap items-center gap-2 mb-5 sm:mb-7"
+        >
+          <span className="px-3.5 py-1 rounded-full bg-white text-[#050507] font-mono-tech text-[10px] sm:text-[11px] font-bold tracking-[0.18em] uppercase">
+            FULL-STACK DEVELOPER
+          </span>
+          <span className="px-3.5 py-1 rounded-full border border-white/25 text-white/80 font-mono-tech text-[10px] sm:text-[11px] tracking-[0.18em] uppercase">
+            UI/UX ARCHITECT
+          </span>
+        </motion.div>
 
-          <div className="space-y-1 overflow-hidden">
-            <motion.div
-              style={{ x: xLeft }}
-              initial={{ y: 40, opacity: 0 }}
-              animate={loaded ? { y: 0, opacity: 1 } : {}}
-              transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1], delay: 0.15 }}
-            >
-              <h1 className="font-brutal font-extrabold text-[clamp(3.6rem,12vw,8.6rem)] leading-[0.86] tracking-tight uppercase chrome-text">
-                FAQIH<span className="text-white">.</span>
-              </h1>
-            </motion.div>
-
-            <motion.div
-              style={{ x: xRight }}
-              initial={{ y: 40, opacity: 0 }}
-              animate={loaded ? { y: 0, opacity: 1 } : {}}
-              transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1], delay: 0.25 }}
-              className="flex flex-wrap items-baseline gap-3"
-            >
-              <span className="font-sharp-metal text-[clamp(2.2rem,6.5vw,4.8rem)] leading-[0.95] text-white">
-                Digital
-              </span>
-              <span className="font-brutal font-extrabold text-[clamp(1.7rem,5.5vw,4.4rem)] leading-[0.92] uppercase text-stroke-chrome">
-                SYSTEMS
-              </span>
-            </motion.div>
-          </div>
+        {/* Giant Dual-Axis Kinetic Wordmark */}
+        <div className="space-y-1 sm:space-y-2 overflow-hidden">
+          <motion.div
+            style={{ x: xTop }}
+            initial={{ clipPath: "inset(0 0 100% 0)", y: 24 }}
+            animate={loaded ? { clipPath: "inset(0 0 0% 0)", y: 0 } : {}}
+            transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1], delay: 0.16 }}
+          >
+            <h1 className="font-brutal font-extrabold text-[clamp(4.1rem,17vw,12.2rem)] leading-[0.83] tracking-tight uppercase chrome-text">
+              FAQIH<span className="text-white">.</span>
+            </h1>
+          </motion.div>
 
           <motion.div
-            initial={{ opacity: 0, y: 18 }}
-            animate={loaded ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.65, delay: 0.35 }}
-            className="pt-4 border-t border-white/15 flex flex-col sm:flex-row sm:items-center justify-between gap-5"
+            style={{ x: xBottom }}
+            initial={{ clipPath: "inset(0 0 100% 0)", y: 24 }}
+            animate={loaded ? { clipPath: "inset(0 0 0% 0)", y: 0 } : {}}
+            transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1], delay: 0.24 }}
+            className="flex flex-wrap items-baseline gap-x-4 gap-y-1"
           >
-            <p className="text-xs sm:text-sm text-white/75 max-w-md leading-relaxed">
-              Merancang aplikasi web full-stack, sistem operasional berbasis data, dan
-              antarmuka presisi di bawah{" "}
-              <span className="text-white font-semibold">NEOXS CREATIVE</span>.
-            </p>
-
-            <div className="flex items-center gap-2.5 shrink-0">
-              <a
-                href="#work"
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-white text-[#050507] font-mono-tech text-[11px] font-bold tracking-[0.15em] uppercase hover:bg-slate-200 transition-colors"
-              >
-                05 WORKS <ArrowUpRight size={14} />
-              </a>
-              <a
-                href="#about"
-                className="inline-flex items-center gap-1.5 px-4 py-3 rounded-full border border-white/25 hover:border-white text-white font-mono-tech text-[11px] tracking-[0.15em] uppercase transition-colors"
-              >
-                PROFILE
-              </a>
-            </div>
+            <span className="font-sharp-metal text-[clamp(2.4rem,8.2vw,6.2rem)] leading-[0.94] text-white">
+              Digital
+            </span>
+            <span className="font-brutal font-extrabold text-[clamp(1.9rem,7vw,5.6rem)] leading-[0.9] uppercase text-stroke-chrome">
+              PORTFOLIO
+            </span>
           </motion.div>
         </div>
 
-        {/* Right 5 Columns: Interactive 3D Pointer-Tilting Identity Monolith Slab */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.94 }}
-          animate={loaded ? { opacity: 1, scale: 1 } : {}}
-          transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1], delay: 0.25 }}
-          style={{ perspective: "1200px" }}
-          className="lg:col-span-5"
-        >
+        {/* Scroll-Expanding Architectural Divider Line */}
+        <div className="my-6 sm:my-8 w-full h-[1px] bg-white/12 overflow-hidden">
           <motion.div
-            onMouseMove={handleSlabMove}
-            onMouseLeave={handleSlabLeave}
-            style={{ rotateX, rotateY }}
-            className="relative rounded-3xl border border-white/25 bg-[#0a0b10]/90 p-6 sm:p-7 shadow-[0_30px_80px_rgba(0,0,0,0.88)] overflow-hidden select-none"
-          >
-            {/* Dynamic Pointer Spotlight */}
-            <motion.div
-              style={{ background: spotlightBg }}
-              className="pointer-events-none absolute inset-0"
-            />
+            style={{ width: lineExpand }}
+            className="h-full bg-white/75 will-change-transform"
+          />
+        </div>
 
-            <div className="relative z-10 flex items-center justify-between font-mono-tech text-[10px] tracking-[0.18em] text-white/55 uppercase pb-4 border-b border-white/10">
-              <span>ENGINEER DOSSIER</span>
-              <span>S.T. — UHAMKA</span>
-            </div>
+        {/* Personal Portfolio Statement & Clean Action Row */}
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          animate={loaded ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.65, delay: 0.34 }}
+          className="flex flex-col md:flex-row md:items-end justify-between gap-6"
+        >
+          <p className="text-sm sm:text-base text-white/75 max-w-xl leading-relaxed">
+            Portofolio personal{" "}
+            <span className="text-white font-semibold">Achmad Faqihuddin, S.T.</span>{" "}
+            — merancang aplikasi web full-stack, sistem operasional berbasis data,
+            dan antarmuka digital presisi dari Jakarta.
+          </p>
 
-            <div className="relative z-10 py-6 flex items-center gap-4">
-              <div className="w-16 h-16 rounded-2xl bg-white/[0.04] border border-white/15 flex items-center justify-center shrink-0">
-                <InstantLogoAsset className="w-11 h-11" />
-              </div>
-              <div className="min-w-0">
-                <h2 className="font-brutal font-extrabold text-lg sm:text-xl uppercase text-white leading-tight truncate">
-                  ACHMAD FAQIHUDDIN
-                </h2>
-                <p className="font-mono-tech text-[11px] text-slate-300 mt-0.5">
-                  Full-Stack &amp; UI/UX Engineer
-                </p>
-                <p className="font-mono-tech text-[10px] text-white/50 mt-1">
-                  Jakarta, Indonesia
-                </p>
-              </div>
-            </div>
-
-            {/* Telemetry Mini Metrics Grid */}
-            <div className="relative z-10 grid grid-cols-3 gap-2 pt-4 border-t border-white/10 font-mono-tech">
-              <div className="p-2.5 rounded-xl bg-white/[0.03] border border-white/10">
-                <span className="block text-[9px] text-white/45 uppercase">DEPLOYED</span>
-                <span className="text-sm font-bold text-white">05 APPS</span>
-              </div>
-              <div className="p-2.5 rounded-xl bg-white/[0.03] border border-white/10">
-                <span className="block text-[9px] text-white/45 uppercase">CERTIFIED</span>
-                <span className="text-sm font-bold text-sky-300">MOS 16</span>
-              </div>
-              <div className="p-2.5 rounded-xl bg-white/[0.03] border border-white/10">
-                <span className="block text-[9px] text-white/45 uppercase">TOEFL ITP</span>
-                <span className="text-sm font-bold text-amber-300">630</span>
-              </div>
-            </div>
-          </motion.div>
+          <div className="flex flex-wrap items-center gap-3 shrink-0">
+            <a
+              href="#work"
+              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-white text-[#050507] font-mono-tech text-[11px] font-bold tracking-[0.16em] uppercase hover:bg-slate-200 transition-colors"
+            >
+              EXPLORE 05 WORKS <ArrowUpRight size={15} />
+            </a>
+            <a
+              href="#about"
+              className="inline-flex items-center gap-2 px-5 py-3.5 rounded-full border border-white/25 hover:border-white text-white font-mono-tech text-[11px] tracking-[0.16em] uppercase transition-colors"
+            >
+              ABOUT ME
+            </a>
+          </div>
         </motion.div>
       </motion.div>
 
-      {/* Bottom Minimalist Hairline Index Bar (Replaces Generic Solid Tape) */}
+      {/* Bottom Architectural Footer Hairline (Zero Truncation on Mobile) */}
       <div className="relative z-10 max-w-6xl w-full mx-auto pt-4 border-t border-white/15 flex items-center justify-between gap-4 font-mono-tech text-[10px] tracking-[0.2em] text-white/50 uppercase">
-        <span className="truncate">
-          01 WORK • 02 ABOUT • 03 CREDENTIALS • 04 CONTACT
-        </span>
-        <span className="shrink-0 text-white/80">SCROLL TO EXPLORE ↓</span>
+        <span>JAKARTA — {String(scrollPct).padStart(3, "0")}%</span>
+        <span className="text-white/80">SCROLL TO EXPLORE ↓</span>
       </div>
     </section>
   );
@@ -1075,7 +1011,6 @@ function ExpandingAboutSection() {
       id="about"
       className="relative z-20 bg-[#07080b] border-t border-white/15 py-24 sm:py-32 px-4 sm:px-10 overflow-hidden"
     >
-      {/* Scroll-Driven Kinetic Background Watermark */}
       <motion.div
         style={{ x: watermarkX }}
         aria-hidden="true"
@@ -1105,7 +1040,6 @@ function ExpandingAboutSection() {
           </span>
         </motion.div>
 
-        {/* Horizontal Expanding Cards (01 / 04 – 04 / 04) */}
         <motion.div
           initial={{ opacity: 0, y: 36 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -1198,7 +1132,6 @@ function ExpandingAboutSection() {
         </motion.div>
       </div>
 
-      {/* Expanded Detail Modal */}
       <AnimatePresence>
         {modalCard && (
           <motion.div
@@ -1251,7 +1184,7 @@ function ExpandingAboutSection() {
   );
 }
 
-// 03. CREDENTIALS & EXPERIENCE — FRAMER STICKY TELEMETRY INSPECTOR + KINETIC CARDS
+// 03. CREDENTIALS & EXPERIENCE — STICKY TELEMETRY INSPECTOR + KINETIC CARDS
 function StickyTelemetryDossierSection() {
   const sectionRef = useRef(null);
   const [selectedIdx, setSelectedIdx] = useState(0);
@@ -1299,10 +1232,8 @@ function StickyTelemetryDossierSection() {
         </motion.div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          {/* Left Sticky Live Telemetry Inspector Panel */}
           <div className="lg:col-span-5 lg:sticky lg:top-24">
             <div className="relative rounded-3xl chrome-bevel border border-white/25 p-6 sm:p-7 overflow-hidden">
-              {/* Scroll-Linked Vertical Spine */}
               <div className="absolute left-0 inset-y-0 w-1 bg-white/10">
                 <motion.div
                   style={{ scaleY: spineScaleY, transformOrigin: "top" }}
@@ -1362,7 +1293,6 @@ function StickyTelemetryDossierSection() {
             </div>
           </div>
 
-          {/* Right Staggered Kinetic Track Cards */}
           <div className="lg:col-span-7 space-y-3">
             {DOSSIER_ITEMS.map((item, idx) => {
               const isSelected = selectedIdx === idx;
@@ -1460,7 +1390,6 @@ function ContactSpotlightSection({ formData, setFormData, handleSubmit, sent }) 
       className="relative z-20 bg-[#07080b] border-t border-white/15 pt-24 pb-20 px-4 sm:px-10 overflow-hidden"
     >
       <div className="max-w-5xl mx-auto">
-        {/* Split-Curtain Converging Headline */}
         <div className="mb-12">
           <span className="font-mono-tech text-[10px] sm:text-[11px] tracking-[0.22em] text-slate-400 uppercase block mb-2">
             (04) DIRECT DISPATCH &amp; CHANNELS
@@ -1484,7 +1413,6 @@ function ContactSpotlightSection({ formData, setFormData, handleSubmit, sent }) 
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-          {/* Left 6 Cols: Interactive Spotlight Channel Bento Grid */}
           <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-3 content-start">
             {SOCIALS.map((s, idx) => (
               <motion.a
@@ -1535,7 +1463,6 @@ function ContactSpotlightSection({ formData, setFormData, handleSubmit, sent }) 
             ))}
           </div>
 
-          {/* Right 6 Cols: Elevated Transmit Brief Console */}
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -1556,7 +1483,6 @@ function ContactSpotlightSection({ formData, setFormData, handleSubmit, sent }) 
                 </span>
               </div>
 
-              {/* Topic Selector Pills */}
               <div>
                 <span className="block font-mono-tech text-[10px] tracking-[0.18em] text-white/50 uppercase mb-2">
                   00 // PILIH TOPIK
@@ -1642,7 +1568,7 @@ function ContactSpotlightSection({ formData, setFormData, handleSubmit, sent }) 
   );
 }
 
-// 05. FOOTER — KINETIC HORIZON MONOLITH + REAL-TIME JAKARTA CLOCK + MAGNETIC TOP THRUSTER
+// 05. FOOTER — KINETIC HORIZON MONOLITH + REAL-TIME JAKARTA CLOCK + TOP THRUSTER
 function KineticMonolithFooter() {
   const footerRef = useRef(null);
   const [jakartaTime, setJakartaTime] = useState("");
@@ -1696,7 +1622,6 @@ function KineticMonolithFooter() {
       className="relative z-20 bg-[#050507] border-t border-white/20 pt-14 pb-8 px-4 sm:px-10 overflow-hidden select-none"
     >
       <div className="max-w-6xl mx-auto">
-        {/* Top Horizon Telemetry & Navigation Bar */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6 pb-10 border-b border-white/15">
           <div className="flex items-center gap-3.5">
             <InstantLogoAsset className="w-11 h-11" />
@@ -1705,7 +1630,7 @@ function KineticMonolithFooter() {
                 ACHMAD FAQIHUDDIN, S.T.
               </p>
               <p className="font-mono-tech text-[10px] tracking-[0.16em] text-white/55 uppercase">
-                NEOXS CREATIVE • FQH STUDIO
+                FULL-STACK DEVELOPER &amp; UI/UX ARCHITECT
               </p>
             </div>
           </div>
@@ -1734,12 +1659,10 @@ function KineticMonolithFooter() {
           </button>
         </div>
 
-        {/* Center Interactive Kinetic Dual-Plane Wordmark */}
         <motion.div
           style={{ scale: wordmarkScale, y: wordmarkY }}
           className="relative py-8 sm:py-12 flex items-center justify-center overflow-hidden"
         >
-          {/* Back Outlined Echo Layer */}
           <motion.span
             style={{ x: backLayerX }}
             aria-hidden="true"
@@ -1748,7 +1671,6 @@ function KineticMonolithFooter() {
             FAQIH.
           </motion.span>
 
-          {/* Foreground Sharp-Metal Chrome Wordmark */}
           <motion.div
             style={{ x: frontLayerX }}
             className="relative z-10 font-sharp-metal text-[clamp(5.2rem,24vw,15rem)] leading-[0.82] chrome-text"
@@ -1757,7 +1679,6 @@ function KineticMonolithFooter() {
           </motion.div>
         </motion.div>
 
-        {/* Bottom Coordinates & Real-Time Jakarta Clock */}
         <div className="pt-6 border-t border-white/15 flex flex-wrap items-center justify-between gap-3 font-mono-tech text-[10px] tracking-[0.2em] text-white/55 uppercase">
           <span>JAKARTA, INDONESIA • 6.2088° S, 106.8456° E</span>
           <span className="text-white font-semibold tabular-nums">
@@ -1873,7 +1794,7 @@ export default function App() {
         </nav>
       </header>
 
-      {/* 00. Asymmetric Architectural Hero */}
+      {/* 00. Pure Monumental Typographic Hero (Zero Extra Cards) */}
       <HeroArchitecturalSection
         heroRef={heroRef}
         loaded={loaded}
