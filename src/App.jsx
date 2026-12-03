@@ -30,7 +30,7 @@ const PROJECTS = [
     stack: ["PHP", "MySQL", "Chart Analytics", "Excel & PDF Export"],
     summary:
       "Sistem informasi manajemen operasional dapur SPPG Babali dengan antarmuka publik, dashboard admin, visualisasi data distribusi, serta ekspor laporan Excel & PDF terformat.",
-    accent: "#ccff00",
+    accent: "#38bdf8",
   },
   {
     id: "02",
@@ -43,7 +43,7 @@ const PROJECTS = [
     stack: ["HTML5 / CSS3", "JavaScript", "UI/UX Design", "Netlify"],
     summary:
       "Website resmi studio kreatif independen untuk layanan pengembangan website UMKM, desain antarmuka modern, poster digital, dan identitas visual brand.",
-    accent: "#38bdf8",
+    accent: "#e2e8f0",
   },
   {
     id: "03",
@@ -90,7 +90,7 @@ const ABOUT_LINES = [
   "SAYA MERANCANG SISTEM WEB PRESISI",
   "YANG MENYATUKAN REKAYASA DATA,",
   "ARSITEKTUR FULL-STACK, DAN",
-  "ANTARMUKA DIGITAL BERKARAKTER.",
+  "ESTETIKA DIGITAL BERKARAKTER.",
 ];
 
 const CLI_RESPONSES = {
@@ -109,7 +109,7 @@ const CLI_RESPONSES = {
     "DEGREE   : Sarjana Teknik Informatika — UHAMKA (2025)",
     "BASED IN : Jakarta, Indonesia",
     "ROLE     : Full-Stack Web Developer, UI/UX Designer & Operational Admin",
-    "STUDIO   : NEOXS CREATIVE",
+    "STUDIO   : NEOXS CREATIVE & FQH Studio",
   ],
   projects: [
     "01. SPPG Dapur MBG   -> https://dapurbabali-demo.42web.io",
@@ -203,6 +203,232 @@ const SOCIALS = [
   { label: "INSTAGRAM", value: "@neoxs_creative", href: "https://www.instagram.com/neoxs_creative/" },
 ];
 
+// FOUR-POINT SIGNATURE SPARKLE SVG (MATCHES USER'S CHROME MONOGRAM STAR)
+function ChromeStar({ className = "w-4 h-4" }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+      <path
+        d="M12 1L14.6 9.4L23 12L14.6 14.6L12 23L9.4 14.6L1 12L9.4 9.4L12 1Z"
+        fill="url(#chromeStarGrad)"
+      />
+      <defs>
+        <linearGradient id="chromeStarGrad" x1="1" y1="1" x2="23" y2="23" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#FFFFFF" />
+          <stop offset="55%" stopColor="#CBD5E1" />
+          <stop offset="100%" stopColor="#64748B" />
+        </linearGradient>
+      </defs>
+    </svg>
+  );
+}
+
+// CHROME "F" MONOGRAM COMPONENT (LOADS public/assets/img/Logo.png + AUTO-CROPS FAVICON)
+function ForgedChromeMonogram({ className = "w-28 h-28" }) {
+  const [processedUrl, setProcessedUrl] = useState(null);
+
+  useEffect(() => {
+    let active = true;
+    const base = import.meta.env.BASE_URL || "/";
+    const candidates = [
+      `${base}assets/img/Logo.png`,
+      `${base}assets/img/logo.png`,
+      `${base}logo.png`,
+    ];
+
+    const tryLoad = (idx) => {
+      if (idx >= candidates.length) return;
+      const img = new Image();
+      img.crossOrigin = "anonymous";
+      img.onload = () => {
+        if (!active) return;
+        try {
+          const canvas = document.createElement("canvas");
+          const size = 256;
+          canvas.width = size;
+          canvas.height = size;
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, size, size);
+
+          const imgData = ctx.getImageData(0, 0, size, size);
+          const d = imgData.data;
+          let minX = size, minY = size, maxX = 0, maxY = 0;
+
+          // Strip white background & detect tight bounding box of metallic F
+          for (let y = 0; y < size; y++) {
+            for (let x = 0; x < size; x++) {
+              const i = (y * size + x) * 4;
+              const r = d[i], g = d[i + 1], b = d[i + 2];
+              const brightness = (r + g + b) / 3;
+              if (brightness > 238) {
+                d[i + 3] = 0;
+              } else {
+                d[i] = Math.min(255, r + 35);
+                d[i + 1] = Math.min(255, g + 38);
+                d[i + 2] = Math.min(255, b + 44);
+                if (x < minX) minX = x;
+                if (x > maxX) maxX = x;
+                if (y < minY) minY = y;
+                if (y > maxY) maxY = y;
+              }
+            }
+          }
+          ctx.putImageData(imgData, 0, 0);
+
+          if (maxX > minX && maxY > minY) {
+            const cropW = maxX - minX;
+            const cropH = maxY - minY;
+            const out = document.createElement("canvas");
+            out.width = 256;
+            out.height = 256;
+            const octx = out.getContext("2d");
+            const scale = Math.min(236 / cropW, 236 / cropH);
+            const dw = cropW * scale;
+            const dh = cropH * scale;
+            octx.drawImage(
+              canvas,
+              minX,
+              minY,
+              cropW,
+              cropH,
+              (256 - dw) / 2,
+              (256 - dh) / 2,
+              dw,
+              dh
+            );
+            const dataUrl = out.toDataURL("image/png");
+            setProcessedUrl(dataUrl);
+
+            // Generate crisp full-bleed dark-framed browser tab favicon
+            const favCanvas = document.createElement("canvas");
+            favCanvas.width = 64;
+            favCanvas.height = 64;
+            const fctx = favCanvas.getContext("2d");
+            fctx.fillStyle = "#08090c";
+            fctx.beginPath();
+            fctx.roundRect(0, 0, 64, 64, 16);
+            fctx.fill();
+            fctx.strokeStyle = "rgba(226, 232, 240, 0.5)";
+            fctx.lineWidth = 2;
+            fctx.stroke();
+            fctx.drawImage(out, 2, 2, 60, 60);
+
+            document.querySelectorAll("link[rel*='icon']").forEach((el) => el.remove());
+            const link = document.createElement("link");
+            link.rel = "icon";
+            link.type = "image/png";
+            link.href = favCanvas.toDataURL("image/png");
+            document.head.appendChild(link);
+          }
+        } catch {
+          // Fallback to vector emblem if needed
+        }
+      };
+      img.onerror = () => tryLoad(idx + 1);
+      img.src = candidates[idx];
+    };
+
+    tryLoad(0);
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  if (processedUrl) {
+    return (
+      <img
+        src={processedUrl}
+        alt="Faqih Chrome Monogram"
+        className={`${className} object-contain drop-shadow-[0_12px_28px_rgba(255,255,255,0.22)] select-none`}
+        draggable={false}
+      />
+    );
+  }
+
+  return (
+    <svg viewBox="0 0 200 200" fill="none" className={className} aria-label="F Monogram">
+      <defs>
+        <linearGradient id="metalF" x1="30" y1="20" x2="170" y2="180" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#FFFFFF" />
+          <stop offset="35%" stopColor="#CBD5E1" />
+          <stop offset="68%" stopColor="#64748B" />
+          <stop offset="100%" stopColor="#F8FAFC" />
+        </linearGradient>
+        <linearGradient id="slashOrbit" x1="20" y1="140" x2="180" y2="50" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#475569" />
+          <stop offset="50%" stopColor="#FFFFFF" />
+          <stop offset="100%" stopColor="#94A3B8" />
+        </linearGradient>
+      </defs>
+      <circle cx="100" cy="100" r="82" stroke="url(#slashOrbit)" strokeWidth="2" strokeDasharray="340 80" />
+      <path d="M54 38H156L142 64H88V92H134L122 114H88V166L58 176L66 56L54 38Z" fill="url(#metalF)" />
+      <path d="M34 138C56 106 104 88 158 88C124 98 76 118 46 152L34 138Z" fill="url(#slashOrbit)" />
+      <path d="M158 112L161.5 123.5L173 127L161.5 130.5L158 142L154.5 130.5L143 127L154.5 123.5L158 112Z" fill="#FFFFFF" />
+    </svg>
+  );
+}
+
+// INTERACTIVE 3D CHROME RELIC CARD IN HERO
+function HeroChromeRelic() {
+  const [tilt, setTilt] = useState({ rx: 4, ry: -6, gx: 50, gy: 35 });
+
+  const handleMove = (e) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const cx = e.touches ? e.touches[0].clientX : e.clientX;
+    const cy = e.touches ? e.touches[0].clientY : e.clientY;
+    const px = (cx - rect.left) / rect.width;
+    const py = (cy - rect.top) / rect.height;
+    setTilt({
+      rx: (0.5 - py) * 26,
+      ry: (px - 0.5) * 28,
+      gx: px * 100,
+      gy: py * 100,
+    });
+  };
+
+  const resetTilt = () => setTilt({ rx: 4, ry: -6, gx: 50, gy: 35 });
+
+  return (
+    <div
+      onMouseMove={handleMove}
+      onMouseLeave={resetTilt}
+      onTouchMove={handleMove}
+      onTouchEnd={resetTilt}
+      style={{ perspective: "1100px" }}
+      className="relative w-56 h-56 sm:w-64 sm:h-64 mx-auto cursor-grab active:cursor-grabbing select-none"
+    >
+      <motion.div
+        animate={{ rotateX: tilt.rx, rotateY: tilt.ry }}
+        transition={{ type: "spring", stiffness: 220, damping: 20 }}
+        style={{ transformStyle: "preserve-3d" }}
+        className="relative w-full h-full rounded-[2rem] chrome-bevel border border-white/20 flex items-center justify-center overflow-hidden"
+      >
+        <div
+          style={{
+            background: `radial-gradient(circle 160px at ${tilt.gx}% ${tilt.gy}%, rgba(255,255,255,0.22), transparent 72%)`,
+          }}
+          className="pointer-events-none absolute inset-0"
+        />
+
+        <div className="pointer-events-none absolute inset-4 rounded-full border border-dashed border-white/20 animate-orbit-slow" />
+        <div className="pointer-events-none absolute inset-8 rounded-full border border-white/10 animate-orbit-reverse" />
+
+        <span className="absolute top-3.5 left-4 font-mono-tech text-[9px] text-white/45 tracking-[0.2em]">
+          FQH // 01
+        </span>
+        <ChromeStar className="absolute top-3.5 right-4 w-3.5 h-3.5 opacity-80" />
+
+        <div style={{ transform: "translateZ(36px)" }} className="relative z-10">
+          <ForgedChromeMonogram className="w-32 h-32 sm:w-36 sm:h-36" />
+        </div>
+
+        <span className="absolute bottom-3 inset-x-0 text-center font-mono-tech text-[8.5px] tracking-[0.24em] text-white/45 uppercase">
+          TOUCH / TILT RELIC
+        </span>
+      </motion.div>
+    </div>
+  );
+}
+
 function WebsiteScreenshot({ project }) {
   const primaryShot = `https://s0.wp.com/mshots/v1/${encodeURIComponent(
     project.url
@@ -222,9 +448,9 @@ function WebsiteScreenshot({ project }) {
   };
 
   return (
-    <div className="relative w-full h-full bg-[#0b0b0f] overflow-hidden select-none">
+    <div className="relative w-full h-full bg-[#0a0b0e] overflow-hidden select-none">
       {!imgLoaded && !failedAll && (
-        <div className="absolute inset-0 flex flex-col items-center justify-center bg-[#0d0d12] animate-pulse">
+        <div className="absolute inset-0 flex flex-col items-center justify-center bg-[#0c0d11] animate-pulse">
           <Globe size={24} style={{ color: project.accent }} className="mb-2 opacity-80" />
           <span className="font-mono-tech text-[10px] tracking-[0.2em] text-white/50 uppercase">
             LOADING LIVE SNAPSHOT...
@@ -244,14 +470,14 @@ function WebsiteScreenshot({ project }) {
           }`}
         />
       ) : (
-        <div className="w-full h-full flex flex-col items-center justify-center p-6 text-center bg-[#0d0d12]">
+        <div className="w-full h-full flex flex-col items-center justify-center p-6 text-center bg-[#0c0d11]">
           <Globe size={28} style={{ color: project.accent }} className="mb-3" />
           <p className="font-brutal font-bold text-xl text-white uppercase">{project.title}</p>
           <p className="font-mono-tech text-xs text-white/50 mt-1">{project.domain}</p>
         </div>
       )}
 
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#050505] via-[#050505]/30 to-black/45" />
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#040406] via-[#040406]/35 to-black/45" />
     </div>
   );
 }
@@ -350,15 +576,12 @@ function DeckCard({ project, index, total, progress }) {
             WebkitBackfaceVisibility: "hidden",
             pointerEvents: flipped ? "none" : "auto",
           }}
-          className="absolute inset-0 rounded-3xl border border-white/25 overflow-hidden bg-[#08080a] shadow-[0_30px_90px_rgba(0,0,0,0.92)]"
+          className="absolute inset-0 rounded-3xl border border-white/25 overflow-hidden bg-[#08090c] shadow-[0_30px_90px_rgba(0,0,0,0.92)]"
         >
           <WebsiteScreenshot project={project} />
 
           <div className="absolute top-4 inset-x-4 flex items-center justify-between gap-2">
-            <span
-              style={{ backgroundColor: project.accent }}
-              className="px-3 py-1 rounded-full text-[#050505] font-mono-tech text-[10px] font-bold tracking-[0.16em] uppercase"
-            >
+            <span className="px-3 py-1 rounded-full bg-white text-[#040406] font-mono-tech text-[10px] font-bold tracking-[0.16em] uppercase">
               {project.code}
             </span>
             <span className="px-3 py-1 rounded-full bg-black/75 backdrop-blur-md border border-white/15 font-mono-tech text-[10px] text-white/85 truncate max-w-[200px]">
@@ -396,7 +619,7 @@ function DeckCard({ project, index, total, progress }) {
             WebkitBackfaceVisibility: "hidden",
             pointerEvents: flipped ? "auto" : "none",
           }}
-          className="absolute inset-0 rounded-3xl border border-white/25 bg-[#09090c] p-6 sm:p-9 flex flex-col justify-between shadow-[0_30px_90px_rgba(0,0,0,0.92)]"
+          className="absolute inset-0 rounded-3xl border border-white/25 chrome-bevel p-6 sm:p-9 flex flex-col justify-between"
         >
           <div className="flex items-center justify-between font-mono-tech text-[10px] sm:text-[11px] tracking-[0.2em] uppercase">
             <span style={{ color: project.accent }}>PROJECT SPECIFICATION</span>
@@ -429,8 +652,7 @@ function DeckCard({ project, index, total, progress }) {
               target="_blank"
               rel="noopener noreferrer"
               onClick={(e) => e.stopPropagation()}
-              style={{ backgroundColor: project.accent }}
-              className="inline-flex items-center gap-2 px-5 py-3 rounded-xl text-[#050505] font-mono-tech text-xs font-bold tracking-[0.15em] uppercase hover:opacity-90 transition-opacity"
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white text-[#040406] font-mono-tech text-xs font-bold tracking-[0.15em] uppercase hover:bg-slate-200 transition-colors"
             >
               VISIT LIVE WEBSITE <ArrowUpRight size={15} />
             </a>
@@ -448,7 +670,7 @@ function DeckCard({ project, index, total, progress }) {
   );
 }
 
-// LIQUID INK FILL LINE THAT FILLS 100% ON SCROLL
+// LIQUID SILVER FILL LINE THAT FILLS 100% ON SCROLL
 function LiquidFillLine({ text, index, total, progress }) {
   const step = 0.82 / total;
   const start = index * step;
@@ -458,19 +680,20 @@ function LiquidFillLine({ text, index, total, progress }) {
 
   return (
     <div className="relative block overflow-visible">
-      <span className="block font-brutal font-extrabold text-[clamp(1.3rem,4.5vw,3.35rem)] uppercase leading-[1.15] text-white/15 select-none">
+      <span className="block font-brutal font-extrabold text-[clamp(1.25rem,4.4vw,3.25rem)] uppercase leading-[1.15] text-white/15 select-none">
         {text}
       </span>
       <motion.span
         style={{
-          backgroundImage: "linear-gradient(90deg, #ccff00 0%, #ffffff 35%, #ffffff 100%)",
+          backgroundImage:
+            "linear-gradient(90deg, #94a3b8 0%, #ffffff 30%, #e2e8f0 70%, #ffffff 100%)",
           backgroundRepeat: "no-repeat",
           backgroundSize: bgSize,
           WebkitBackgroundClip: "text",
           backgroundClip: "text",
           color: "transparent",
         }}
-        className="absolute inset-0 block font-brutal font-extrabold text-[clamp(1.3rem,4.5vw,3.35rem)] uppercase leading-[1.15] will-change-transform"
+        className="absolute inset-0 block font-brutal font-extrabold text-[clamp(1.25rem,4.4vw,3.25rem)] uppercase leading-[1.15] will-change-transform"
       >
         {text}
       </motion.span>
@@ -511,22 +734,22 @@ function InteractiveCliTerminal() {
   }, [history]);
 
   return (
-    <div className="mt-14 rounded-2xl bg-[#08080a] border border-white/15 overflow-hidden">
-      <div className="px-4 sm:px-6 py-3 bg-[#101014] border-b border-white/10 flex flex-wrap items-center justify-between gap-2">
+    <div className="mt-14 rounded-2xl chrome-bevel border border-white/15 overflow-hidden">
+      <div className="px-4 sm:px-6 py-3 bg-white/[0.03] border-b border-white/10 flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2">
           <span className="w-2.5 h-2.5 rounded-full bg-white/25" />
-          <span className="w-2.5 h-2.5 rounded-full bg-white/25" />
-          <span className="w-2.5 h-2.5 rounded-full bg-[#ccff00]" />
+          <span className="w-2.5 h-2.5 rounded-full bg-white/45" />
+          <span className="w-2.5 h-2.5 rounded-full bg-white" />
           <span className="ml-2 font-mono-tech text-[11px] text-white/60">
             faqih@jakarta:~/system — bash
           </span>
         </div>
-        <span className="font-mono-tech text-[10px] tracking-[0.16em] text-[#ccff00] uppercase flex items-center gap-1.5">
+        <span className="font-mono-tech text-[10px] tracking-[0.16em] text-slate-300 uppercase flex items-center gap-1.5">
           <Terminal size={12} /> INTERACTIVE CLI
         </span>
       </div>
 
-      <div className="px-4 sm:px-6 py-3 bg-[#0b0b0f] border-b border-white/10 flex flex-wrap gap-2">
+      <div className="px-4 sm:px-6 py-3 bg-[#07080b] border-b border-white/10 flex flex-wrap gap-2">
         {[
           "whoami",
           "projects",
@@ -540,7 +763,7 @@ function InteractiveCliTerminal() {
             key={cmd}
             type="button"
             onClick={() => runCommand(cmd)}
-            className="px-3 py-1.5 rounded-md bg-white/[0.04] hover:bg-[#ccff00] hover:text-[#050505] border border-white/10 font-mono-tech text-[11px] text-[#ccff00] font-semibold transition-colors inline-flex items-center gap-1.5"
+            className="px-3 py-1.5 rounded-md bg-white/[0.04] hover:bg-white hover:text-[#040406] border border-white/15 font-mono-tech text-[11px] text-slate-200 font-semibold transition-colors inline-flex items-center gap-1.5"
           >
             <Play size={10} /> {cmd}
           </button>
@@ -554,16 +777,16 @@ function InteractiveCliTerminal() {
         {history.length === 0 && (
           <p className="text-white/40">
             Terminal bersih. Klik perintah di atas atau ketik{" "}
-            <span className="text-[#ccff00]">help</span>.
+            <span className="text-white">help</span>.
           </p>
         )}
         {history.map((entry, idx) => (
           <div key={idx} className="space-y-1.5">
-            <div className="flex items-center gap-2 text-[#ccff00]">
+            <div className="flex items-center gap-2 text-slate-300">
               <span>faqih@jakarta:~$</span>
               <span className="text-white font-semibold">{entry.cmd}</span>
             </div>
-            <div className="pl-3 border-l border-[#ccff00]/40 space-y-1 text-white/85">
+            <div className="pl-3 border-l border-white/30 space-y-1 text-white/85">
               {entry.lines.map((line, lIdx) => (
                 <p key={lIdx} className="leading-relaxed break-words">
                   {line}
@@ -579,9 +802,9 @@ function InteractiveCliTerminal() {
           e.preventDefault();
           runCommand(input);
         }}
-        className="px-4 sm:px-6 py-3 bg-[#0b0b0f] border-t border-white/10 flex items-center gap-2 font-mono-tech text-xs"
+        className="px-4 sm:px-6 py-3 bg-[#07080b] border-t border-white/10 flex items-center gap-2 font-mono-tech text-xs"
       >
-        <span className="text-[#ccff00] shrink-0">$</span>
+        <span className="text-white shrink-0">✦</span>
         <input
           type="text"
           value={input}
@@ -591,7 +814,7 @@ function InteractiveCliTerminal() {
         />
         <button
           type="submit"
-          className="px-3 py-1 rounded bg-[#ccff00] text-[#050505] font-bold text-[10px] uppercase shrink-0"
+          className="px-3 py-1 rounded bg-white text-[#040406] font-bold text-[10px] uppercase shrink-0"
         >
           RUN
         </button>
@@ -608,10 +831,10 @@ function KineticLedgerSection() {
     <div className="mt-20">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-8">
         <div>
-          <span className="font-mono-tech text-[10px] sm:text-[11px] tracking-[0.22em] text-[#ccff00] uppercase block mb-1">
+          <span className="font-mono-tech text-[10px] sm:text-[11px] tracking-[0.22em] text-slate-400 uppercase block mb-1">
             (03) VERIFIED DOSSIER &amp; TRACK RECORD
           </span>
-          <h3 className="font-brutal font-extrabold text-2xl sm:text-4xl uppercase text-white">
+          <h3 className="font-brutal font-extrabold text-2xl sm:text-4xl uppercase chrome-text">
             CREDENTIALS &amp; EXPERIENCE
           </h3>
         </div>
@@ -636,14 +859,16 @@ function KineticLedgerSection() {
               }}
               onClick={() => setOpenIndex(isOpen ? -1 : idx)}
               className={`group cursor-pointer transition-colors duration-300 ${
-                isOpen ? "bg-[#ccff00] text-[#050505]" : "hover:bg-white/[0.04] text-white"
+                isOpen
+                  ? "bg-gradient-to-r from-white via-slate-100 to-slate-200 text-[#040406]"
+                  : "hover:bg-white/[0.04] text-white"
               }`}
             >
               <div className="px-4 sm:px-6 py-5 sm:py-6 flex items-center justify-between gap-4">
                 <div className="flex items-baseline gap-4 sm:gap-7 min-w-0">
                   <span
                     className={`font-mono-tech text-xs sm:text-sm font-bold shrink-0 ${
-                      isOpen ? "text-[#050505]" : "text-[#ccff00]"
+                      isOpen ? "text-[#040406]" : "text-slate-400"
                     }`}
                   >
                     /{item.index}
@@ -651,7 +876,7 @@ function KineticLedgerSection() {
                   <div className="min-w-0">
                     <span
                       className={`font-mono-tech text-[10px] tracking-[0.18em] uppercase block mb-1 ${
-                        isOpen ? "text-[#050505]/75" : "text-white/45"
+                        isOpen ? "text-[#040406]/70" : "text-white/45"
                       }`}
                     >
                       {item.tag}
@@ -666,7 +891,7 @@ function KineticLedgerSection() {
                   <span
                     className={`hidden md:inline-block px-3 py-1 rounded-full font-mono-tech text-[10px] font-bold uppercase ${
                       isOpen
-                        ? "bg-[#050505] text-[#ccff00]"
+                        ? "bg-[#040406] text-white"
                         : "bg-white/10 text-white/75"
                     }`}
                   >
@@ -675,7 +900,7 @@ function KineticLedgerSection() {
                   <span
                     className={`w-8 h-8 rounded-full flex items-center justify-center border transition-transform ${
                       isOpen
-                        ? "border-[#050505] bg-[#050505] text-[#ccff00]"
+                        ? "border-[#040406] bg-[#040406] text-white"
                         : "border-white/20 text-white"
                     }`}
                   >
@@ -693,11 +918,11 @@ function KineticLedgerSection() {
                     transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
                     className="overflow-hidden"
                   >
-                    <div className="px-4 sm:px-6 pb-6 pt-1 sm:pl-16 border-t border-[#050505]/15">
-                      <p className="font-mono-tech text-xs font-bold uppercase tracking-[0.12em] text-[#050505]/80 mb-2">
+                    <div className="px-4 sm:px-6 pb-6 pt-1 sm:pl-16 border-t border-[#040406]/15">
+                      <p className="font-mono-tech text-xs font-bold uppercase tracking-[0.12em] text-[#040406]/80 mb-2">
                         {item.org} — [{item.metric}]
                       </p>
-                      <p className="text-sm sm:text-base font-medium text-[#050505]/90 max-w-3xl leading-relaxed">
+                      <p className="text-sm sm:text-base font-medium text-[#040406]/90 max-w-3xl leading-relaxed">
                         {item.desc}
                       </p>
                     </div>
@@ -715,7 +940,6 @@ function KineticLedgerSection() {
 export default function App() {
   const [count, setCount] = useState(0);
   const [loaded, setLoaded] = useState(false);
-  const [spot, setSpot] = useState({ x: 50, y: 45 });
   const [formData, setFormData] = useState({ name: "", email: "", message: "" });
   const [sent, setSent] = useState(false);
 
@@ -752,9 +976,8 @@ export default function App() {
     offset: ["start start", "end start"],
   });
   const smoothHero = useSpring(heroScroll, { stiffness: 160, damping: 26 });
-  const heroSkew = useTransform(smoothHero, [0, 1], [0, -6]);
-  const heroLeftX = useTransform(smoothHero, [0, 1], ["0%", "-18%"]);
-  const heroRightX = useTransform(smoothHero, [0, 1], ["0%", "18%"]);
+  const heroLeftX = useTransform(smoothHero, [0, 1], ["0%", "-14%"]);
+  const heroRightX = useTransform(smoothHero, [0, 1], ["0%", "14%"]);
   const heroOpacity = useTransform(smoothHero, [0, 0.85], [1, 0]);
 
   const { scrollYProgress: deckScroll } = useScroll({
@@ -777,20 +1000,9 @@ export default function App() {
     target: footerRef,
     offset: ["start end", "end end"],
   });
-  const layer1X = useTransform(footerScroll, [0, 1], ["-3.5%", "0%"]);
-  const layer2X = useTransform(footerScroll, [0, 1], ["3.5%", "0%"]);
-  const layer3Y = useTransform(footerScroll, [0, 1], [18, 0]);
-
-  const handleHeroPointer = (e) => {
-    if (!heroRef.current) return;
-    const rect = heroRef.current.getBoundingClientRect();
-    const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-    const clientY = e.touches ? e.touches[0].clientY : e.clientY;
-    setSpot({
-      x: ((clientX - rect.left) / rect.width) * 100,
-      y: ((clientY - rect.top) / rect.height) * 100,
-    });
-  };
+  const layer1X = useTransform(footerScroll, [0, 1], ["-3%", "0%"]);
+  const layer2X = useTransform(footerScroll, [0, 1], ["3%", "0%"]);
+  const layer3Y = useTransform(footerScroll, [0, 1], [16, 0]);
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -805,12 +1017,12 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#050505] text-[#f5f5f7] selection:bg-[#ccff00] selection:text-[#050505]">
-      {/* 5-COLUMN STAGGERED ARCHITECTURAL PRELOADER */}
+    <div className="min-h-screen bg-[#040406] text-[#f4f4f6] selection:bg-white selection:text-[#040406]">
+      {/* CHROME MONOGRAM VAULT PRELOADER */}
       <AnimatePresence>
         {!loaded && (
           <motion.div
-            key="stagger-loader"
+            key="vault-loader"
             exit={{ opacity: 0 }}
             transition={{ duration: 0.45 }}
             className="fixed inset-0 z-[100] pointer-events-auto flex"
@@ -824,7 +1036,7 @@ export default function App() {
                   delay: col * 0.055,
                   ease: [0.76, 0, 0.24, 1],
                 }}
-                className="flex-1 h-full bg-[#08080a] border-r border-white/10 last:border-r-0"
+                className="flex-1 h-full bg-[#06070a] border-r border-white/10 last:border-r-0"
               />
             ))}
 
@@ -833,86 +1045,80 @@ export default function App() {
               transition={{ duration: 0.3 }}
               className="absolute inset-0 flex flex-col items-center justify-center px-6 text-center"
             >
-              <span className="font-mono-tech text-[10px] tracking-[0.28em] text-[#ccff00] uppercase mb-3">
-                SYSTEM CALIBRATION
-              </span>
-              <div className="font-brutal font-extrabold text-5xl sm:text-8xl tracking-tighter text-white">
-                FAQIH<span className="text-[#ccff00]">.</span>
+              <div className="relative flex items-center justify-center mb-4">
+                <div className="absolute w-36 h-36 rounded-full border border-dashed border-white/25 animate-orbit-slow" />
+                <ForgedChromeMonogram className="w-24 h-24" />
               </div>
-              <div className="mt-5 w-48 sm:w-64 h-[2px] bg-white/15 overflow-hidden">
+              <span className="font-mono-tech text-[10px] tracking-[0.28em] text-slate-400 uppercase">
+                FORGING IDENTITY
+              </span>
+              <div className="mt-3 w-48 sm:w-64 h-[2px] bg-white/15 overflow-hidden">
                 <div
                   style={{ width: `${count}%` }}
-                  className="h-full bg-[#ccff00] transition-all duration-75"
+                  className="h-full bg-gradient-to-r from-slate-400 via-white to-slate-300 transition-all duration-75"
                 />
               </div>
-              <span className="mt-2.5 font-mono-tech text-xs text-white/60">
-                [{String(count).padStart(3, "0")}%]
+              <span className="mt-2 font-mono-tech text-xs text-white/75">
+                {String(count).padStart(3, "0")}%
               </span>
             </motion.div>
           </motion.div>
         )}
       </AnimatePresence>
 
-      {/* FLOATING BRUTALIST CAPSULE NAVBAR */}
+      {/* FLOATING CHROME CAPSULE NAVBAR */}
       <header className="fixed top-4 inset-x-0 z-50 px-3 flex justify-center pointer-events-none">
-        <nav className="pointer-events-auto flex items-center gap-4 sm:gap-7 px-5 py-2.5 rounded-full bg-[#0c0c0f]/90 backdrop-blur-md border border-white/15 font-mono-tech text-[10px] sm:text-[11px] tracking-[0.16em] uppercase shadow-2xl">
-          <a href="#home" className="font-bold text-[#ccff00]">
-            FAQIH.
+        <nav className="pointer-events-auto flex items-center gap-4 sm:gap-7 px-5 py-2.5 rounded-full bg-[#0a0b0f]/90 backdrop-blur-md border border-white/15 font-mono-tech text-[10px] sm:text-[11px] tracking-[0.16em] uppercase shadow-2xl">
+          <a href="#home" className="inline-flex items-center gap-1.5 font-bold text-white">
+            <ChromeStar className="w-3 h-3" /> FAQIH
           </a>
-          <a href="#work" className="text-white/75 hover:text-white transition-colors">
+          <a href="#work" className="text-white/65 hover:text-white transition-colors">
             WORK
           </a>
-          <a href="#about" className="text-white/75 hover:text-white transition-colors">
+          <a href="#about" className="text-white/65 hover:text-white transition-colors">
             ABOUT
           </a>
-          <a href="#contact" className="text-white/75 hover:text-white transition-colors">
+          <a href="#contact" className="text-white/65 hover:text-white transition-colors">
             CONTACT
           </a>
         </nav>
       </header>
 
-      {/* 1. HERO STAGE */}
+      {/* 1. BESPOKE LIQUID-CHROME & 3D RELIC HERO */}
       <section
         ref={heroRef}
         id="home"
-        onMouseMove={handleHeroPointer}
-        onTouchMove={handleHeroPointer}
-        className="relative w-full h-[100svh] overflow-hidden brutal-grid flex flex-col justify-between pt-20 pb-0"
+        className="relative w-full min-h-[100svh] overflow-hidden obsidian-mesh flex flex-col justify-between pt-20 pb-0"
       >
-        <div
-          style={{
-            background: `radial-gradient(circle 260px at ${spot.x}% ${spot.y}%, rgba(204, 255, 0, 0.16), transparent 75%)`,
-          }}
-          className="pointer-events-none absolute inset-0 transition-opacity duration-300"
-        />
-
         <div className="relative z-10 px-4 sm:px-10 flex items-center justify-between font-mono-tech text-[10px] sm:text-[11px] tracking-[0.18em] text-white/55 uppercase">
-          <span>[00] ACHMAD FAQIHUDDIN, S.T.</span>
-          <span className="text-[#ccff00]">JKT // 2026</span>
+          <span className="inline-flex items-center gap-2">
+            <ChromeStar className="w-3 h-3" /> ACHMAD FAQIHUDDIN, S.T.
+          </span>
+          <span className="text-slate-300">JKT // 2026</span>
         </div>
 
         <motion.div
-          style={{ opacity: heroOpacity, skewY: heroSkew }}
-          className="relative z-10 my-auto px-4 sm:px-10 max-w-6xl w-full mx-auto will-change-transform"
+          style={{ opacity: heroOpacity }}
+          className="relative z-10 my-auto py-6 px-4 sm:px-10 max-w-6xl w-full mx-auto flex flex-col items-center text-center"
         >
-          <div className="flex flex-wrap items-center gap-2 mb-4">
-            <span className="px-3 py-1 bg-[#ccff00] text-[#050505] font-mono-tech text-[10px] font-bold tracking-[0.18em] uppercase">
-              FULL-STACK DEVELOPER
-            </span>
-            <span className="px-3 py-1 border border-white/20 text-white/80 font-mono-tech text-[10px] tracking-[0.18em] uppercase">
-              UI/UX ARCHITECT
-            </span>
-          </div>
+          <motion.div
+            initial={{ scale: 0.85, opacity: 0 }}
+            animate={loaded ? { scale: 1, opacity: 1 } : {}}
+            transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1], delay: 0.1 }}
+            className="mb-6"
+          >
+            <HeroChromeRelic />
+          </motion.div>
 
           <div className="overflow-hidden">
             <motion.h1
               initial={{ y: "100%" }}
               animate={loaded ? { y: "0%" } : {}}
-              transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1], delay: 0.15 }}
+              transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1], delay: 0.18 }}
               style={{ x: heroLeftX }}
-              className="font-brutal font-extrabold text-[clamp(3.2rem,14vw,11.5rem)] leading-[0.86] uppercase text-white"
+              className="font-brutal font-extrabold text-[clamp(2.8rem,12vw,9.5rem)] leading-[0.88] uppercase chrome-text"
             >
-              FAQIH<span className="text-[#ccff00]">.</span>
+              FAQIH<span className="text-white">.</span>
             </motion.h1>
           </div>
 
@@ -920,52 +1126,50 @@ export default function App() {
             <motion.p
               initial={{ y: "100%" }}
               animate={loaded ? { y: "0%" } : {}}
-              transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1], delay: 0.24 }}
+              transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1], delay: 0.25 }}
               style={{ x: heroRightX }}
-              className="font-brutal font-extrabold text-[clamp(1.65rem,7.2vw,6.2rem)] leading-[0.94] uppercase text-stroke-white"
+              className="font-brutal font-extrabold text-[clamp(1.2rem,5.2vw,4.4rem)] leading-[0.98] uppercase text-stroke-chrome"
             >
-              DIGITAL SYSTEMS
+              WEB &amp; VISUAL ARCHITECT
             </motion.p>
           </div>
 
-          <div className="mt-7 pt-5 border-t border-white/15 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <p className="text-xs sm:text-sm text-white/70 max-w-md leading-relaxed">
-              Membangun aplikasi web full-stack, sistem operasional berbasis data, dan
-              pengalaman antarmuka modern di bawah{" "}
-              <span className="text-white font-semibold">NEOXS CREATIVE</span>.
-            </p>
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
             <a
               href="#work"
-              className="self-start sm:self-auto inline-flex items-center gap-2 px-5 py-3 bg-white text-[#050505] font-mono-tech text-[11px] font-bold tracking-[0.16em] uppercase hover:bg-[#ccff00] transition-colors"
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-white text-[#040406] font-mono-tech text-[11px] font-bold tracking-[0.16em] uppercase hover:bg-slate-200 transition-colors"
             >
               EXPLORE 05 LIVE WEBSITES <ArrowUpRight size={15} />
             </a>
+            <span className="px-4 py-3 rounded-full border border-white/15 bg-white/[0.03] font-mono-tech text-[10px] tracking-[0.16em] text-white/75 uppercase">
+              NEOXS CREATIVE ✦ FQH STUDIO
+            </span>
           </div>
         </motion.div>
 
-        <div className="relative z-10 bg-[#ccff00] text-[#050505] py-2.5 overflow-hidden select-none border-t border-black">
-          <div className="animate-tape font-mono-tech text-[11px] font-bold tracking-[0.2em] uppercase">
+        <div className="relative z-10 bg-gradient-to-r from-slate-200 via-white to-slate-200 text-[#040406] py-2.5 overflow-hidden select-none border-t border-white">
+          <div className="animate-tape font-mono-tech text-[10px] sm:text-[11px] font-bold tracking-[0.2em] uppercase">
             <span className="mx-4">
-              SPPG DAPUR MBG • NEOXS CREATIVE • LUMEA DEPO • FASHIONABLE • NOCTIS
-              PERFUME • TAP OR SWIPE CARD TO FLIP •
+              ✦ SPPG DAPUR MBG ✦ NEOXS CREATIVE ✦ LUMEA DEPO ✦ FASHIONABLE ✦ NOCTIS
+              PERFUME ✦ TAP OR SWIPE CARD TO FLIP
             </span>
             <span className="mx-4">
-              SPPG DAPUR MBG • NEOXS CREATIVE • LUMEA DEPO • FASHIONABLE • NOCTIS
-              PERFUME • TAP OR SWIPE CARD TO FLIP •
+              ✦ SPPG DAPUR MBG ✦ NEOXS CREATIVE ✦ LUMEA DEPO ✦ FASHIONABLE ✦ NOCTIS
+              PERFUME ✦ TAP OR SWIPE CARD TO FLIP
             </span>
           </div>
         </div>
       </section>
 
       {/* 2. PINNED 3D INTERACTIVE CARD DECK */}
-      <section ref={deckRef} id="work" className="relative w-full h-[430svh] bg-[#050505]">
-        <div className="sticky top-0 w-full h-[100svh] overflow-hidden brutal-grid flex flex-col justify-between py-20">
+      <section ref={deckRef} id="work" className="relative w-full h-[430svh] bg-[#040406]">
+        <div className="sticky top-0 w-full h-[100svh] overflow-hidden obsidian-mesh flex flex-col justify-between py-20">
           <div className="max-w-5xl w-full mx-auto px-4 sm:px-8 flex items-end justify-between">
             <div>
-              <span className="font-mono-tech text-[10px] sm:text-[11px] tracking-[0.22em] text-[#ccff00] uppercase block mb-1">
+              <span className="font-mono-tech text-[10px] sm:text-[11px] tracking-[0.22em] text-slate-400 uppercase block mb-1">
                 (01) DEPLOYED WEB ARCHIVE
               </span>
-              <h2 className="font-brutal font-extrabold text-2xl sm:text-5xl uppercase text-white">
+              <h2 className="font-brutal font-extrabold text-2xl sm:text-5xl uppercase chrome-text">
                 LIVE WEBSITES
               </h2>
             </div>
@@ -992,14 +1196,14 @@ export default function App() {
         </div>
       </section>
 
-      {/* 3. ABOUT: 100% LIQUID TEXT FILL + CLI TERMINAL + INTERACTIVE KINETIC LEDGER */}
+      {/* 3. ABOUT: 100% LIQUID SILVER TEXT FILL + CLI TERMINAL + KINETIC LEDGER */}
       <section
         ref={aboutRef}
         id="about"
-        className="relative z-20 bg-[#08080a] border-y border-white/15 py-24 sm:py-32 px-4 sm:px-10"
+        className="relative z-20 bg-[#07080b] border-y border-white/15 py-24 sm:py-32 px-4 sm:px-10"
       >
         <div className="max-w-5xl mx-auto">
-          <span className="font-mono-tech text-[10px] sm:text-[11px] tracking-[0.22em] text-[#ccff00] uppercase block mb-6">
+          <span className="font-mono-tech text-[10px] sm:text-[11px] tracking-[0.22em] text-slate-400 uppercase block mb-6">
             (02) ABOUT &amp; ENGINEERING DISCIPLINE
           </span>
 
@@ -1021,18 +1225,18 @@ export default function App() {
         </div>
       </section>
 
-      {/* 4. CONTACT & MONUMENTAL 3-LAYER "FAQIH." TYPOGRAPHY FOOTER */}
+      {/* 4. CONTACT & MONUMENTAL 3-LAYER "FAQIH." CHROME FOOTER */}
       <footer
         id="contact"
         ref={footerRef}
-        className="relative z-20 bg-[#050505] pt-20 pb-10 px-4 sm:px-10 overflow-hidden"
+        className="relative z-20 bg-[#040406] pt-20 pb-10 px-4 sm:px-10 overflow-hidden"
       >
         <div className="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 pb-20">
           <div className="lg:col-span-6">
-            <span className="font-mono-tech text-[10px] sm:text-[11px] tracking-[0.22em] text-[#ccff00] uppercase block mb-2">
+            <span className="font-mono-tech text-[10px] sm:text-[11px] tracking-[0.22em] text-slate-400 uppercase block mb-2">
               (04) INITIATE PROJECT
             </span>
-            <h2 className="font-brutal font-extrabold text-3xl sm:text-5xl uppercase text-white leading-[0.96] mb-7">
+            <h2 className="font-brutal font-extrabold text-3xl sm:text-5xl uppercase chrome-text leading-[0.96] mb-7">
               LET&apos;S BUILD YOUR NEXT WEB SYSTEM.
             </h2>
 
@@ -1043,16 +1247,16 @@ export default function App() {
                   href={s.href}
                   target={s.href.startsWith("http") ? "_blank" : undefined}
                   rel={s.href.startsWith("http") ? "noopener noreferrer" : undefined}
-                  className="py-3.5 flex items-center justify-between hover:px-2.5 hover:bg-[#ccff00] hover:text-[#050505] transition-all group"
+                  className="py-3.5 flex items-center justify-between hover:px-2.5 hover:bg-white hover:text-[#040406] transition-all group"
                 >
-                  <span className="font-mono-tech text-[11px] text-white/50 group-hover:text-[#050505]/75">
+                  <span className="font-mono-tech text-[11px] text-white/50 group-hover:text-[#040406]/75">
                     {s.label}
                   </span>
                   <span className="inline-flex items-center gap-1.5 text-sm font-medium">
                     {s.value}{" "}
                     <ArrowUpRight
                       size={14}
-                      className="text-[#ccff00] group-hover:text-[#050505]"
+                      className="text-slate-300 group-hover:text-[#040406]"
                     />
                   </span>
                 </a>
@@ -1063,9 +1267,9 @@ export default function App() {
           <div className="lg:col-span-6 flex flex-col justify-end">
             <form
               onSubmit={handleSubmit}
-              className="p-6 rounded-2xl bg-[#0c0c10] border border-white/15 space-y-3.5"
+              className="p-6 rounded-2xl chrome-bevel border border-white/15 space-y-3.5"
             >
-              <span className="font-mono-tech text-[11px] tracking-[0.18em] text-[#ccff00] uppercase block">
+              <span className="font-mono-tech text-[11px] tracking-[0.18em] text-slate-300 uppercase block">
                 DIRECT DISPATCH
               </span>
               <input
@@ -1074,7 +1278,7 @@ export default function App() {
                 placeholder="Nama / Perusahaan"
                 value={formData.name}
                 onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                className="w-full px-4 py-3 rounded-xl bg-[#050505] border border-white/15 text-sm text-white focus:outline-none focus:border-[#ccff00]"
+                className="w-full px-4 py-3 rounded-xl bg-[#040406] border border-white/15 text-sm text-white focus:outline-none focus:border-white"
               />
               <input
                 type="email"
@@ -1082,7 +1286,7 @@ export default function App() {
                 placeholder="Email Anda"
                 value={formData.email}
                 onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                className="w-full px-4 py-3 rounded-xl bg-[#050505] border border-white/15 text-sm text-white focus:outline-none focus:border-[#ccff00]"
+                className="w-full px-4 py-3 rounded-xl bg-[#040406] border border-white/15 text-sm text-white focus:outline-none focus:border-white"
               />
               <textarea
                 rows="3"
@@ -1090,17 +1294,17 @@ export default function App() {
                 placeholder="Detail proyek website, UI/UX, atau kolaborasi..."
                 value={formData.message}
                 onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                className="w-full px-4 py-3 rounded-xl bg-[#050505] border border-white/15 text-sm text-white focus:outline-none focus:border-[#ccff00]"
+                className="w-full px-4 py-3 rounded-xl bg-[#040406] border border-white/15 text-sm text-white focus:outline-none focus:border-white"
               />
               <motion.button
                 whileTap={{ scale: 0.98 }}
                 type="submit"
-                className="w-full py-3.5 rounded-xl bg-[#ccff00] text-[#050505] font-mono-tech text-xs font-bold tracking-[0.16em] uppercase hover:opacity-90 transition-opacity"
+                className="w-full py-3.5 rounded-xl bg-white text-[#040406] font-mono-tech text-xs font-bold tracking-[0.16em] uppercase hover:bg-slate-200 transition-colors"
               >
                 SEND INQUIRY
               </motion.button>
               {sent && (
-                <p className="flex items-center gap-2 font-mono-tech text-xs text-[#ccff00]">
+                <p className="flex items-center gap-2 font-mono-tech text-xs text-white">
                   <Check size={14} /> Membuka aplikasi email...
                 </p>
               )}
@@ -1108,35 +1312,37 @@ export default function App() {
           </div>
         </div>
 
-        {/* MONUMENTAL 3-LAYER KINETIC "FAQIH." TYPOGRAPHIC SCULPTURE */}
+        {/* MONUMENTAL 3-LAYER CHROME "FAQIH." SCULPTURE */}
         <div className="max-w-5xl mx-auto pt-10 border-t border-white/15 overflow-hidden select-none">
           <div className="relative py-2 w-full flex flex-col items-center justify-center text-center">
             <motion.div
               style={{ x: layer1X }}
               aria-hidden="true"
-              className="w-full font-brutal font-extrabold text-[clamp(3.1rem,15.5vw,12rem)] leading-[0.84] uppercase text-stroke-lime opacity-45 will-change-transform"
+              className="w-full font-brutal font-extrabold text-[clamp(3.1rem,15.5vw,12rem)] leading-[0.84] uppercase text-stroke-chrome opacity-45 will-change-transform"
             >
               FAQIH.
             </motion.div>
 
             <motion.div
               style={{ y: layer3Y }}
-              className="-mt-[0.58em] w-full font-brutal font-extrabold text-[clamp(3.1rem,15.5vw,12rem)] leading-[0.84] uppercase text-white will-change-transform"
+              className="-mt-[0.58em] w-full font-brutal font-extrabold text-[clamp(3.1rem,15.5vw,12rem)] leading-[0.84] uppercase chrome-text will-change-transform"
             >
-              FAQIH<span className="text-[#ccff00]">.</span>
+              FAQIH<span className="text-white">.</span>
             </motion.div>
 
             <motion.div
               style={{ x: layer2X }}
               aria-hidden="true"
-              className="-mt-[0.56em] w-full font-brutal font-extrabold text-[clamp(3.1rem,15.5vw,12rem)] leading-[0.84] uppercase text-stroke-white opacity-30 will-change-transform"
+              className="-mt-[0.56em] w-full font-brutal font-extrabold text-[clamp(3.1rem,15.5vw,12rem)] leading-[0.84] uppercase text-stroke-chrome opacity-30 will-change-transform"
             >
               FAQIH.
             </motion.div>
           </div>
 
           <div className="mt-8 flex flex-col sm:flex-row items-center justify-between gap-2 font-mono-tech text-[10px] tracking-[0.18em] text-white/50 uppercase">
-            <span>ACHMAD FAQIHUDDIN • NEOXS CREATIVE</span>
+            <span className="inline-flex items-center gap-2">
+              <ChromeStar className="w-3 h-3" /> ACHMAD FAQIHUDDIN • NEOXS CREATIVE
+            </span>
             <span>JAKARTA, ID — ©2026</span>
           </div>
         </div>
