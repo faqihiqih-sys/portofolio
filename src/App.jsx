@@ -1311,7 +1311,7 @@ function WebsiteScreenshot({ project }) {
   );
 }
 
-// 01. WORK — ORIGINAL 3D SCROLL DECK (UNIFORM CYCLE, NO LAST-CARD TILT FREEZE)
+// 01. WORK — ORIGINAL 3D SCROLL DECK
 function DeckCard({ project, index, total, progress, onOpenXray }) {
   const [flipped, setFlipped] = useState(false);
   const [isInteractable, setIsInteractable] = useState(index === 0);
@@ -1354,7 +1354,7 @@ function DeckCard({ project, index, total, progress, onOpenXray }) {
       : [0, w.enterStart, w.enterEnd, w.exitStart, w.exitEnd, 1],
     index === 0
       ? [0, 0, -430, -560]
-      : [290, 290, index * 5, index * 5, -430, -560]
+      : [290, 290, index * 4, index * 4, -430, -560]
   );
 
   const scale = useTransform(
@@ -1438,7 +1438,7 @@ function DeckCard({ project, index, total, progress, onOpenXray }) {
           perspective: "1400px",
           pointerEvents: isInteractable ? "auto" : "none",
         }}
-        className="relative w-full max-w-xl h-[465px] sm:h-[505px] cursor-pointer select-none"
+        className="relative w-full max-w-[540px] h-[405px] sm:h-[445px] cursor-pointer select-none"
       >
         <motion.div
           initial={false}
@@ -1462,18 +1462,18 @@ function DeckCard({ project, index, total, progress, onOpenXray }) {
             </span>
           </div>
 
-          <div className="absolute bottom-0 inset-x-0 p-5 sm:p-7 flex flex-col justify-end">
+          <div className="absolute bottom-0 inset-x-0 p-5 sm:p-6 flex flex-col justify-end">
             <span
               style={{ color: project.accent }}
               className="font-mono-tech text-[10px] sm:text-[11px] tracking-[0.2em] uppercase mb-1"
             >
               {project.category}
             </span>
-            <h3 className="font-brutal font-extrabold text-2xl sm:text-4xl uppercase text-white leading-[0.96] mb-4">
+            <h3 className="font-brutal font-extrabold text-2xl sm:text-4xl uppercase text-white leading-[0.96] mb-3.5">
               {project.title}
             </h3>
 
-            <div className="pt-3.5 border-t border-white/20 flex items-center justify-between font-mono-tech text-[10px] sm:text-[11px] tracking-[0.14em] uppercase">
+            <div className="pt-3 border-t border-white/20 flex items-center justify-between font-mono-tech text-[10px] sm:text-[11px] tracking-[0.14em] uppercase">
               <span className="inline-flex items-center gap-1.5 text-white font-bold">
                 <RotateCw size={13} style={{ color: project.accent }} /> TAP / SWIPE TO FLIP
               </span>
@@ -1491,7 +1491,7 @@ function DeckCard({ project, index, total, progress, onOpenXray }) {
             WebkitBackfaceVisibility: "hidden",
             pointerEvents: flipped ? "auto" : "none",
           }}
-          className="absolute inset-0 rounded-3xl border border-white/25 chrome-bevel p-6 sm:p-9 flex flex-col justify-between"
+          className="absolute inset-0 rounded-3xl border border-white/25 chrome-bevel p-5 sm:p-7 flex flex-col justify-between"
         >
           <div className="flex items-center justify-between font-mono-tech text-[10px] sm:text-[11px] tracking-[0.2em] uppercase">
             <span style={{ color: project.accent }}>PROJECT SPECIFICATION</span>
@@ -1500,15 +1500,15 @@ function DeckCard({ project, index, total, progress, onOpenXray }) {
             </span>
           </div>
 
-          <div className="my-auto py-3">
-            <h4 className="font-brutal font-extrabold text-2xl sm:text-3xl text-white uppercase leading-tight mb-3">
+          <div className="my-auto py-2">
+            <h4 className="font-brutal font-extrabold text-xl sm:text-3xl text-white uppercase leading-tight mb-2.5">
               {project.title}
             </h4>
-            <p className="text-sm sm:text-base text-white/80 leading-relaxed mb-5">
+            <p className="text-xs sm:text-sm text-white/80 leading-relaxed mb-4">
               {project.summary}
             </p>
 
-            <div className="flex flex-wrap gap-1.5 mb-6">
+            <div className="flex flex-wrap gap-1.5 mb-5">
               {project.stack.map((tech) => (
                 <span
                   key={tech}
@@ -1525,7 +1525,7 @@ function DeckCard({ project, index, total, progress, onOpenXray }) {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={(e) => e.stopPropagation()}
-                className="inline-flex items-center gap-2 px-4 py-3 rounded-xl bg-white text-[#050507] font-mono-tech text-[11px] font-bold tracking-[0.14em] uppercase hover:bg-slate-200 transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white text-[#050507] font-mono-tech text-[11px] font-bold tracking-[0.14em] uppercase hover:bg-slate-200 transition-colors"
               >
                 VISIT LIVE <ArrowUpRight size={14} />
               </a>
@@ -1536,14 +1536,14 @@ function DeckCard({ project, index, total, progress, onOpenXray }) {
                   e.stopPropagation();
                   onOpenXray(project);
                 }}
-                className="inline-flex items-center gap-2 px-4 py-3 rounded-xl border border-white/30 hover:border-white bg-white/[0.05] text-white font-mono-tech text-[11px] font-bold tracking-[0.14em] uppercase transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-white/30 hover:border-white bg-white/[0.05] text-white font-mono-tech text-[11px] font-bold tracking-[0.14em] uppercase transition-colors"
               >
                 <FileText size={13} style={{ color: project.accent }} /> CASE BRIEF +
               </button>
             </div>
           </div>
 
-          <div className="pt-3.5 border-t border-white/15 flex items-center justify-between font-mono-tech text-[10px] tracking-[0.16em] text-white/60 uppercase">
+          <div className="pt-3 border-t border-white/15 flex items-center justify-between font-mono-tech text-[10px] tracking-[0.16em] text-white/60 uppercase">
             <span className="truncate max-w-[180px]">{project.domain}</span>
             <span className="inline-flex items-center gap-1.5 text-white font-semibold">
               <Eye size={13} style={{ color: project.accent }} /> TAP / SWIPE BACK
@@ -2392,10 +2392,10 @@ function OrbitalFanDossierSection({ activeIdx, setActiveIdx }) {
   };
 
   const getIcon = (idx) => {
-    if (idx === 0) return <Cpu size={17} />;
-    if (idx === 1 || idx === 2) return <Award size={17} />;
-    if (idx === 3 || idx === 4) return <Briefcase size={17} />;
-    return <Layers size={17} />;
+    if (idx === 0) return <Cpu size={16} />;
+    if (idx === 1 || idx === 2) return <Award size={16} />;
+    if (idx === 3 || idx === 4) return <Briefcase size={16} />;
+    return <Layers size={16} />;
   };
 
   return (
@@ -2454,7 +2454,7 @@ function OrbitalFanDossierSection({ activeIdx, setActiveIdx }) {
             scale: deckStageScale,
             opacity: deckStageOpacity,
           }}
-          className="relative z-10 w-full h-[430px] sm:h-[420px] flex items-center justify-center will-change-transform"
+          className="relative z-10 w-full h-[405px] sm:h-[420px] flex items-center justify-center will-change-transform"
         >
           {DOSSIER_ITEMS.map((item, idx) => {
             let rel = idx - activeIdx;
@@ -2470,37 +2470,35 @@ function OrbitalFanDossierSection({ activeIdx, setActiveIdx }) {
               ? 0
               : isLeft
               ? isMobile
-                ? -28
+                ? -128
                 : -225
               : isRight
               ? isMobile
-                ? 28
+                ? 128
                 : 225
               : rel < 0
               ? isMobile
-                ? -64
+                ? -220
                 : -380
               : isMobile
-              ? 64
+              ? 220
               : 380;
 
-            const targetY = isCenter ? 0 : isLeft || isRight ? 12 : 24;
+            const targetY = isCenter ? 0 : isLeft || isRight ? 10 : 22;
             const targetScale = isCenter
               ? 1
               : isLeft || isRight
-              ? isMobile
-                ? 0.92
-                : 0.86
-              : 0.76;
+              ? 0.86
+              : 0.74;
             const targetRotateY = isCenter
               ? 0
               : isLeft
               ? isMobile
-                ? 8
+                ? 14
                 : 16
               : isRight
               ? isMobile
-                ? -8
+                ? -14
                 : -16
               : rel < 0
               ? 24
@@ -2508,9 +2506,9 @@ function OrbitalFanDossierSection({ activeIdx, setActiveIdx }) {
             const targetRotateZ = isCenter
               ? 0
               : isLeft
-              ? -2.5
+              ? -3
               : isRight
-              ? 2.5
+              ? 3
               : rel < 0
               ? -5
               : 5;
@@ -2518,8 +2516,8 @@ function OrbitalFanDossierSection({ activeIdx, setActiveIdx }) {
               ? 1
               : isLeft || isRight
               ? isMobile
-                ? 0.42
-                : 0.68
+                ? 0.78
+                : 0.72
               : 0;
             const zIndex = isCenter
               ? 30
@@ -2544,16 +2542,16 @@ function OrbitalFanDossierSection({ activeIdx, setActiveIdx }) {
                 whileHover={
                   isLeft || isRight
                     ? {
-                        scale: isMobile ? 0.94 : 0.89,
-                        opacity: 0.9,
-                        x: isLeft ? (isMobile ? -32 : -210) : isMobile ? 32 : 210,
+                        scale: 0.89,
+                        opacity: 0.92,
+                        x: isLeft ? (isMobile ? -118 : -210) : isMobile ? 118 : 210,
                       }
                     : undefined
                 }
                 transition={{
                   type: "spring",
-                  stiffness: 260,
-                  damping: 28,
+                  stiffness: 250,
+                  damping: 27,
                   mass: 0.9,
                 }}
                 onClick={() => {
@@ -2564,35 +2562,35 @@ function OrbitalFanDossierSection({ activeIdx, setActiveIdx }) {
                   zIndex,
                   pointerEvents: isCenter || isLeft || isRight ? "auto" : "none",
                 }}
-                className={`absolute w-[90vw] max-w-[460px] h-[420px] sm:h-[410px] rounded-3xl p-6 sm:p-7 flex flex-col justify-between overflow-hidden will-change-transform ${
+                className={`absolute w-[74vw] max-w-[296px] sm:w-[450px] sm:max-w-[460px] h-[395px] sm:h-[410px] rounded-3xl p-5 sm:p-7 flex flex-col justify-between overflow-hidden will-change-transform ${
                   isCenter
-                    ? "chrome-bevel border border-white/40 shadow-[0_32px_85px_rgba(0,0,0,0.95)]"
-                    : "bg-[#090a0f] border border-white/20 shadow-[0_20px_50px_rgba(0,0,0,0.85)] cursor-pointer"
+                    ? "chrome-bevel border border-white/45 shadow-[0_32px_85px_rgba(0,0,0,0.95)]"
+                    : "bg-[#0c0e15] border border-white/30 shadow-[0_20px_50px_rgba(0,0,0,0.85)] cursor-pointer"
                 }`}
               >
                 <div
                   style={{
                     background: `linear-gradient(90deg, transparent, ${item.accent}, transparent)`,
                   }}
-                  className={`pointer-events-none absolute top-0 inset-x-8 h-[2px] transition-opacity duration-300 ${
-                    isCenter ? "opacity-85" : "opacity-30"
+                  className={`pointer-events-none absolute top-0 inset-x-6 sm:inset-x-8 h-[2px] transition-opacity duration-300 ${
+                    isCenter ? "opacity-90" : "opacity-60"
                   }`}
                 />
 
-                <div className="flex items-center justify-between gap-2 pb-3.5 border-b border-white/15">
-                  <div className="flex items-center gap-2">
+                <div className="flex items-center justify-between gap-2 pb-3 border-b border-white/15">
+                  <div className="flex items-center gap-1.5 sm:gap-2">
                     <span
-                      className={`px-2.5 py-1 rounded-full font-mono-tech text-[10px] font-bold tracking-[0.14em] transition-colors ${
+                      className={`px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-full font-mono-tech text-[9.5px] sm:text-[10px] font-bold tracking-[0.12em] transition-colors ${
                         isCenter
                           ? "bg-white text-[#050507]"
-                          : "bg-white/10 text-white/75"
+                          : "bg-white/15 text-white/85"
                       }`}
                     >
                       {item.index} / 06
                     </span>
                     <span
                       style={{ color: item.accent }}
-                      className="font-mono-tech text-[10px] tracking-[0.16em] uppercase"
+                      className="font-mono-tech text-[9.5px] sm:text-[10px] tracking-[0.14em] uppercase"
                     >
                       {item.code}
                     </span>
@@ -2603,46 +2601,46 @@ function OrbitalFanDossierSection({ activeIdx, setActiveIdx }) {
                       borderColor: item.accent,
                       color: item.accent,
                     }}
-                    className="w-8 h-8 rounded-xl border bg-white/[0.04] flex items-center justify-center shrink-0"
+                    className="w-7 h-7 sm:w-8 sm:h-8 rounded-xl border bg-white/[0.04] flex items-center justify-center shrink-0"
                   >
                     {getIcon(idx)}
                   </div>
                 </div>
 
-                <div className="my-auto py-2.5 space-y-2">
-                  <span className="font-mono-tech text-[10px] tracking-[0.18em] text-white/50 uppercase block">
+                <div className="my-auto py-2 space-y-1.5 sm:space-y-2">
+                  <span className="font-mono-tech text-[9px] sm:text-[10px] tracking-[0.16em] text-white/50 uppercase block">
                     {item.category}
                   </span>
 
-                  <h3 className="font-brutal font-extrabold text-xl sm:text-2xl uppercase text-white leading-snug">
+                  <h3 className="font-brutal font-extrabold text-lg sm:text-2xl uppercase text-white leading-snug">
                     {item.title}
                   </h3>
 
                   <p
                     style={{ color: item.accent }}
-                    className="font-mono-tech text-xs font-semibold"
+                    className="font-mono-tech text-[11px] sm:text-xs font-semibold leading-snug"
                   >
                     {item.org}
                   </p>
 
-                  <p className="text-xs sm:text-[13px] text-white/80 leading-relaxed pt-1.5">
+                  <p className="text-[11.5px] sm:text-[13px] text-white/80 leading-relaxed pt-1 line-clamp-4 sm:line-clamp-none">
                     {item.desc}
                   </p>
                 </div>
 
-                <div className="pt-3 border-t border-white/15 space-y-2.5">
-                  <div className="flex flex-wrap gap-1.5">
+                <div className="pt-2.5 sm:pt-3 border-t border-white/15 space-y-2">
+                  <div className="flex flex-wrap gap-1 sm:gap-1.5">
                     {item.metrics.map((m) => (
                       <span
                         key={m}
-                        className="px-2 py-0.5 rounded-md bg-white/[0.06] border border-white/15 font-mono-tech text-[9.5px] text-white/85"
+                        className="px-1.5 sm:px-2 py-0.5 rounded-md bg-white/[0.06] border border-white/15 font-mono-tech text-[8.5px] sm:text-[9.5px] text-white/85"
                       >
                         {m}
                       </span>
                     ))}
                   </div>
 
-                  <div className="flex items-center justify-between gap-2 font-mono-tech text-[10px] tracking-[0.14em] uppercase">
+                  <div className="flex items-center justify-between gap-2 font-mono-tech text-[9px] sm:text-[10px] tracking-[0.12em] uppercase">
                     <span className="text-white/75 font-bold truncate">
                       {item.badge}
                     </span>
@@ -2653,12 +2651,12 @@ function OrbitalFanDossierSection({ activeIdx, setActiveIdx }) {
                         target="_blank"
                         rel="noopener noreferrer"
                         onClick={(e) => e.stopPropagation()}
-                        className="shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-white text-[#050507] font-bold hover:bg-slate-200 transition-colors"
+                        className="shrink-0 inline-flex items-center gap-1 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full bg-white text-[#050507] font-bold hover:bg-slate-200 transition-colors"
                       >
-                        VIEW PDF <ArrowUpRight size={12} />
+                        VIEW PDF <ArrowUpRight size={11} />
                       </a>
                     ) : (
-                      <span className="text-white/45">VERIFIED RECORD</span>
+                      <span className="text-white/45 shrink-0">VERIFIED</span>
                     )}
                   </div>
                 </div>
@@ -2667,8 +2665,8 @@ function OrbitalFanDossierSection({ activeIdx, setActiveIdx }) {
                   <div
                     className={`pointer-events-none absolute inset-0 transition-opacity duration-300 ${
                       isLeft
-                        ? "bg-gradient-to-r from-[#050507]/70 via-[#050507]/35 to-transparent"
-                        : "bg-gradient-to-l from-[#050507]/70 via-[#050507]/35 to-transparent"
+                        ? "bg-gradient-to-r from-[#050507]/45 via-transparent to-transparent"
+                        : "bg-gradient-to-l from-[#050507]/45 via-transparent to-transparent"
                     }`}
                   />
                 )}
@@ -2768,7 +2766,6 @@ function ContactSpotlightSection({
         </motion.div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-          {/* Left column: 7 small contact cards popping in ONE BY ONE */}
           <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-3 content-start">
             {SOCIALS.map((sItem, idx) => (
               <motion.a
@@ -2822,7 +2819,6 @@ function ContactSpotlightSection({
             ))}
           </div>
 
-          {/* Right column: Transmit Brief form */}
           <motion.div
             initial={{ opacity: 0, y: 32 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -3229,6 +3225,7 @@ export default function App() {
   const [count, setCount] = useState(0);
   const [loaded, setLoaded] = useState(false);
   const [scrolledNav, setScrolledNav] = useState(false);
+  const [navHidden, setNavHidden] = useState(false);
   const [scrollPct, setScrollPct] = useState(0);
   const [formData, setFormData] = useState({ name: "", email: "", message: "" });
   const [sent, setSent] = useState(false);
@@ -3270,9 +3267,25 @@ export default function App() {
       }
     }, 48);
 
+    let lastScrollY = window.scrollY;
     const onScroll = () => {
       const y = window.scrollY;
       setScrolledNav(y > 80);
+
+      const delta = y - lastScrollY;
+      const threshold = window.innerWidth < 768 ? 6 : 8;
+
+      if (y <= 64) {
+        setNavHidden(false);
+        lastScrollY = y;
+      } else if (delta > threshold && y > 110) {
+        setNavHidden(true);
+        lastScrollY = y;
+      } else if (delta < -threshold) {
+        setNavHidden(false);
+        lastScrollY = y;
+      }
+
       const maxScroll = Math.max(
         1,
         document.documentElement.scrollHeight - window.innerHeight
@@ -3338,14 +3351,25 @@ export default function App() {
     setTimeout(() => setSent(false), 4000);
   };
 
+  const isNavSuppressed = navHidden && !cmdOpen && !xrayProject;
+
   return (
     <div className="min-h-screen bg-[#050507] text-[#f4f4f6] selection:bg-white selection:text-[#050507]">
       <FramerLensCursor />
       <ArchitecturalAperturePreloader count={count} visible={!loaded} />
 
-      <header className="fixed top-4 inset-x-0 z-50 px-3 flex justify-center pointer-events-none">
+      <motion.header
+        initial={false}
+        animate={{
+          y: isNavSuppressed ? -96 : 0,
+          opacity: isNavSuppressed ? 0 : 1,
+        }}
+        transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+        className="fixed top-3 sm:top-4 inset-x-0 z-50 px-2.5 sm:px-4 flex justify-center pointer-events-none will-change-transform"
+      >
         <nav
-          className={`pointer-events-auto flex items-center gap-3 sm:gap-5 px-3.5 sm:px-5 py-2 rounded-full backdrop-blur-md border font-mono-tech text-[10px] sm:text-[11px] tracking-[0.15em] uppercase transition-all duration-300 ${
+          style={{ pointerEvents: isNavSuppressed ? "none" : "auto" }}
+          className={`flex items-center gap-2.5 sm:gap-5 px-3 sm:px-5 py-2 rounded-full backdrop-blur-md border font-mono-tech text-[9.5px] sm:text-[11px] tracking-[0.13em] sm:tracking-[0.15em] uppercase transition-colors duration-300 ${
             scrolledNav
               ? "bg-[#11131a]/95 border-white/30 shadow-[0_12px_35px_rgba(0,0,0,0.85)]"
               : "bg-[#0a0b0f]/80 border-white/15 shadow-xl"
@@ -3371,12 +3395,12 @@ export default function App() {
             type="button"
             onClick={() => setCmdOpen(true)}
             title="Buka Command Palette (Ctrl+K)"
-            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/10 hover:bg-white hover:text-[#050507] text-white font-bold text-[9.5px] tracking-[0.14em] transition-colors"
+            className="inline-flex items-center gap-1 sm:gap-1.5 px-2 sm:px-2.5 py-1 rounded-full bg-white/10 hover:bg-white hover:text-[#050507] text-white font-bold text-[9px] sm:text-[9.5px] tracking-[0.12em] sm:tracking-[0.14em] transition-colors"
           >
             <Terminal size={11} /> CMD // K
           </button>
         </nav>
-      </header>
+      </motion.header>
 
       <HeroArchitecturalSection
         heroRef={heroRef}
@@ -3390,10 +3414,10 @@ export default function App() {
 
       {/* 01. WORK */}
       <section ref={deckRef} id="work" className="relative w-full h-[430svh] bg-[#050507]">
-        <div className="sticky top-0 w-full h-[100svh] overflow-hidden obsidian-mesh flex flex-col justify-between py-20">
+        <div className="sticky top-0 w-full h-[100svh] overflow-hidden obsidian-mesh flex flex-col justify-between pt-20 pb-6 sm:pt-20 sm:pb-7">
           <div className="relative z-30 pointer-events-none max-w-5xl w-full mx-auto px-4 sm:px-8 flex items-end justify-between gap-2">
-            <div data-cursor="lens" className="pointer-events-auto inline-block py-1 pr-2">
-              <span className="font-mono-tech text-[10px] sm:text-[11px] tracking-[0.22em] text-slate-400 uppercase block mb-1">
+            <div data-cursor="lens" className="pointer-events-auto inline-block py-0.5 pr-2">
+              <span className="font-mono-tech text-[10px] sm:text-[11px] tracking-[0.22em] text-slate-400 uppercase block mb-0.5">
                 <CipherScrambleText
                   text={`(01) DEPLOYED WEB ARCHIVE • ${roleLens.toUpperCase()}`}
                 />
@@ -3411,7 +3435,7 @@ export default function App() {
 
           <div
             style={{ perspective: "1400px" }}
-            className="relative z-10 flex-1 w-full max-w-5xl mx-auto my-2"
+            className="relative z-20 flex-1 w-full max-w-5xl mx-auto my-2"
           >
             {sortedProjects.map((project, idx) => (
               <DeckCard
