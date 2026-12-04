@@ -34,12 +34,13 @@ import {
 
 const BASE_PATH = import.meta.env.BASE_URL || "/";
 const PRIMARY_LOGO_SRC = `${BASE_PATH}assets/img/Logo.png`;
+const PROFILE_PHOTO_SRC = `${BASE_PATH}assets/img/me.jpg`;
 const CV_PDF_SRC = `${BASE_PATH}assets/doc/CV-Achmad-Faqihuddin.pdf`;
 
 const HR_SUMMARY_TEXT = [
   "Achmad Faqihuddin, S.T. — Sarjana Teknik Informatika (UHAMKA, 2025)",
   "Role: Full-Stack Web Developer, UI/UX Designer & Operational Admin",
-  "Tech & Tools: PHP, MySQL, JavaScript, React, TypeScript, Express.js, Supabase, Figma, Tailwind CSS, Excel (MOS Certified)",
+  "Tech & Tools: HTML5, CSS3, JavaScript, React, Vite, Node.js, PHP, Java, MySQL, Adobe Photoshop, VS Code, MS Office (MOS Certified)",
   "Credentials: Microsoft Office Specialist (MOS) Excel 2016 & ITP TOEFL Score 630/677",
   "Live Portfolio: 5 Deployed Production Web Apps",
   "WhatsApp: +62 859-3041-1943 | Email: faqihiqih@gmail.com | GitHub: github.com/faqihiqih-sys",
@@ -58,7 +59,7 @@ const ROLE_LENSES = [
     label: "WEB & UI/UX",
     badge: "FULL-STACK & INTERFACE",
     statement:
-      "Fokus pada pengembangan web interaktif modern menggunakan React, TypeScript, Vite, Tailwind CSS, dan arsitektur UI/UX responsif.",
+      "Fokus pada pengembangan web interaktif modern menggunakan React, Vite, HTML5/CSS3, JavaScript, dan arsitektur UI/UX responsif.",
   },
   {
     id: "ops",
@@ -195,12 +196,12 @@ const ABOUT_CLI_CARDS = [
     subtitle: "Informatics Graduate • Jakarta",
     accent: "#e2e8f0",
     summary:
-      "Sarjana Teknik Informatika (UHAMKA, 2025) berbasis di Jakarta. Fokus membangun aplikasi web full-stack, desain antarmuka UI/UX, dan sistem administrasi operasional.",
+      "Sarjana Teknik Informatika (UHAMKA, 2025) berbasis di Jakarta. Fokus membangun aplikasi web full-stack, desain visual, dan sistem administrasi operasional.",
     lines: [
       "NAME     : Achmad Faqihuddin, S.T. (Faqih)",
       "DEGREE   : Sarjana Teknik Informatika — UHAMKA (2025)",
       "BASED IN : Jakarta, Indonesia",
-      "ROLE     : Full-Stack Web Developer, UI/UX Designer & Operational Admin",
+      "ROLE     : Full-Stack Web Developer, Graphic Designer & Operational Admin",
     ],
   },
   {
@@ -210,11 +211,11 @@ const ABOUT_CLI_CARDS = [
     subtitle: "Web, Design & Office Stack",
     accent: "#38bdf8",
     summary:
-      "Pengembangan web end-to-end, pengelolaan database relasional, perancangan antarmuka modern, serta otomatisasi pengolahan data.",
+      "Pengembangan web end-to-end, pemrograman backend, desain grafis, serta otomatisasi pengolahan data.",
     lines: [
-      "[WEB & BACKEND]  PHP, MySQL, JavaScript (ES6+), React, TypeScript, Express.js, SQL, Supabase",
-      "[UI/UX & DESIGN] Figma, Tailwind CSS, Adobe Photoshop, Canva, Brand Identity",
-      "[OFFICE & TOOLS] Microsoft Excel (MOS Certified), Word, PowerPoint, Git, GitHub, Vercel, Netlify",
+      "[WEB & BACKEND]  HTML5, CSS3, JavaScript, React, Vite, Node.js, PHP, Java, MySQL",
+      "[VISUAL & TOOLS] Adobe Photoshop, Canva, VS Code, Git, GitHub, Vercel, Netlify",
+      "[MS OFFICE]      Microsoft Excel (MOS Certified), Word, PowerPoint",
     ],
   },
   {
@@ -255,7 +256,7 @@ const DOSSIER_ITEMS = [
     category: "ACADEMIC DEGREE",
     title: "Sarjana Teknik (S.T.) — Teknik Informatika",
     org: "Universitas Muhammadiyah Prof. DR. HAMKA (UHAMKA)",
-    badge: "FULL-STACK & UI/UX",
+    badge: "FULL-STACK & SYSTEMS",
     accent: "#e2e8f0",
     metrics: ["GRADUATED 2025", "INFORMATICS ENGINEERING", "SYSTEM ARCHITECTURE"],
     desc: "Fokus pada pengembangan aplikasi web full-stack, perancangan sistem informasi, manajemen basis data SQL/MySQL, dan rekayasa antarmuka pengguna.",
@@ -347,9 +348,327 @@ const BRIEF_TOPICS = [
 ];
 
 // ============================================================================
-// CUSTOM TEXT ANIMATION PRIMITIVES (100% MOBILE CHROME GPU SAFE)
+// SEAMLESS DECORATIVE TECH HUB NODES
 // ============================================================================
+const HUB_NODES = [
+  { id: "html", x: 115, y: 52, side: "left" },
+  { id: "css", x: 260, y: 118, side: "left" },
+  { id: "vscode", x: 92, y: 190, side: "left" },
+  { id: "react", x: 260, y: 262, side: "left" },
+  { id: "vite", x: 115, y: 328, side: "left" },
 
+  { id: "node", x: 885, y: 52, side: "right" },
+  { id: "php", x: 740, y: 118, side: "right" },
+  { id: "java", x: 908, y: 190, side: "right" },
+  { id: "photoshop", x: 740, y: 262, side: "right" },
+  { id: "msoffice", x: 885, y: 328, side: "right" },
+];
+
+function HubNodeGlyph({ id, active = false }) {
+  const color = active ? "#ffffff" : "rgba(244, 244, 246, 0.9)";
+  switch (id) {
+    case "html":
+      return (
+        <svg viewBox="0 0 24 24" className="w-8 h-8 sm:w-9 sm:h-9" fill="none">
+          <path
+            d="M4.2 3.2H19.8L18.3 18.5L12 20.6L5.7 18.5L4.2 3.2Z"
+            stroke={color}
+            strokeWidth="1.55"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M15.5 7.4H8.6L9.1 11.4H14.9L14.4 15.6L12 16.4L9.6 15.6L9.4 13.7"
+            stroke={color}
+            strokeWidth="1.55"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
+      );
+    case "css":
+      return (
+        <svg viewBox="0 0 24 24" className="w-8 h-8 sm:w-9 sm:h-9" fill="none">
+          <path
+            d="M4.2 3.2H19.8L18.3 18.5L12 20.6L5.7 18.5L4.2 3.2Z"
+            stroke={color}
+            strokeWidth="1.55"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M8.5 7.4H15.5L12.1 11.2H15.1L14.6 15.6L12 16.4L9.4 15.6L9.2 13.8"
+            stroke={color}
+            strokeWidth="1.55"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
+      );
+    case "vscode":
+      return (
+        <svg viewBox="0 0 24 24" className="w-8 h-8 sm:w-9 sm:h-9" fill="none">
+          <path
+            d="M17 3.3L20.8 5.2V18.8L17 20.7L8.6 13.2L4.7 16.2L3 14.8L6.5 12L3 9.2L4.7 7.8L8.6 10.8L17 3.3Z"
+            stroke={color}
+            strokeWidth="1.5"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M17 7.3L11.4 12L17 16.7V7.3Z"
+            stroke={color}
+            strokeWidth="1.45"
+            strokeLinejoin="round"
+          />
+        </svg>
+      );
+    case "msoffice":
+      return (
+        <svg viewBox="0 0 24 24" className="w-8 h-8 sm:w-9 sm:h-9" fill="none">
+          <rect x="3.5" y="3.5" width="7.4" height="7.4" rx="1.4" stroke={color} strokeWidth="1.55" />
+          <rect x="13.1" y="3.5" width="7.4" height="7.4" rx="1.4" stroke={color} strokeWidth="1.55" />
+          <rect x="3.5" y="13.1" width="7.4" height="7.4" rx="1.4" stroke={color} strokeWidth="1.55" />
+          <rect x="13.1" y="13.1" width="7.4" height="7.4" rx="1.4" stroke={color} strokeWidth="1.55" />
+        </svg>
+      );
+    case "node":
+      return (
+        <svg viewBox="0 0 24 24" className="w-8 h-8 sm:w-9 sm:h-9" fill="none">
+          <polygon
+            points="12,2.4 20.4,7.2 20.4,16.8 12,21.6 3.6,16.8 3.6,7.2"
+            stroke={color}
+            strokeWidth="1.55"
+            strokeLinejoin="round"
+          />
+          <text
+            x="12"
+            y="14.8"
+            textAnchor="middle"
+            fill={color}
+            fontSize="7.8"
+            fontWeight="bold"
+            fontFamily="monospace"
+          >
+            JS
+          </text>
+        </svg>
+      );
+    case "react":
+      return (
+        <svg viewBox="0 0 24 24" className="w-8 h-8 sm:w-9 sm:h-9" fill="none">
+          <circle cx="12" cy="12" r="2.2" fill={color} />
+          <ellipse cx="12" cy="12" rx="10" ry="4" stroke={color} strokeWidth="1.5" />
+          <ellipse
+            cx="12"
+            cy="12"
+            rx="10"
+            ry="4"
+            transform="rotate(60 12 12)"
+            stroke={color}
+            strokeWidth="1.5"
+          />
+          <ellipse
+            cx="12"
+            cy="12"
+            rx="10"
+            ry="4"
+            transform="rotate(120 12 12)"
+            stroke={color}
+            strokeWidth="1.5"
+          />
+        </svg>
+      );
+    case "vite":
+      return (
+        <svg viewBox="0 0 24 24" className="w-8 h-8 sm:w-9 sm:h-9" fill="none">
+          <path
+            d="M3.8 5.2L12 20.4L20.2 5.2L12 8L3.8 5.2Z"
+            stroke={color}
+            strokeWidth="1.5"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M13.4 3.5L10 11.2H13L11.3 16.8L15.6 9.6H12.6L13.4 3.5Z"
+            fill={color}
+          />
+        </svg>
+      );
+    case "photoshop":
+      return (
+        <svg viewBox="0 0 24 24" className="w-8 h-8 sm:w-9 sm:h-9" fill="none">
+          <rect x="2.8" y="2.8" width="18.4" height="18.4" rx="4.2" stroke={color} strokeWidth="1.55" />
+          <text
+            x="12"
+            y="15.5"
+            textAnchor="middle"
+            fill={color}
+            fontSize="9.8"
+            fontWeight="bold"
+            fontFamily="sans-serif"
+          >
+            Ps
+          </text>
+        </svg>
+      );
+    case "java":
+      return (
+        <svg viewBox="0 0 24 24" className="w-8 h-8 sm:w-9 sm:h-9" fill="none">
+          <path
+            d="M6 10.6H16V14.5C16 16.9 14.1 18.8 11.7 18.8H10.3C7.9 18.8 6 16.9 6 14.5V10.6Z"
+            stroke={color}
+            strokeWidth="1.55"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M16 11.7H17.9C19 11.7 20 12.6 20 13.8C20 15 19 15.9 17.9 15.9H16"
+            stroke={color}
+            strokeWidth="1.5"
+            strokeLinecap="round"
+          />
+          <path d="M4.5 20.8H17.5" stroke={color} strokeWidth="1.55" strokeLinecap="round" />
+          <path
+            d="M9.3 8.2C9.3 6.9 10.6 6.6 10.6 5.2M12.7 8.2C12.7 6.9 14 6.6 14 5.2"
+            stroke={color}
+            strokeWidth="1.45"
+            strokeLinecap="round"
+          />
+        </svg>
+      );
+    case "php":
+    default:
+      return (
+        <svg viewBox="0 0 24 24" className="w-8 h-8 sm:w-9 sm:h-9" fill="none">
+          <ellipse cx="12" cy="12" rx="10.2" ry="6.1" stroke={color} strokeWidth="1.55" />
+          <text
+            x="12"
+            y="14.5"
+            textAnchor="middle"
+            fill={color}
+            fontSize="7.8"
+            fontWeight="bold"
+            fontFamily="sans-serif"
+          >
+            php
+          </text>
+        </svg>
+      );
+  }
+}
+
+// ============================================================================
+// CUSTOM CIRCULAR DIFFERENCE LENS CURSOR
+// ============================================================================
+function FramerLensCursor() {
+  const [enabled, setEnabled] = useState(false);
+  const [visible, setVisible] = useState(false);
+  const [cursorMode, setCursorMode] = useState("default");
+
+  const rawX = useMotionValue(-120);
+  const rawY = useMotionValue(-120);
+
+  const smoothX = useSpring(rawX, { stiffness: 460, damping: 34, mass: 0.35 });
+  const smoothY = useSpring(rawY, { stiffness: 460, damping: 34, mass: 0.35 });
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const finePointer = window.matchMedia("(pointer: fine)");
+    if (!finePointer.matches) return;
+    setEnabled(true);
+
+    const handleMouseMove = (e) => {
+      rawX.set(e.clientX);
+      rawY.set(e.clientY);
+      setVisible(true);
+    };
+
+    const handleMouseOver = (e) => {
+      const target = e.target;
+      if (!(target instanceof Element)) return;
+
+      if (target.closest('[data-cursor="lens"]')) {
+        setCursorMode("lens");
+      } else if (
+        target.closest(
+          'a, button, [role="button"], input, textarea, select, [data-cursor="clickable"], .cursor-pointer'
+        )
+      ) {
+        setCursorMode("clickable");
+      } else {
+        setCursorMode("default");
+      }
+    };
+
+    const handleMouseLeave = () => {
+      setVisible(false);
+    };
+
+    window.addEventListener("mousemove", handleMouseMove, { passive: true });
+    document.addEventListener("mouseover", handleMouseOver, { passive: true });
+    document.documentElement.addEventListener("mouseleave", handleMouseLeave);
+
+    return () => {
+      window.removeEventListener("mousemove", handleMouseMove);
+      document.removeEventListener("mouseover", handleMouseOver);
+      document.documentElement.removeEventListener("mouseleave", handleMouseLeave);
+    };
+  }, [rawX, rawY]);
+
+  if (!enabled) return null;
+
+  const diameter =
+    cursorMode === "clickable" ? 68 : cursorMode === "lens" ? 58 : 26;
+
+  return (
+    <>
+      <motion.div
+        aria-hidden="true"
+        style={{
+          x: smoothX,
+          y: smoothY,
+          translateX: "-50%",
+          translateY: "-50%",
+          mixBlendMode: "difference",
+        }}
+        animate={{
+          width: diameter,
+          height: diameter,
+          opacity: visible ? 1 : 0,
+        }}
+        transition={{
+          width: { type: "spring", stiffness: 360, damping: 28 },
+          height: { type: "spring", stiffness: 360, damping: 28 },
+          opacity: { duration: 0.18 },
+        }}
+        className="pointer-events-none fixed top-0 left-0 z-[9998] rounded-full bg-white will-change-transform"
+      />
+
+      <motion.div
+        aria-hidden="true"
+        style={{
+          x: smoothX,
+          y: smoothY,
+          translateX: "-50%",
+          translateY: "-50%",
+          mixBlendMode: "screen",
+          backgroundColor: "rgba(255, 218, 122, 0.52)",
+        }}
+        animate={{
+          width: diameter,
+          height: diameter,
+          opacity: visible && cursorMode === "lens" ? 1 : 0,
+        }}
+        transition={{
+          width: { type: "spring", stiffness: 360, damping: 28 },
+          height: { type: "spring", stiffness: 360, damping: 28 },
+          opacity: { duration: 0.2 },
+        }}
+        className="pointer-events-none fixed top-0 left-0 z-[9999] rounded-full will-change-transform"
+      />
+    </>
+  );
+}
+
+// ============================================================================
+// CUSTOM TEXT ANIMATION PRIMITIVES
+// ============================================================================
 const GLYPH_POOL = "01/#ΞΔ■✦//<>";
 
 function CipherScrambleText({ text, className = "", trigger = true, duration = 560 }) {
@@ -374,7 +693,7 @@ function CipherScrambleText({ text, className = "", trigger = true, duration = 5
       const next = text
         .split("")
         .map((char, idx) => {
-          if (char === " " || char === "•" || char === "—" || char === "/") return char;
+          if (char === " " || char === "•" || char === "—" || char === "/" || char === ",") return char;
           if (idx < lockedCount) return char;
           return GLYPH_POOL[(idx + frame * 3) % GLYPH_POOL.length];
         })
@@ -528,7 +847,7 @@ function InstantLogoAsset({ className = "w-20 h-20" }) {
     );
   }
 
-  return <span className="font-sharp-metal text-5xl text-white select-none">F</span>;
+  return <span className="font-sharp-metal text-4xl sm:text-5xl text-white select-none">F</span>;
 }
 
 // 00. ARCHITECTURAL SPLIT-SHUTTER APERTURE PRELOADER
@@ -625,7 +944,7 @@ function ArchitecturalAperturePreloader({ count, visible }) {
 }
 
 // ============================================================================
-// 00B. HERO — MONUMENTAL DUAL-PLANE STAGE + ROLE-LENS SWITCHER & RECRUITER KIT
+// 00B. HERO — ARCHITECTURAL MULTI-PLANE SCROLL PARALLAX + ROLE-LENS SWITCHER
 // ============================================================================
 function HeroArchitecturalSection({
   heroRef,
@@ -644,12 +963,29 @@ function HeroArchitecturalSection({
     offset: ["start start", "end start"],
   });
 
-  const smoothScroll = useSpring(scrollYProgress, { stiffness: 175, damping: 28 });
+  const smoothScroll = useSpring(scrollYProgress, {
+    stiffness: 185,
+    damping: 30,
+    mass: 0.25,
+  });
 
+  const gridDriftY = useTransform(smoothScroll, [0, 1], [0, 75]);
+  const gridOpacity = useTransform(smoothScroll, [0, 1], [0.14, 0.03]);
+  const topBarY = useTransform(smoothScroll, [0, 0.6], [0, -18]);
+  const topBarOpacity = useTransform(smoothScroll, [0, 0.55], [1, 0.25]);
+  const badgeScrollY = useTransform(smoothScroll, [0, 1], [0, -24]);
+  const titleScrollX = useTransform(smoothScroll, [0, 1], [0, -34]);
+  const titleScrollY = useTransform(smoothScroll, [0, 1], [0, -44]);
+  const subtitleScrollX = useTransform(smoothScroll, [0, 1], [0, 42]);
+  const subtitleScrollY = useTransform(smoothScroll, [0, 1], [0, -28]);
   const scrollSkewX = useTransform(smoothScroll, [0, 1], [0, -6]);
   const scrollTracking = useTransform(smoothScroll, [0, 1], ["-0.01em", "0.08em"]);
-  const ghostScrollX = useTransform(smoothScroll, [0, 1], ["0%", "14%"]);
-  const dividerFill = useTransform(smoothScroll, [0, 0.7], ["30%", "100%"]);
+  const ghostScrollX = useTransform(smoothScroll, [0, 1], ["0%", "20%"]);
+  const ghostScrollY = useTransform(smoothScroll, [0, 1], [0, -18]);
+  const dividerFill = useTransform(smoothScroll, [0, 0.65], ["30%", "100%"]);
+  const lowerControlsY = useTransform(smoothScroll, [0, 1], [0, -16]);
+  const lowerControlsOpacity = useTransform(smoothScroll, [0, 0.85], [1, 0.35]);
+  const bottomBarOpacity = useTransform(smoothScroll, [0, 0.45], [1, 0.15]);
 
   const normX = useMotionValue(0);
   const normY = useMotionValue(0);
@@ -714,9 +1050,11 @@ function HeroArchitecturalSection({
       onTouchEnd={resetInteraction}
       className="relative w-full min-h-[100svh] bg-[#050507] overflow-hidden flex flex-col justify-between pt-20 pb-7 px-5 sm:px-10 select-none"
     >
-      <div
-        className="pointer-events-none absolute inset-0 opacity-[0.13]"
+      <motion.div
+        className="pointer-events-none absolute inset-0 will-change-transform"
         style={{
+          y: gridDriftY,
+          opacity: gridOpacity,
           backgroundImage:
             "linear-gradient(to right, rgba(255,255,255,0.14) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.14) 1px, transparent 1px)",
           backgroundSize: "72px 72px",
@@ -735,49 +1073,68 @@ function HeroArchitecturalSection({
         className="pointer-events-none absolute inset-0"
       />
 
-      <div className="relative z-10 max-w-6xl w-full mx-auto flex items-center justify-between gap-3 pb-4 border-b border-white/15 font-mono-tech text-[10px] sm:text-[11px] tracking-[0.2em] text-white/60 uppercase">
+      <motion.div
+        style={{ y: topBarY, opacity: topBarOpacity }}
+        className="relative z-10 max-w-6xl w-full mx-auto flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-white/15 font-mono-tech text-[10px] sm:text-[11px] tracking-[0.18em] text-white/65 uppercase will-change-transform"
+      >
         <span className="truncate">
           <CipherScrambleText
-            text="[00] DIGITAL ARCHITECTURE // JKT"
+            text="WELCOME, MY CLIENT // JKT"
             trigger={loaded}
             duration={640}
           />
         </span>
-        <span className="inline-flex items-center gap-2 text-white/90 shrink-0">
+        <span className="inline-flex items-center gap-2 text-white/95 shrink-0">
           <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-          <CipherScrambleText text="OPEN FOR ROLES // 2026" trigger={loaded} duration={540} />
+          <CipherScrambleText
+            text="OPEN SERVICE • BUILD YOUR VISION"
+            trigger={loaded}
+            duration={540}
+          />
         </span>
-      </div>
+      </motion.div>
 
       <div className="relative z-10 max-w-6xl w-full mx-auto my-auto py-4 flex flex-col justify-center">
-        <div className="flex flex-wrap items-center gap-2 mb-4 sm:mb-6">
-          <span className="px-3.5 py-1 rounded-full bg-white text-[#050507] font-mono-tech text-[10px] sm:text-[11px] font-bold tracking-[0.18em] uppercase">
+        <motion.div
+          style={{ y: badgeScrollY }}
+          className="flex flex-wrap items-center gap-2 mb-4 sm:mb-6 will-change-transform"
+        >
+          <span
+            data-cursor="lens"
+            className="px-3.5 py-1 rounded-full bg-white text-[#050507] font-mono-tech text-[10px] sm:text-[11px] font-bold tracking-[0.18em] uppercase"
+          >
             <CipherScrambleText
               text={activeLens.badge}
               trigger={loaded}
               duration={520}
             />
           </span>
-          <span className="px-3.5 py-1 rounded-full border border-white/25 text-white/85 font-mono-tech text-[10px] sm:text-[11px] tracking-[0.18em] uppercase">
+          <span
+            data-cursor="lens"
+            className="px-3.5 py-1 rounded-full border border-white/25 text-white/85 font-mono-tech text-[10px] sm:text-[11px] tracking-[0.18em] uppercase"
+          >
             MOS EXCEL • TOEFL 630
           </span>
-        </div>
+        </motion.div>
 
-        <div className="relative space-y-1 sm:space-y-2">
+        <div data-cursor="lens" className="relative space-y-1 sm:space-y-2">
           <motion.div
             style={{ x: bgGhostX, y: bgGhostY }}
             aria-hidden="true"
             className="pointer-events-none absolute -top-3 sm:-top-5 left-2 sm:left-4 opacity-30 will-change-transform"
           >
             <motion.span
-              style={{ x: ghostScrollX }}
+              style={{ x: ghostScrollX, y: ghostScrollY }}
               className="block font-brutal font-extrabold text-[clamp(3.9rem,16vw,11.5rem)] leading-[0.84] uppercase text-stroke-chrome"
             >
               FAQIH.
             </motion.span>
           </motion.div>
 
-          <div className="overflow-hidden py-1">
+          <motion.div
+            style={{ x: titleScrollX, y: titleScrollY }}
+            className="overflow-hidden py-1 will-change-transform"
+          >
             <motion.div
               initial={{ y: "105%", skewY: 4 }}
               animate={loaded ? { y: "0%", skewY: 0 } : { y: "105%", skewY: 4 }}
@@ -792,9 +1149,12 @@ function HeroArchitecturalSection({
                 FAQIH<span className="text-white">.</span>
               </motion.h1>
             </motion.div>
-          </div>
+          </motion.div>
 
-          <div className="overflow-hidden py-1">
+          <motion.div
+            style={{ x: subtitleScrollX, y: subtitleScrollY }}
+            className="overflow-hidden py-1 will-change-transform"
+          >
             <motion.div
               initial={{ y: "105%", skewY: -3 }}
               animate={loaded ? { y: "0%", skewY: 0 } : { y: "105%", skewY: -3 }}
@@ -808,7 +1168,7 @@ function HeroArchitecturalSection({
                 PORTFOLIO
               </span>
             </motion.div>
-          </div>
+          </motion.div>
         </div>
 
         <div className="my-5 sm:my-7 w-full h-[1px] bg-white/12 overflow-hidden">
@@ -818,7 +1178,10 @@ function HeroArchitecturalSection({
           />
         </div>
 
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5">
+        <motion.div
+          style={{ y: lowerControlsY, opacity: lowerControlsOpacity }}
+          className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 will-change-transform"
+        >
           <div className="space-y-3.5 max-w-xl">
             <p className="text-sm sm:text-base text-white/80 leading-relaxed">
               {activeLens.statement}
@@ -877,16 +1240,19 @@ function HeroArchitecturalSection({
               <Download size={13} /> CV PDF
             </a>
           </div>
-        </div>
+        </motion.div>
       </div>
 
-      <div className="relative z-10 max-w-6xl w-full mx-auto pt-4 border-t border-white/15 flex items-center justify-between gap-4 font-mono-tech text-[10px] tracking-[0.2em] text-white/50 uppercase">
+      <motion.div
+        style={{ opacity: bottomBarOpacity }}
+        className="relative z-10 max-w-6xl w-full mx-auto pt-4 border-t border-white/15 flex items-center justify-between gap-4 font-mono-tech text-[10px] tracking-[0.2em] text-white/50 uppercase"
+      >
         <span className="tabular-nums">
           AXIS // {String(coords.x).padStart(3, "0")}·{String(coords.y).padStart(3, "0")} •{" "}
           {String(scrollPct).padStart(3, "0")}%
         </span>
         <span className="text-white/80">SCROLL TO EXPLORE ↓</span>
-      </div>
+      </motion.div>
     </section>
   );
 }
@@ -945,52 +1311,97 @@ function WebsiteScreenshot({ project }) {
   );
 }
 
-// 01. WORK — 3D SCROLL DECK WITH TAP/SWIPE FLIP + ENGINEERING X-RAY TRIGGER
+// 01. WORK — ORIGINAL 3D SCROLL DECK (UNIFORM CYCLE, NO LAST-CARD TILT FREEZE)
 function DeckCard({ project, index, total, progress, onOpenXray }) {
   const [flipped, setFlipped] = useState(false);
   const [isInteractable, setIsInteractable] = useState(index === 0);
   const touchStartX = useRef(0);
   const touchStartY = useRef(0);
 
-  const step = 1 / total;
-  const start = index * step;
-  const end = start + step;
+  const windows = [
+    { enterStart: 0.0, enterEnd: 0.0, exitStart: 0.06, exitEnd: 0.24 },
+    { enterStart: 0.08, enterEnd: 0.25, exitStart: 0.29, exitEnd: 0.46 },
+    { enterStart: 0.30, enterEnd: 0.47, exitStart: 0.51, exitEnd: 0.67 },
+    { enterStart: 0.52, enterEnd: 0.68, exitStart: 0.72, exitEnd: 0.85 },
+    { enterStart: 0.73, enterEnd: 0.86, exitStart: 0.89, exitEnd: 1.0 },
+  ];
+  const w = windows[index] || {
+    enterStart: 0.73,
+    enterEnd: 0.86,
+    exitStart: 0.89,
+    exitEnd: 1.0,
+  };
 
   useEffect(() => {
+    const thresholds = [0.22, 0.44, 0.66, 0.83, 1.01];
     const unsubscribe = progress.on("change", (latest) => {
-      const activeIndex = Math.min(
-        total - 1,
-        Math.max(0, Math.floor(latest * total + 0.32))
-      );
-      setIsInteractable(activeIndex === index);
+      let activeIdx = 0;
+      for (let i = 0; i < thresholds.length; i++) {
+        if (latest < thresholds[i]) {
+          activeIdx = i;
+          break;
+        }
+      }
+      setIsInteractable(activeIdx === index);
     });
     return () => unsubscribe();
-  }, [progress, index, total]);
+  }, [progress, index]);
 
   const y = useTransform(
     progress,
-    [Math.max(0, start - step), start, end, Math.min(1, end + step)],
-    [290, index * 8, -370, -550]
+    index === 0
+      ? [0, w.exitStart, w.exitEnd, 1]
+      : [0, w.enterStart, w.enterEnd, w.exitStart, w.exitEnd, 1],
+    index === 0
+      ? [0, 0, -430, -560]
+      : [290, 290, index * 5, index * 5, -430, -560]
   );
+
   const scale = useTransform(
     progress,
-    [Math.max(0, start - step), start, end],
-    [0.88, 1 - index * 0.012, 0.88]
+    index === 0
+      ? [0, w.exitStart, w.exitEnd, 1]
+      : [0, w.enterStart, w.enterEnd, w.exitStart, w.exitEnd, 1],
+    index === 0
+      ? [1, 1, 0.88, 0.86]
+      : [0.9, 0.9, 1 - index * 0.008, 1 - index * 0.008, 0.88, 0.86]
   );
+
   const rotateZ = useTransform(
     progress,
-    [Math.max(0, start - step), start, end],
-    [index % 2 === 0 ? 4 : -4, 0, index % 2 === 0 ? -9 : 9]
+    index === 0
+      ? [0, w.exitStart, w.exitEnd, 1]
+      : [0, w.enterStart, w.enterEnd, w.exitStart, w.exitEnd, 1],
+    index === 0
+      ? [0, 0, -8, -8]
+      : [
+          index % 2 === 0 ? 4 : -4,
+          index % 2 === 0 ? 4 : -4,
+          0,
+          0,
+          index % 2 === 0 ? -8 : 8,
+          index % 2 === 0 ? -8 : 8,
+        ]
   );
+
   const rotateX = useTransform(
     progress,
-    [Math.max(0, start - step), start, end],
-    [14, 0, -15]
+    index === 0
+      ? [0, w.exitStart, w.exitEnd, 1]
+      : [0, w.enterStart, w.enterEnd, w.exitStart, w.exitEnd, 1],
+    index === 0
+      ? [0, 0, -14, -14]
+      : [12, 12, 0, 0, -14, -14]
   );
+
   const opacity = useTransform(
     progress,
-    [Math.max(0, start - step * 1.15), start, end - step * 0.12, end],
-    [index === 0 ? 1 : 0, 1, 1, index === total - 1 ? 1 : 0]
+    index === 0
+      ? [0, w.exitStart, w.exitEnd - 0.02, w.exitEnd, 1]
+      : [0, w.enterStart - 0.02, w.enterEnd, w.exitStart, w.exitEnd - 0.02, w.exitEnd, 1],
+    index === 0
+      ? [1, 1, 1, 0, 0]
+      : [0, 0, 1, 1, 1, 0, 0]
   );
 
   const handleTouchStart = (e) => {
@@ -1027,7 +1438,7 @@ function DeckCard({ project, index, total, progress, onOpenXray }) {
           perspective: "1400px",
           pointerEvents: isInteractable ? "auto" : "none",
         }}
-        className="relative w-full max-w-xl h-[475px] sm:h-[515px] cursor-pointer select-none"
+        className="relative w-full max-w-xl h-[465px] sm:h-[505px] cursor-pointer select-none"
       >
         <motion.div
           initial={false}
@@ -1249,7 +1660,7 @@ function EngineeringXrayModal({ project, onClose }) {
 // CUSTOM MONOCHROME VECTOR ARTWORK FOR ABOUT CARDS
 function AboutCardArtwork({ type, accent, isExpanded }) {
   return (
-    <div className="relative h-32 sm:h-36 w-full bg-[#06070a] overflow-hidden border-y border-white/10 flex items-center justify-center select-none">
+    <div className="relative h-24 sm:h-28 w-full bg-[#06070a] overflow-hidden border-y border-white/10 flex items-center justify-center select-none shrink-0">
       <div
         className="absolute inset-0 opacity-20"
         style={{
@@ -1307,10 +1718,10 @@ function AboutCardArtwork({ type, accent, isExpanded }) {
           <circle cx="120" cy="47" r="3.5" fill={accent} />
           <circle cx="120" cy="72" r="3" fill="#ffffff" />
           <text x="16" y="20" fill="rgba(255,255,255,0.55)" fontSize="8" fontFamily="monospace">
-            UI // REACT • TS
+            UI // REACT • VITE
           </text>
           <text x="148" y="108" fill={accent} fontSize="8" fontFamily="monospace">
-            DB // MYSQL • SQL
+            DB // PHP • JAVA
           </text>
         </svg>
       )}
@@ -1385,26 +1796,82 @@ function AboutCardArtwork({ type, accent, isExpanded }) {
   );
 }
 
-// 02. ABOUT — EXPANDING HORIZONTAL INDEX CARDS + KINETIC PARALLAX WATERMARK
+// ============================================================================
+// 02. ABOUT — 4-CARD HORIZONTAL ROW + PAIRED BIDIRECTIONAL SCROLL
+// ============================================================================
 function ExpandingAboutSection({ activeIdx, setActiveIdx }) {
   const sectionRef = useRef(null);
+  const cardsRowRef = useRef(null);
+  const cardRefs = useRef([]);
   const [modalCard, setModalCard] = useState(null);
 
   const { scrollYProgress } = useScroll({
     target: sectionRef,
-    offset: ["start end", "end start"],
+    offset: ["start 92%", "end 15%"],
   });
-  const watermarkX = useTransform(scrollYProgress, [0, 1], ["12%", "-18%"]);
+  const s = useSpring(scrollYProgress, {
+    stiffness: 210,
+    damping: 30,
+    mass: 0.25,
+  });
+
+  const watermarkX = useTransform(s, [0, 1], ["12%", "-16%"]);
+  const headerY = useTransform(s, [0.02, 0.32], [44, 0]);
+  const headerOpacity = useTransform(s, [0.02, 0.28], [0, 1]);
+
+  const card0Y = useTransform(s, [0.04, 0.34], [32, 0]);
+  const card0Scale = useTransform(s, [0.04, 0.34], [0.93, 1]);
+  const card0Opacity = useTransform(s, [0.04, 0.28], [0, 1]);
+
+  const card1Y = useTransform(s, [0.08, 0.38], [58, 0]);
+  const card1Scale = useTransform(s, [0.08, 0.38], [0.91, 1]);
+  const card1Opacity = useTransform(s, [0.08, 0.32], [0, 1]);
+
+  const card2Y = useTransform(s, [0.13, 0.43], [36, 0]);
+  const card2Scale = useTransform(s, [0.13, 0.43], [0.92, 1]);
+  const card2Opacity = useTransform(s, [0.13, 0.37], [0, 1]);
+
+  const card3Y = useTransform(s, [0.17, 0.47], [62, 0]);
+  const card3Scale = useTransform(s, [0.17, 0.47], [0.90, 1]);
+  const card3Opacity = useTransform(s, [0.17, 0.41], [0, 1]);
+
+  const cardMotionStyles = [
+    { y: card0Y, scale: card0Scale, opacity: card0Opacity },
+    { y: card1Y, scale: card1Scale, opacity: card1Opacity },
+    { y: card2Y, scale: card2Scale, opacity: card2Opacity },
+    { y: card3Y, scale: card3Scale, opacity: card3Opacity },
+  ];
+
+  useEffect(() => {
+    if (activeIdx === null) return;
+    const handleOutsideTouch = (e) => {
+      if (e.pointerType !== "touch") return;
+      if (modalCard) return;
+      if (cardsRowRef.current && !cardsRowRef.current.contains(e.target)) {
+        setActiveIdx(null);
+      }
+    };
+    document.addEventListener("pointerdown", handleOutsideTouch);
+    return () => document.removeEventListener("pointerdown", handleOutsideTouch);
+  }, [activeIdx, modalCard, setActiveIdx]);
 
   const handleSelectCard = (idx) => {
-    setActiveIdx(idx);
+    setActiveIdx((prev) => (prev === idx ? null : idx));
+    const el = cardRefs.current[idx];
+    if (el && window.innerWidth < 768) {
+      el.scrollIntoView({
+        behavior: "smooth",
+        inline: "center",
+        block: "nearest",
+      });
+    }
   };
 
   return (
     <section
       ref={sectionRef}
       id="about"
-      className="relative z-20 w-full max-w-[100vw] bg-[#07080b] border-t border-white/15 py-24 sm:py-32 px-4 sm:px-10 overflow-x-clip"
+      className="relative z-20 w-full max-w-[100vw] bg-[#08090d] border-t border-white/15 pt-24 sm:pt-32 pb-6 sm:pb-10 px-4 sm:px-10 overflow-x-clip"
     >
       <motion.div
         style={{ x: watermarkX }}
@@ -1414,45 +1881,69 @@ function ExpandingAboutSection({ activeIdx, setActiveIdx }) {
         ENGINEER • ARCHITECT • SYSTEMS •
       </motion.div>
 
-      <div className="relative z-10 w-full max-w-5xl mx-auto min-w-0">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-8">
+      <div className="relative z-10 w-full max-w-6xl mx-auto min-w-0">
+        <motion.div
+          style={{ y: headerY, opacity: headerOpacity }}
+          className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-8 will-change-transform"
+        >
           <div className="min-w-0">
             <span className="font-mono-tech text-[10px] sm:text-[11px] tracking-[0.22em] text-slate-400 uppercase block mb-1">
               <CipherScrambleText text="(02) ABOUT & PROFILE DIRECTORY" />
             </span>
-            <SlitRevealHeading>
-              <h2 className="font-brutal font-extrabold text-2xl sm:text-5xl uppercase chrome-text">
-                PROFILE &amp; STACK
-              </h2>
-            </SlitRevealHeading>
+            <h2
+              data-cursor="lens"
+              className="inline-block font-brutal font-extrabold text-2xl sm:text-5xl uppercase chrome-text"
+            >
+              PROFILE &amp; STACK
+            </h2>
           </div>
           <span className="font-mono-tech text-[10px] text-white/55 uppercase shrink-0">
-            TAP CARD TO EXPAND • TAP ↗ FOR FULL VIEW
+            CLICK CARD TO OPEN • MOVE CURSOR AWAY TO CLOSE
           </span>
-        </div>
+        </motion.div>
 
-        <div className="w-full max-w-full flex gap-3 overflow-x-auto pb-4 snap-x snap-mandatory scroll-px-1">
+        <div
+          ref={cardsRowRef}
+          onMouseLeave={() => {
+            if (!modalCard) setActiveIdx(null);
+          }}
+          className="w-full max-w-full flex items-stretch gap-3 sm:gap-4 max-md:overflow-x-auto md:overflow-visible pt-2 pb-16 snap-x snap-mandatory scroll-px-1"
+        >
           {ABOUT_CLI_CARDS.map((card, idx) => {
             const isExpanded = activeIdx === idx;
+            const hasAnyExpanded = activeIdx !== null;
+            const mStyle = cardMotionStyles[idx];
+
+            const cardWidth = isExpanded
+              ? "min(84vw, 450px)"
+              : hasAnyExpanded
+              ? "min(42vw, 204px)"
+              : "min(44vw, 268px)";
 
             return (
-              <div
+              <motion.div
                 key={card.counter}
-                onClick={() => handleSelectCard(idx)}
-                style={{
-                  width: isExpanded ? "min(82vw, 430px)" : "min(42vw, 175px)",
-                  transition:
-                    "width 320ms cubic-bezier(0.22, 1, 0.36, 1), border-color 200ms ease",
+                ref={(el) => {
+                  cardRefs.current[idx] = el;
                 }}
-                className={`snap-start shrink-0 rounded-2xl border overflow-hidden cursor-pointer select-none flex flex-col justify-between ${
+                style={{
+                  y: mStyle.y,
+                  scale: mStyle.scale,
+                  opacity: mStyle.opacity,
+                  width: cardWidth,
+                  transition:
+                    "width 620ms cubic-bezier(0.22, 1, 0.36, 1), border-color 450ms ease, background-color 450ms ease, box-shadow 500ms ease",
+                }}
+                onClick={() => handleSelectCard(idx)}
+                className={`snap-start shrink-0 h-[470px] sm:h-[490px] rounded-2xl border cursor-pointer select-none flex flex-col justify-between min-w-0 overflow-hidden will-change-transform ${
                   isExpanded
-                    ? "bg-[#101218] border-white/35 shadow-[0_24px_60px_rgba(0,0,0,0.85)]"
-                    : "bg-[#090a0e] border-white/15 hover:border-white/30"
+                    ? "bg-[#11131a] border-white/35 shadow-[0_24px_60px_rgba(0,0,0,0.85)]"
+                    : "bg-[#0a0b10] border-white/15 hover:border-white/30"
                 }`}
               >
-                <div className="px-3.5 pt-3.5 pb-2.5 flex items-center justify-between gap-2">
+                <div className="px-3.5 pt-3.5 pb-2.5 flex items-center justify-between gap-2 shrink-0">
                   <span
-                    className={`px-2.5 py-0.5 rounded-full font-mono-tech text-[10px] font-bold tracking-[0.12em] whitespace-nowrap ${
+                    className={`px-2.5 py-0.5 rounded-full font-mono-tech text-[10px] font-bold tracking-[0.12em] whitespace-nowrap transition-colors duration-500 ${
                       isExpanded
                         ? "bg-white text-[#050507]"
                         : "bg-white/10 text-white/80"
@@ -1480,40 +1971,98 @@ function ExpandingAboutSection({ activeIdx, setActiveIdx }) {
                   isExpanded={isExpanded}
                 />
 
-                <div className="p-4 flex-1 flex flex-col justify-between min-w-0">
-                  <div className="min-w-0">
-                    <h3 className="font-brutal font-extrabold text-xl sm:text-2xl text-white leading-tight break-words">
-                      {card.title}
-                    </h3>
-                    <p
-                      style={{ color: card.accent }}
-                      className="font-mono-tech text-[10px] uppercase tracking-[0.1em] mt-0.5 truncate"
-                    >
-                      {card.subtitle}
-                    </p>
+                <div className="p-4 flex-1 flex flex-col justify-between min-w-0 overflow-hidden">
+                  <div className="min-w-0 flex-1 overflow-hidden">
+                    <AnimatePresence mode="wait" initial={false}>
+                      {isExpanded ? (
+                        <motion.div
+                          key="expanded-body"
+                          initial={{ opacity: 0, y: 12 }}
+                          animate={{
+                            opacity: 1,
+                            y: 0,
+                            transition: {
+                              duration: 0.56,
+                              delay: 0.14,
+                              ease: [0.22, 1, 0.36, 1],
+                            },
+                          }}
+                          exit={{
+                            opacity: 0,
+                            y: -8,
+                            transition: {
+                              duration: 0.28,
+                              ease: [0.4, 0, 0.2, 1],
+                            },
+                          }}
+                          className="min-w-0"
+                        >
+                          <h3 className="font-brutal font-extrabold uppercase text-white leading-tight break-words text-xl sm:text-2xl">
+                            {card.title}
+                          </h3>
+                          <p
+                            style={{ color: card.accent }}
+                            className="font-mono-tech uppercase tracking-[0.08em] mt-1 leading-snug break-words text-[10px] sm:text-[11px]"
+                          >
+                            {card.subtitle}
+                          </p>
 
-                    {isExpanded && (
-                      <div className="mt-3 space-y-2.5">
-                        <p className="text-xs text-white/75 leading-relaxed">
-                          {card.summary}
-                        </p>
-                        <div className="p-3 rounded-xl bg-[#07080b] border border-white/10 font-mono-tech text-[11px] text-white/90 space-y-1.5">
-                          {card.lines.map((line, lIdx) => (
-                            <p key={lIdx} className="leading-relaxed break-words">
-                              {line}
+                          <div className="mt-3 space-y-2">
+                            <p className="text-[11.5px] text-white/75 leading-relaxed">
+                              {card.summary}
                             </p>
-                          ))}
-                        </div>
-                      </div>
-                    )}
+                            <div className="p-2.5 rounded-xl bg-[#07080b] border border-white/10 font-mono-tech text-[10.5px] text-white/90 space-y-1">
+                              {card.lines.map((line, lIdx) => (
+                                <p key={lIdx} className="leading-snug break-words">
+                                  {line}
+                                </p>
+                              ))}
+                            </div>
+                          </div>
+                        </motion.div>
+                      ) : (
+                        <motion.div
+                          key="collapsed-body"
+                          initial={{ opacity: 0, y: 8 }}
+                          animate={{
+                            opacity: 1,
+                            y: 0,
+                            transition: {
+                              duration: 0.48,
+                              delay: 0.1,
+                              ease: [0.22, 1, 0.36, 1],
+                            },
+                          }}
+                          exit={{
+                            opacity: 0,
+                            y: -6,
+                            transition: {
+                              duration: 0.24,
+                              ease: [0.4, 0, 0.2, 1],
+                            },
+                          }}
+                          className="min-w-0"
+                        >
+                          <h3 className="font-brutal font-extrabold uppercase text-white leading-tight break-words text-base sm:text-lg tracking-wide">
+                            {card.title}
+                          </h3>
+                          <p
+                            style={{ color: card.accent }}
+                            className="font-mono-tech uppercase tracking-[0.08em] mt-1 leading-snug break-words text-[9.5px] sm:text-[10px] line-clamp-2"
+                          >
+                            {card.subtitle}
+                          </p>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
                   </div>
 
-                  <div className="pt-3 mt-3 border-t border-white/10 flex items-center justify-between font-mono-tech text-[10px] text-white/55">
+                  <div className="pt-2.5 mt-2 border-t border-white/10 flex items-center justify-between font-mono-tech text-[10px] text-white/55 shrink-0">
                     <span>{isExpanded ? "EXPANDED" : "OPEN"}</span>
-                    <span>+</span>
+                    <span>{isExpanded ? "−" : "+"}</span>
                   </div>
                 </div>
-              </div>
+              </motion.div>
             );
           })}
         </div>
@@ -1570,24 +2119,263 @@ function ExpandingAboutSection({ activeIdx, setActiveIdx }) {
 }
 
 // ============================================================================
-// 03. CREDENTIALS & EXPERIENCE — 3D FANNED ARC + DIRECT PDF PROOF LINKS
+// 02B. SEAMLESS DECORATIVE TECH HUB — BIDIRECTIONAL SCROLL CONVERGENCE
 // ============================================================================
-function OrbitalFanDossierSection({ activeIdx, setActiveIdx }) {
-  const [isMobile, setIsMobile] = useState(false);
-  const touchStartX = useRef(0);
-  const touchStartY = useRef(0);
+function TechEcosystemHubSection() {
+  const wrapperRef = useRef(null);
+  const hubRef = useRef(null);
+  const [activeId, setActiveId] = useState(null);
+  const [photoSrc, setPhotoSrc] = useState(PROFILE_PHOTO_SRC);
+  const [photoBroken, setPhotoBroken] = useState(false);
+
+  const { scrollYProgress } = useScroll({
+    target: wrapperRef,
+    offset: ["start 92%", "end 12%"],
+  });
+  const s = useSpring(scrollYProgress, {
+    stiffness: 205,
+    damping: 28,
+    mass: 0.25,
+  });
+
+  const horizonScaleX = useTransform(s, [0.04, 0.48, 0.94], [0.05, 1, 0.2]);
+  const centerScale = useTransform(s, [0.04, 0.48, 0.94], [0.72, 1.06, 0.86]);
+  const centerY = useTransform(s, [0.04, 0.48, 0.94], [54, 0, -24]);
+  const centerOpacity = useTransform(s, [0.04, 0.34], [0.1, 1]);
+  const leftNodesX = useTransform(s, [0.04, 0.46, 0.94], [-82, 0, -30]);
+  const rightNodesX = useTransform(s, [0.04, 0.46, 0.94], [82, 0, 30]);
+  const nodesScale = useTransform(s, [0.04, 0.46, 0.94], [0.75, 1, 0.88]);
+  const nodesOpacity = useTransform(s, [0.04, 0.34], [0, 1]);
+
+  const handlePhotoError = () => {
+    if (photoSrc.endsWith("me.jpg")) {
+      setPhotoSrc(`${BASE_PATH}assets/img/me.png`);
+    } else {
+      setPhotoBroken(true);
+    }
+  };
 
   useEffect(() => {
-    const checkWidth = () => setIsMobile(window.innerWidth < 640);
-    checkWidth();
-    window.addEventListener("resize", checkWidth);
-    return () => window.removeEventListener("resize", checkWidth);
+    if (!activeId) return;
+    const handleOutsideTap = (e) => {
+      if (hubRef.current && !hubRef.current.contains(e.target)) {
+        setActiveId(null);
+      }
+    };
+    document.addEventListener("pointerdown", handleOutsideTap);
+    return () => document.removeEventListener("pointerdown", handleOutsideTap);
+  }, [activeId]);
+
+  const isCenterActive = activeId === "center";
+
+  return (
+    <div
+      ref={wrapperRef}
+      style={{
+        background:
+          "linear-gradient(to bottom, #08090d 0%, #07080b 48%, #050507 100%)",
+      }}
+      className="relative z-20 py-7 sm:py-11 px-3 sm:px-10 overflow-hidden select-none"
+    >
+      <motion.div
+        aria-hidden="true"
+        style={{
+          scaleX: horizonScaleX,
+          background:
+            "linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.06) 18%, rgba(255,255,255,0.22) 50%, rgba(255,255,255,0.06) 82%, transparent 100%)",
+        }}
+        className="pointer-events-none absolute inset-x-0 top-1/2 -translate-y-1/2 h-[1px] will-change-transform"
+      />
+
+      <div
+        ref={hubRef}
+        className="relative max-w-5xl mx-auto w-full h-[315px] sm:h-[360px]"
+      >
+        <svg
+          viewBox="0 0 1000 380"
+          preserveAspectRatio="none"
+          className="pointer-events-none absolute inset-0 z-10 w-full h-full"
+        >
+          <defs>
+            <filter id="hubLineGlow" x="-20%" y="-20%" width="140%" height="140%">
+              <feGaussianBlur stdDeviation="2.5" result="blur" />
+              <feMerge>
+                <feMergeNode in="blur" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+          </defs>
+
+          {HUB_NODES.map((node, idx) => {
+            const midX = (node.x + 500) / 2;
+            const d = `M ${node.x} ${node.y} C ${midX} ${node.y}, ${midX} 190, 500 190`;
+            const isHighlighted = activeId === node.id || isCenterActive;
+
+            return (
+              <g key={node.id}>
+                <path
+                  d={d}
+                  fill="none"
+                  stroke={
+                    isHighlighted
+                      ? "rgba(255, 255, 255, 0.85)"
+                      : "rgba(255, 255, 255, 0.12)"
+                  }
+                  strokeWidth={isHighlighted ? "2" : "1.2"}
+                  vectorEffect="non-scaling-stroke"
+                  filter={isHighlighted ? "url(#hubLineGlow)" : undefined}
+                  style={{ transition: "stroke 260ms ease, stroke-width 260ms ease" }}
+                />
+
+                <motion.path
+                  d={d}
+                  pathLength={100}
+                  fill="none"
+                  stroke={
+                    isHighlighted
+                      ? "rgba(255, 255, 255, 1)"
+                      : "rgba(255, 255, 255, 0.65)"
+                  }
+                  strokeWidth={isHighlighted ? "2.4" : "1.5"}
+                  strokeLinecap="round"
+                  strokeDasharray="16 120"
+                  vectorEffect="non-scaling-stroke"
+                  initial={{ strokeDashoffset: 16 }}
+                  animate={{ strokeDashoffset: -100 }}
+                  transition={{
+                    repeat: Infinity,
+                    duration: isHighlighted ? 1.05 : 1.5,
+                    repeatDelay: isHighlighted ? 0.25 : 1,
+                    delay: idx * 0.45,
+                    ease: "easeInOut",
+                  }}
+                />
+              </g>
+            );
+          })}
+        </svg>
+
+        <motion.button
+          type="button"
+          aria-label="Achmad Faqihuddin"
+          onMouseEnter={() => setActiveId("center")}
+          onMouseLeave={() => setActiveId(null)}
+          onClick={() =>
+            setActiveId((prev) => (prev === "center" ? null : "center"))
+          }
+          style={{
+            left: "50%",
+            top: "50%",
+            translateX: "-50%",
+            translateY: "-50%",
+            y: centerY,
+            scale: centerScale,
+            opacity: centerOpacity,
+          }}
+          className={`absolute z-20 w-[72px] h-[72px] sm:w-[88px] sm:h-[88px] p-[2px] rounded-2xl sm:rounded-3xl bg-[#0a0b0f] overflow-hidden flex items-center justify-center cursor-pointer transition-colors duration-300 will-change-transform ${
+            isCenterActive
+              ? "border border-white/85 shadow-[0_0_36px_rgba(255,255,255,0.28)]"
+              : "border border-white/25 shadow-[0_0_32px_rgba(255,255,255,0.06)] hover:border-white/60"
+          }`}
+        >
+          <div className="relative w-full h-full rounded-[14px] sm:rounded-[21px] overflow-hidden">
+            {!photoBroken ? (
+              <img
+                src={photoSrc}
+                alt="Achmad Faqihuddin"
+                onError={handlePhotoError}
+                className="w-full h-full object-cover object-top select-none"
+                draggable={false}
+              />
+            ) : (
+              <span className="font-sharp-metal text-2xl sm:text-3xl text-white">
+                F
+              </span>
+            )}
+          </div>
+        </motion.button>
+
+        {HUB_NODES.map((node) => {
+          const isNodeActive = activeId === node.id || isCenterActive;
+
+          return (
+            <motion.button
+              key={node.id}
+              type="button"
+              aria-label={node.id.toUpperCase()}
+              onMouseEnter={() => setActiveId(node.id)}
+              onMouseLeave={() => setActiveId(null)}
+              onClick={() =>
+                setActiveId((prev) => (prev === node.id ? null : node.id))
+              }
+              style={{
+                left: `${(node.x / 1000) * 100}%`,
+                top: `${(node.y / 380) * 100}%`,
+                translateX: "-50%",
+                translateY: "-50%",
+                x: node.side === "left" ? leftNodesX : rightNodesX,
+                scale: nodesScale,
+                opacity: nodesOpacity,
+              }}
+              className={`absolute z-20 w-12 h-12 sm:w-14 sm:h-14 p-1.5 sm:p-2 rounded-xl sm:rounded-2xl flex items-center justify-center cursor-pointer transition-colors duration-300 will-change-transform ${
+                isNodeActive
+                  ? "bg-[#131620] border border-white/80 shadow-[0_0_24px_rgba(255,255,255,0.24)]"
+                  : "bg-[#090a0e] border border-white/15 hover:border-white/55"
+              }`}
+            >
+              <HubNodeGlyph id={node.id} active={isNodeActive} />
+            </motion.button>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+// ============================================================================
+// 03. CREDENTIALS & EXPERIENCE — BIDIRECTIONAL SCROLL + PHYSICAL SLIDING DECK
+// ============================================================================
+function OrbitalFanDossierSection({ activeIdx, setActiveIdx }) {
+  const sectionRef = useRef(null);
+  const touchStartX = useRef(0);
+  const touchStartY = useRef(0);
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const checkMobile = () => setIsMobile(window.innerWidth < 768);
+    checkMobile();
+    window.addEventListener("resize", checkMobile);
+    return () => window.removeEventListener("resize", checkMobile);
   }, []);
+
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start 92%", "end 15%"],
+  });
+  const s = useSpring(scrollYProgress, {
+    stiffness: 205,
+    damping: 28,
+    mass: 0.25,
+  });
+
+  const outerRingRotate = useTransform(s, [0, 1], [-85, 85]);
+  const innerRingRotate = useTransform(s, [0, 1], [95, -95]);
+  const ringsScale = useTransform(s, [0.02, 0.44, 0.95], [0.8, 1.04, 0.92]);
+  const headerY = useTransform(s, [0.02, 0.32], [50, 0]);
+  const headerOpacity = useTransform(s, [0.02, 0.28], [0, 1]);
+  const deckStageY = useTransform(s, [0.04, 0.42, 0.92], [130, 0, -24]);
+  const deckStageScale = useTransform(s, [0.04, 0.42, 0.92], [0.86, 1, 0.94]);
+  const deckStageOpacity = useTransform(s, [0.04, 0.34], [0, 1]);
 
   const total = DOSSIER_ITEMS.length;
 
-  const goPrev = () => setActiveIdx((prev) => (prev - 1 + total) % total);
-  const goNext = () => setActiveIdx((prev) => (prev + 1) % total);
+  const goPrev = () => {
+    setActiveIdx((prev) => (prev - 1 + total) % total);
+  };
+
+  const goNext = () => {
+    setActiveIdx((prev) => (prev + 1) % total);
+  };
 
   const handleTouchStart = (e) => {
     touchStartX.current = e.touches[0].clientX;
@@ -1610,34 +2398,41 @@ function OrbitalFanDossierSection({ activeIdx, setActiveIdx }) {
     return <Layers size={17} />;
   };
 
-  const getSignedOffset = (idx) => {
-    let diff = idx - activeIdx;
-    if (diff > total / 2) diff -= total;
-    if (diff < -total / 2) diff += total;
-    return diff;
-  };
-
   return (
     <section
+      ref={sectionRef}
       id="credentials"
-      className="relative z-20 bg-[#050507] border-t border-white/15 py-24 sm:py-32 px-4 sm:px-10 overflow-hidden select-none"
+      className="relative z-20 bg-[#050507] pt-10 sm:pt-14 pb-16 sm:pb-24 px-4 sm:px-10 overflow-hidden select-none"
     >
-      <div className="pointer-events-none absolute inset-0 flex items-center justify-center opacity-20">
-        <div className="w-[580px] h-[580px] sm:w-[820px] sm:h-[820px] rounded-full border border-dashed border-white/20" />
-        <div className="absolute w-[380px] h-[380px] sm:w-[540px] sm:h-[540px] rounded-full border border-white/10" />
-      </div>
+      <motion.div
+        style={{ scale: ringsScale }}
+        className="pointer-events-none absolute inset-0 flex items-center justify-center opacity-25 will-change-transform"
+      >
+        <motion.div
+          style={{ rotate: outerRingRotate }}
+          className="w-[560px] h-[560px] sm:w-[780px] sm:h-[780px] rounded-full border border-dashed border-white/25 will-change-transform"
+        />
+        <motion.div
+          style={{ rotate: innerRingRotate }}
+          className="absolute w-[360px] h-[360px] sm:w-[500px] sm:h-[500px] rounded-full border border-dotted border-white/20 will-change-transform"
+        />
+      </motion.div>
 
       <div className="relative z-10 max-w-5xl mx-auto">
-        <div className="mb-10 sm:mb-12 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+        <motion.div
+          style={{ y: headerY, opacity: headerOpacity }}
+          className="mb-7 sm:mb-9 flex flex-col sm:flex-row sm:items-end justify-between gap-3 will-change-transform"
+        >
           <div>
             <span className="font-mono-tech text-[10px] sm:text-[11px] tracking-[0.22em] text-slate-400 uppercase block mb-1">
-              <CipherScrambleText text="(03) ORBITAL CREDENTIAL ARC" />
+              <CipherScrambleText text="(03) CREDENTIAL & EXPERIENCE ARCHIVE" />
             </span>
-            <SlitRevealHeading>
-              <h2 className="font-brutal font-extrabold text-2xl sm:text-5xl uppercase chrome-text">
-                CREDENTIALS &amp; EXPERIENCE
-              </h2>
-            </SlitRevealHeading>
+            <h2
+              data-cursor="lens"
+              className="inline-block font-brutal font-extrabold text-2xl sm:text-5xl uppercase chrome-text"
+            >
+              CREDENTIALS &amp; EXPERIENCE
+            </h2>
           </div>
 
           <div className="flex flex-wrap items-center gap-1.5 font-mono-tech text-[9.5px] tracking-[0.14em] uppercase">
@@ -1648,65 +2443,149 @@ function OrbitalFanDossierSection({ activeIdx, setActiveIdx }) {
               TOEFL 630 / 677
             </span>
           </div>
-        </div>
+        </motion.div>
 
-        <div
+        <motion.div
           onTouchStart={handleTouchStart}
           onTouchEnd={handleTouchEnd}
-          style={{ perspective: "1500px" }}
-          className="relative w-full h-[465px] sm:h-[445px] flex items-center justify-center"
+          style={{
+            perspective: "1500px",
+            y: deckStageY,
+            scale: deckStageScale,
+            opacity: deckStageOpacity,
+          }}
+          className="relative z-10 w-full h-[430px] sm:h-[420px] flex items-center justify-center will-change-transform"
         >
           {DOSSIER_ITEMS.map((item, idx) => {
-            const offset = getSignedOffset(idx);
-            const absOffset = Math.abs(offset);
-            const isCenter = offset === 0;
+            let rel = idx - activeIdx;
+            if (rel > total / 2) rel -= total;
+            if (rel < -total / 2) rel += total;
 
-            const xSpread = isMobile ? offset * 34 : offset * 145;
-            const yArc = absOffset * (isMobile ? 16 : 24);
-            const rotZ = offset * (isMobile ? 6.5 : 8.5);
-            const rotY = offset * (isMobile ? -12 : -16);
-            const zIndex = 40 - absOffset * 8;
-            const isVisible = absOffset <= 2;
+            const isCenter = rel === 0;
+            const isLeft = rel === -1;
+            const isRight = rel === 1;
+            const isStaging = Math.abs(rel) === 2;
+
+            const targetX = isCenter
+              ? 0
+              : isLeft
+              ? isMobile
+                ? -28
+                : -225
+              : isRight
+              ? isMobile
+                ? 28
+                : 225
+              : rel < 0
+              ? isMobile
+                ? -64
+                : -380
+              : isMobile
+              ? 64
+              : 380;
+
+            const targetY = isCenter ? 0 : isLeft || isRight ? 12 : 24;
+            const targetScale = isCenter
+              ? 1
+              : isLeft || isRight
+              ? isMobile
+                ? 0.92
+                : 0.86
+              : 0.76;
+            const targetRotateY = isCenter
+              ? 0
+              : isLeft
+              ? isMobile
+                ? 8
+                : 16
+              : isRight
+              ? isMobile
+                ? -8
+                : -16
+              : rel < 0
+              ? 24
+              : -24;
+            const targetRotateZ = isCenter
+              ? 0
+              : isLeft
+              ? -2.5
+              : isRight
+              ? 2.5
+              : rel < 0
+              ? -5
+              : 5;
+            const targetOpacity = isCenter
+              ? 1
+              : isLeft || isRight
+              ? isMobile
+                ? 0.42
+                : 0.68
+              : 0;
+            const zIndex = isCenter
+              ? 30
+              : isLeft || isRight
+              ? 20
+              : isStaging
+              ? 10
+              : 5;
 
             return (
               <motion.div
                 key={item.index}
                 initial={false}
                 animate={{
-                  x: xSpread,
-                  y: yArc,
-                  rotateZ: rotZ,
-                  rotateY: rotY,
-                  scale: isCenter ? 1 : Math.max(0.84, 1 - absOffset * 0.065),
-                  opacity: isVisible ? (isCenter ? 1 : 0.88 - absOffset * 0.18) : 0,
+                  x: targetX,
+                  y: targetY,
+                  scale: targetScale,
+                  rotateY: targetRotateY,
+                  rotateZ: targetRotateZ,
+                  opacity: targetOpacity,
                 }}
+                whileHover={
+                  isLeft || isRight
+                    ? {
+                        scale: isMobile ? 0.94 : 0.89,
+                        opacity: 0.9,
+                        x: isLeft ? (isMobile ? -32 : -210) : isMobile ? 32 : 210,
+                      }
+                    : undefined
+                }
                 transition={{
                   type: "spring",
                   stiffness: 260,
-                  damping: 26,
-                  mass: 0.75,
+                  damping: 28,
+                  mass: 0.9,
                 }}
                 onClick={() => {
-                  if (!isCenter) setActiveIdx(idx);
+                  if (isLeft) goPrev();
+                  else if (isRight) goNext();
                 }}
                 style={{
                   zIndex,
-                  transformOrigin: "50% 115%",
-                  pointerEvents: isVisible ? "auto" : "none",
+                  pointerEvents: isCenter || isLeft || isRight ? "auto" : "none",
                 }}
-                className={`absolute w-[82vw] max-w-[440px] h-[430px] sm:h-[410px] rounded-3xl border p-6 sm:p-7 flex flex-col justify-between transition-colors will-change-transform ${
+                className={`absolute w-[90vw] max-w-[460px] h-[420px] sm:h-[410px] rounded-3xl p-6 sm:p-7 flex flex-col justify-between overflow-hidden will-change-transform ${
                   isCenter
-                    ? "chrome-bevel border-white/45 shadow-[0_32px_85px_rgba(0,0,0,0.95)] cursor-default"
-                    : "bg-[#090a0f] border-white/20 hover:border-white/40 cursor-pointer shadow-[0_20px_50px_rgba(0,0,0,0.85)]"
+                    ? "chrome-bevel border border-white/40 shadow-[0_32px_85px_rgba(0,0,0,0.95)]"
+                    : "bg-[#090a0f] border border-white/20 shadow-[0_20px_50px_rgba(0,0,0,0.85)] cursor-pointer"
                 }`}
               >
+                <div
+                  style={{
+                    background: `linear-gradient(90deg, transparent, ${item.accent}, transparent)`,
+                  }}
+                  className={`pointer-events-none absolute top-0 inset-x-8 h-[2px] transition-opacity duration-300 ${
+                    isCenter ? "opacity-85" : "opacity-30"
+                  }`}
+                />
+
                 <div className="flex items-center justify-between gap-2 pb-3.5 border-b border-white/15">
                   <div className="flex items-center gap-2">
                     <span
-                      className={`px-2.5 py-1 rounded-full font-mono-tech text-[10px] font-bold tracking-[0.14em] ${
+                      className={`px-2.5 py-1 rounded-full font-mono-tech text-[10px] font-bold tracking-[0.14em] transition-colors ${
                         isCenter
                           ? "bg-white text-[#050507]"
-                          : "bg-white/10 text-white/80"
+                          : "bg-white/10 text-white/75"
                       }`}
                     >
                       {item.index} / 06
@@ -1721,8 +2600,8 @@ function OrbitalFanDossierSection({ activeIdx, setActiveIdx }) {
 
                   <div
                     style={{
-                      borderColor: isCenter ? item.accent : "rgba(255,255,255,0.2)",
-                      color: isCenter ? item.accent : "rgba(255,255,255,0.75)",
+                      borderColor: item.accent,
+                      color: item.accent,
                     }}
                     className="w-8 h-8 rounded-xl border bg-white/[0.04] flex items-center justify-center shrink-0"
                   >
@@ -1764,7 +2643,9 @@ function OrbitalFanDossierSection({ activeIdx, setActiveIdx }) {
                   </div>
 
                   <div className="flex items-center justify-between gap-2 font-mono-tech text-[10px] tracking-[0.14em] uppercase">
-                    <span className="text-white/75 font-bold truncate">{item.badge}</span>
+                    <span className="text-white/75 font-bold truncate">
+                      {item.badge}
+                    </span>
 
                     {item.docUrl ? (
                       <a
@@ -1772,7 +2653,7 @@ function OrbitalFanDossierSection({ activeIdx, setActiveIdx }) {
                         target="_blank"
                         rel="noopener noreferrer"
                         onClick={(e) => e.stopPropagation()}
-                        className="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white text-[#050507] font-bold hover:bg-slate-200 transition-colors"
+                        className="shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-white text-[#050507] font-bold hover:bg-slate-200 transition-colors"
                       >
                         VIEW PDF <ArrowUpRight size={12} />
                       </a>
@@ -1781,57 +2662,47 @@ function OrbitalFanDossierSection({ activeIdx, setActiveIdx }) {
                     )}
                   </div>
                 </div>
+
+                {!isCenter && (
+                  <div
+                    className={`pointer-events-none absolute inset-0 transition-opacity duration-300 ${
+                      isLeft
+                        ? "bg-gradient-to-r from-[#050507]/70 via-[#050507]/35 to-transparent"
+                        : "bg-gradient-to-l from-[#050507]/70 via-[#050507]/35 to-transparent"
+                    }`}
+                  />
+                )}
               </motion.div>
             );
           })}
-        </div>
+        </motion.div>
 
-        <div className="mt-8 flex flex-col sm:flex-row items-center justify-between gap-4 pt-5 border-t border-white/15">
-          <div className="flex items-center gap-1.5 sm:gap-2 flex-wrap justify-center">
-            {DOSSIER_ITEMS.map((item, idx) => {
-              const active = idx === activeIdx;
-              return (
-                <button
-                  key={item.index}
-                  type="button"
-                  onClick={() => setActiveIdx(idx)}
-                  className={`px-3 py-1.5 rounded-full font-mono-tech text-[10px] tracking-[0.14em] uppercase transition-all ${
-                    active
-                      ? "bg-white text-[#050507] font-bold shadow-[0_0_20px_rgba(255,255,255,0.35)]"
-                      : "bg-white/[0.05] text-white/65 border border-white/15 hover:border-white/40 hover:text-white"
-                  }`}
-                >
-                  {item.index}·{item.shortCode}
-                </button>
-              );
-            })}
-          </div>
-
-          <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={goPrev}
-              aria-label="Previous record"
-              className="w-9 h-9 rounded-full border border-white/25 hover:bg-white hover:text-[#050507] text-white flex items-center justify-center transition-colors"
-            >
-              <ChevronLeft size={16} />
-            </button>
-            <button
-              type="button"
-              onClick={goNext}
-              aria-label="Next record"
-              className="w-9 h-9 rounded-full border border-white/25 hover:bg-white hover:text-[#050507] text-white flex items-center justify-center transition-colors"
-            >
-              <ChevronRight size={16} />
-            </button>
-          </div>
+        <div className="relative z-40 mt-5 flex items-center justify-center gap-4">
+          <button
+            type="button"
+            onClick={goPrev}
+            aria-label="Previous record"
+            className="w-11 h-11 rounded-full border border-white/25 bg-[#0b0c10] hover:bg-white hover:text-[#050507] text-white flex items-center justify-center transition-colors cursor-pointer shadow-[0_8px_24px_rgba(0,0,0,0.75)]"
+          >
+            <ChevronLeft size={18} />
+          </button>
+          <button
+            type="button"
+            onClick={goNext}
+            aria-label="Next record"
+            className="w-11 h-11 rounded-full border border-white/25 bg-[#0b0c10] hover:bg-white hover:text-[#050507] text-white flex items-center justify-center transition-colors cursor-pointer shadow-[0_8px_24px_rgba(0,0,0,0.75)]"
+          >
+            <ChevronRight size={18} />
+          </button>
         </div>
       </div>
     </section>
   );
 }
 
-// 04. CONTACT — SPOTLIGHT BENTO CHANNEL TILES + DISPATCH CONSOLE
+// ============================================================================
+// 04. CONTACT — STAGGERED ONE-BY-ONE SOCIAL CARDS + TRANSMIT BRIEF FORM
+// ============================================================================
 function ContactSpotlightSection({
   formData,
   setFormData,
@@ -1857,22 +2728,26 @@ function ContactSpotlightSection({
       className="relative z-20 bg-[#07080b] border-t border-white/15 pt-24 pb-20 px-4 sm:px-10 overflow-hidden"
     >
       <div className="max-w-5xl mx-auto">
-        <div className="mb-12 flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <motion.div
+          initial={{ opacity: 0, y: 28 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: false, amount: 0.2 }}
+          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+          className="mb-12 flex flex-col md:flex-row md:items-end justify-between gap-4 will-change-transform"
+        >
           <div>
             <span className="font-mono-tech text-[10px] sm:text-[11px] tracking-[0.22em] text-slate-400 uppercase block mb-2">
               <CipherScrambleText text="(04) DIRECT DISPATCH & CHANNELS" />
             </span>
 
-            <SlitRevealHeading>
+            <div data-cursor="lens" className="inline-block">
               <h2 className="font-brutal font-extrabold text-3xl sm:text-6xl uppercase chrome-text leading-[0.94]">
                 INITIATE
               </h2>
-            </SlitRevealHeading>
-            <SlitRevealHeading delay={0.08}>
               <h2 className="font-brutal font-extrabold text-3xl sm:text-6xl uppercase text-stroke-chrome leading-[0.94]">
                 COLLABORATION.
               </h2>
-            </SlitRevealHeading>
+            </div>
           </div>
 
           <button
@@ -1890,34 +2765,43 @@ function ContactSpotlightSection({
               </>
             )}
           </button>
-        </div>
+        </motion.div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          {/* Left column: 7 small contact cards popping in ONE BY ONE */}
           <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-3 content-start">
-            {SOCIALS.map((s, idx) => (
-              <a
-                key={s.label}
-                href={s.href}
-                target={s.href.startsWith("http") ? "_blank" : undefined}
-                rel={s.href.startsWith("http") ? "noopener noreferrer" : undefined}
-                className={`group relative rounded-2xl border border-white/15 hover:border-white/45 bg-[#0b0c11] p-4 flex flex-col justify-between transition-colors ${
+            {SOCIALS.map((sItem, idx) => (
+              <motion.a
+                key={sItem.label}
+                href={sItem.href}
+                target={sItem.href.startsWith("http") ? "_blank" : undefined}
+                rel={sItem.href.startsWith("http") ? "noopener noreferrer" : undefined}
+                initial={{ opacity: 0, y: 26, scale: 0.94 }}
+                whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                viewport={{ once: false, amount: 0.15 }}
+                transition={{
+                  duration: 0.45,
+                  delay: idx * 0.08,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                className={`group relative rounded-2xl border border-white/15 hover:border-white/45 bg-[#0b0c11] p-4 flex flex-col justify-between transition-colors will-change-transform ${
                   idx === 0 ? "sm:col-span-2" : ""
                 }`}
               >
                 <div className="flex items-center justify-between gap-2 mb-3">
                   <span className="font-mono-tech text-[10px] tracking-[0.16em] text-white/50 group-hover:text-white transition-colors">
-                    0{idx + 1} // {s.label}
+                    0{idx + 1} // {sItem.label}
                   </span>
 
                   <div className="flex items-center gap-1.5">
-                    {s.copyable && (
+                    {sItem.copyable && (
                       <button
                         type="button"
-                        onClick={(e) => copyText(e, s.label, s.value)}
-                        title={`Salin ${s.label}`}
+                        onClick={(e) => copyText(e, sItem.label, sItem.value)}
+                        title={`Salin ${sItem.label}`}
                         className="p-1.5 rounded-lg bg-white/[0.05] hover:bg-white hover:text-[#050507] text-white/70 transition-colors"
                       >
-                        {copiedKey === s.label ? <Check size={12} /> : <Copy size={12} />}
+                        {copiedKey === sItem.label ? <Check size={12} /> : <Copy size={12} />}
                       </button>
                     )}
                     <span className="p-1.5 rounded-lg bg-white/[0.05] group-hover:bg-white group-hover:text-[#050507] text-white/80 transition-colors">
@@ -1928,17 +2812,24 @@ function ContactSpotlightSection({
 
                 <div>
                   <p className="text-sm sm:text-base font-bold text-white truncate">
-                    {s.value}
+                    {sItem.value}
                   </p>
                   <span className="font-mono-tech text-[9.5px] tracking-[0.16em] text-slate-400 uppercase">
-                    {s.tag}
+                    {sItem.tag}
                   </span>
                 </div>
-              </a>
+              </motion.a>
             ))}
           </div>
 
-          <div className="lg:col-span-6 rounded-3xl chrome-bevel border border-white/20 p-6 sm:p-8">
+          {/* Right column: Transmit Brief form */}
+          <motion.div
+            initial={{ opacity: 0, y: 32 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: false, amount: 0.15 }}
+            transition={{ duration: 0.58, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
+            className="lg:col-span-6 rounded-3xl chrome-bevel border border-white/20 p-6 sm:p-8 will-change-transform"
+          >
             <form
               onSubmit={(e) => handleSubmit(e, selectedTopic)}
               className="space-y-5"
@@ -2030,7 +2921,7 @@ function ContactSpotlightSection({
                 </p>
               )}
             </form>
-          </div>
+          </motion.div>
         </div>
       </div>
     </section>
@@ -2067,7 +2958,7 @@ function CommandPaletteModal({
     {
       id: "lens-web",
       label: "> focus: web & ui/ux",
-      desc: "Prioritaskan proyek Front-End, React, Vite & UI/UX Architecture",
+      desc: "Prioritaskan proyek Front-End, React, Vite & HTML/CSS",
       tag: "LENS",
       action: () => {
         onSetRoleLens("web");
@@ -2219,18 +3110,12 @@ function CommandPaletteModal({
   );
 }
 
-// 05. FOOTER — KINETIC HORIZON MONOLITH + REAL-TIME JAKARTA CLOCK + TOP THRUSTER
+// 05. FOOTER — KINETIC HORIZON MONOLITH (CURSOR-ONLY PARALLAX, NO SCROLL ANIMATION)
 function KineticMonolithFooter() {
-  const footerRef = useRef(null);
   const [jakartaTime, setJakartaTime] = useState("");
   const pointerX = useMotionValue(0);
   const smoothPointerX = useSpring(pointerX, { stiffness: 120, damping: 20 });
 
-  const { scrollYProgress } = useScroll({
-    target: footerRef,
-    offset: ["start end", "end end"],
-  });
-  const wordmarkSkew = useTransform(scrollYProgress, [0, 1], [-8, 0]);
   const backLayerX = useTransform(smoothPointerX, [-1, 1], [-26, 26]);
   const frontLayerX = useTransform(smoothPointerX, [-1, 1], [16, -16]);
 
@@ -2266,14 +3151,13 @@ function KineticMonolithFooter() {
 
   return (
     <footer
-      ref={footerRef}
       onMouseMove={handlePointerMove}
       onMouseLeave={() => pointerX.set(0)}
       className="relative z-20 bg-[#050507] border-t border-white/20 pt-14 pb-8 px-4 sm:px-10 overflow-hidden select-none"
     >
       <div className="max-w-6xl mx-auto">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6 pb-10 border-b border-white/15">
-          <div className="flex items-center gap-3.5">
+          <div data-cursor="lens" className="flex items-center gap-3.5">
             <InstantLogoAsset className="w-11 h-11" />
             <div>
               <p className="font-brutal font-bold text-sm uppercase text-white">
@@ -2309,25 +3193,25 @@ function KineticMonolithFooter() {
           </button>
         </div>
 
-        <motion.div
-          style={{ skewX: wordmarkSkew }}
+        <div
+          data-cursor="lens"
           className="relative py-8 sm:py-12 flex items-center justify-center overflow-hidden"
         >
           <motion.span
             style={{ x: backLayerX }}
             aria-hidden="true"
-            className="pointer-events-none absolute font-brutal font-extrabold text-[clamp(4.8rem,23vw,14.5rem)] leading-[0.82] uppercase text-stroke-chrome opacity-45"
+            className="pointer-events-none absolute font-brutal font-extrabold text-[clamp(4.8rem,23vw,14.5rem)] leading-[0.82] uppercase text-stroke-chrome opacity-45 will-change-transform"
           >
             FAQIH.
           </motion.span>
 
           <motion.div
             style={{ x: frontLayerX }}
-            className="relative z-10 font-sharp-metal text-[clamp(5.2rem,24vw,15rem)] leading-[0.82] chrome-text"
+            className="relative z-10 font-sharp-metal text-[clamp(5.2rem,24vw,15rem)] leading-[0.82] chrome-text will-change-transform"
           >
             Faqih.
           </motion.div>
-        </motion.div>
+        </div>
 
         <div className="pt-6 border-t border-white/15 flex flex-wrap items-center justify-between gap-3 font-mono-tech text-[10px] tracking-[0.2em] text-white/55 uppercase">
           <span>JAKARTA, INDONESIA • 6.2088° S, 106.8456° E</span>
@@ -2353,7 +3237,7 @@ export default function App() {
   const [hrCopied, setHrCopied] = useState(false);
   const [xrayProject, setXrayProject] = useState(null);
   const [cmdOpen, setCmdOpen] = useState(false);
-  const [aboutActiveIdx, setAboutActiveIdx] = useState(0);
+  const [aboutActiveIdx, setAboutActiveIdx] = useState(null);
   const [credentialActiveIdx, setCredentialActiveIdx] = useState(0);
 
   const heroRef = useRef(null);
@@ -2422,9 +3306,9 @@ export default function App() {
     offset: ["start start", "end end"],
   });
   const smoothDeck = useSpring(deckScroll, {
-    stiffness: 155,
-    damping: 26,
-    mass: 0.25,
+    stiffness: 280,
+    damping: 32,
+    mass: 0.2,
   });
 
   const handleCopySummary = () => {
@@ -2456,6 +3340,7 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-[#050507] text-[#f4f4f6] selection:bg-white selection:text-[#050507]">
+      <FramerLensCursor />
       <ArchitecturalAperturePreloader count={count} visible={!loaded} />
 
       <header className="fixed top-4 inset-x-0 z-50 px-3 flex justify-center pointer-events-none">
@@ -2503,17 +3388,18 @@ export default function App() {
         hrCopied={hrCopied}
       />
 
+      {/* 01. WORK */}
       <section ref={deckRef} id="work" className="relative w-full h-[430svh] bg-[#050507]">
         <div className="sticky top-0 w-full h-[100svh] overflow-hidden obsidian-mesh flex flex-col justify-between py-20">
-          <div className="max-w-5xl w-full mx-auto px-4 sm:px-8 flex items-end justify-between gap-2">
-            <div>
+          <div className="relative z-30 pointer-events-none max-w-5xl w-full mx-auto px-4 sm:px-8 flex items-end justify-between gap-2">
+            <div data-cursor="lens" className="pointer-events-auto inline-block py-1 pr-2">
               <span className="font-mono-tech text-[10px] sm:text-[11px] tracking-[0.22em] text-slate-400 uppercase block mb-1">
                 <CipherScrambleText
                   text={`(01) DEPLOYED WEB ARCHIVE • ${roleLens.toUpperCase()}`}
                 />
               </span>
               <SlitRevealHeading>
-                <h2 className="font-brutal font-extrabold text-2xl sm:text-5xl uppercase chrome-text">
+                <h2 className="inline-block font-brutal font-extrabold text-2xl sm:text-5xl uppercase chrome-text">
                   LIVE WEBSITES
                 </h2>
               </SlitRevealHeading>
@@ -2523,7 +3409,10 @@ export default function App() {
             </span>
           </div>
 
-          <div className="relative flex-1 w-full max-w-5xl mx-auto my-2">
+          <div
+            style={{ perspective: "1400px" }}
+            className="relative z-10 flex-1 w-full max-w-5xl mx-auto my-2"
+          >
             {sortedProjects.map((project, idx) => (
               <DeckCard
                 key={`${roleLens}-${project.id}`}
@@ -2536,7 +3425,7 @@ export default function App() {
             ))}
           </div>
 
-          <div className="text-center font-mono-tech text-[10px] tracking-[0.2em] text-white/50 uppercase">
+          <div className="relative z-10 pointer-events-none text-center font-mono-tech text-[10px] tracking-[0.2em] text-white/50 uppercase">
             SCROLL TO CYCLE • FLIP CARD FOR CASE BRIEF
           </div>
         </div>
@@ -2546,6 +3435,9 @@ export default function App() {
         activeIdx={aboutActiveIdx}
         setActiveIdx={setAboutActiveIdx}
       />
+
+      {/* SEAMLESS DECORATIVE TECH HUB */}
+      <TechEcosystemHubSection />
 
       <OrbitalFanDossierSection
         activeIdx={credentialActiveIdx}
