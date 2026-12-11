@@ -554,7 +554,7 @@ function HubNodeGlyph({ id, active = false }) {
 }
 
 // ============================================================================
-// CUSTOM CIRCULAR DIFFERENCE LENS CURSOR
+// CUSTOM CIRCULAR DIFFERENCE LENS CURSOR (NATIVE ARROW HIDDEN + ZERO DELAY)
 // ============================================================================
 function FramerLensCursor() {
   const [enabled, setEnabled] = useState(false);
@@ -564,16 +564,15 @@ function FramerLensCursor() {
   const rawX = useMotionValue(-120);
   const rawY = useMotionValue(-120);
 
-  const smoothX = useSpring(rawX, { stiffness: 460, damping: 34, mass: 0.35 });
-  const smoothY = useSpring(rawY, { stiffness: 460, damping: 34, mass: 0.35 });
-
   useEffect(() => {
     if (typeof window === "undefined") return;
     const finePointer = window.matchMedia("(pointer: fine)");
     if (!finePointer.matches) return;
-    setEnabled(true);
 
-    const handleMouseMove = (e) => {
+    setEnabled(true);
+    document.documentElement.classList.add("custom-cursor-active");
+
+    const updatePosition = (e) => {
       rawX.set(e.clientX);
       rawY.set(e.clientY);
       setVisible(true);
@@ -600,14 +599,19 @@ function FramerLensCursor() {
       setVisible(false);
     };
 
-    window.addEventListener("mousemove", handleMouseMove, { passive: true });
+    window.addEventListener("pointermove", updatePosition, { passive: true });
+    window.addEventListener("mousemove", updatePosition, { passive: true });
     document.addEventListener("mouseover", handleMouseOver, { passive: true });
     document.documentElement.addEventListener("mouseleave", handleMouseLeave);
+    window.addEventListener("blur", handleMouseLeave);
 
     return () => {
-      window.removeEventListener("mousemove", handleMouseMove);
+      document.documentElement.classList.remove("custom-cursor-active");
+      window.removeEventListener("pointermove", updatePosition);
+      window.removeEventListener("mousemove", updatePosition);
       document.removeEventListener("mouseover", handleMouseOver);
       document.documentElement.removeEventListener("mouseleave", handleMouseLeave);
+      window.removeEventListener("blur", handleMouseLeave);
     };
   }, [rawX, rawY]);
 
@@ -618,11 +622,20 @@ function FramerLensCursor() {
 
   return (
     <>
+      <style>{`
+        @media (pointer: fine) {
+          html.custom-cursor-active,
+          html.custom-cursor-active * {
+            cursor: none !important;
+          }
+        }
+      `}</style>
+
       <motion.div
         aria-hidden="true"
         style={{
-          x: smoothX,
-          y: smoothY,
+          x: rawX,
+          y: rawY,
           translateX: "-50%",
           translateY: "-50%",
           mixBlendMode: "difference",
@@ -633,9 +646,9 @@ function FramerLensCursor() {
           opacity: visible ? 1 : 0,
         }}
         transition={{
-          width: { type: "spring", stiffness: 360, damping: 28 },
-          height: { type: "spring", stiffness: 360, damping: 28 },
-          opacity: { duration: 0.18 },
+          width: { duration: 0.14, ease: "easeOut" },
+          height: { duration: 0.14, ease: "easeOut" },
+          opacity: { duration: 0.12 },
         }}
         className="pointer-events-none fixed top-0 left-0 z-[9998] rounded-full bg-white will-change-transform"
       />
@@ -643,8 +656,8 @@ function FramerLensCursor() {
       <motion.div
         aria-hidden="true"
         style={{
-          x: smoothX,
-          y: smoothY,
+          x: rawX,
+          y: rawY,
           translateX: "-50%",
           translateY: "-50%",
           mixBlendMode: "screen",
@@ -656,9 +669,9 @@ function FramerLensCursor() {
           opacity: visible && cursorMode === "lens" ? 1 : 0,
         }}
         transition={{
-          width: { type: "spring", stiffness: 360, damping: 28 },
-          height: { type: "spring", stiffness: 360, damping: 28 },
-          opacity: { duration: 0.2 },
+          width: { duration: 0.14, ease: "easeOut" },
+          height: { duration: 0.14, ease: "easeOut" },
+          opacity: { duration: 0.12 },
         }}
         className="pointer-events-none fixed top-0 left-0 z-[9999] rounded-full will-change-transform"
       />
