@@ -42,7 +42,7 @@ const HR_SUMMARY_TEXT = [
   "Role: Full-Stack Web Developer, UI/UX Designer & Operational Admin",
   "Tech & Tools: HTML5, CSS3, JavaScript, React, Vite, Node.js, PHP, Java, MySQL, Adobe Photoshop, VS Code, MS Office (MOS Certified)",
   "Credentials: Microsoft Office Specialist (MOS) Excel 2016 & ITP TOEFL Score 630/677",
-  "Live Portfolio: 5 Deployed Production Web Apps",
+  "Live Portfolio: 7 Deployed Production Web Apps",
   "WhatsApp: +62 859-3041-1943 | Email: faqihiqih@gmail.com | GitHub: github.com/faqihiqih-sys",
 ].join("\n");
 
@@ -83,7 +83,7 @@ const PROJECTS = [
     summary:
       "Sistem informasi manajemen operasional dapur SPPG Babali dengan antarmuka publik, dashboard admin, visualisasi data distribusi, serta ekspor laporan Excel & PDF terformat.",
     accent: "#38bdf8",
-    webRank: 4,
+    webRank: 6,
     opsRank: 1,
     xray: {
       problem:
@@ -106,8 +106,8 @@ const PROJECTS = [
     summary:
       "Website resmi studio kreatif independen untuk layanan pengembangan website UMKM, desain antarmuka modern, poster digital, dan identitas visual brand.",
     accent: "#e2e8f0",
-    webRank: 3,
-    opsRank: 3,
+    webRank: 4,
+    opsRank: 4,
     xray: {
       problem:
         "Klien UMKM dan brand independen membutuhkan etalase jasa digital yang memuat katalog layanan web, UI/UX, dan portofolio desain dalam satu alur komunikasi cepat.",
@@ -129,8 +129,8 @@ const PROJECTS = [
     summary:
       "Platform korporat logistik depo kontainer maritim dengan struktur tata letak presisi, transisi scroll halus, dan visualisasi alur penyimpanan.",
     accent: "#fbbf24",
-    webRank: 5,
-    opsRank: 2,
+    webRank: 7,
+    opsRank: 3,
     xray: {
       problem:
         "Layanan logistik dan penyimpanan kontainer membutuhkan tampilan profil perusahaan yang modern dan mudah dipahami mitra bisnis secara visual.",
@@ -152,8 +152,8 @@ const PROJECTS = [
     summary:
       "Katalog dan etalase fashion digital modern dengan tampilan editorial responsif, eksplorasi koleksi interaktif, dan performa cepat.",
     accent: "#f472b6",
-    webRank: 2,
-    opsRank: 4,
+    webRank: 3,
+    opsRank: 5,
     xray: {
       problem:
         "Etalase katalog pakaian membutuhkan navigasi koleksi yang cepat, ringan di perangkat mobile, dan menonjolkan detail produk tanpa gangguan visual.",
@@ -176,7 +176,7 @@ const PROJECTS = [
       "Eksplorasi katalog parfum mewah berbasis web interaktif dengan koreografi transisi berlapis, tipografi besar, dan atmosfer gelap.",
     accent: "#c084fc",
     webRank: 1,
-    opsRank: 5,
+    opsRank: 7,
     xray: {
       problem:
         "Produk parfum premium memerlukan pengalaman penceritaan visual berbasis scroll yang terasa imersif namun tetap stabil di layar ponsel.",
@@ -186,7 +186,159 @@ const PROJECTS = [
         "Menciptakan presentasi produk interaktif berkarakter kuat yang menunjukkan penguasaan animasi front-end modern.",
     },
   },
+  {
+    id: "06",
+    code: "ARC // 06",
+    title: "KIVARA ATELIER",
+    category: "LUXURY FURNITURE & EDITORIAL COMMERCE",
+    year: "2026",
+    domain: "kivara-ten.vercel.app",
+    url: "https://kivara-ten.vercel.app/",
+    stack: ["React", "Vite", "Tailwind CSS", "Checkout & WA Flow"],
+    summary:
+      "Etalase digital furnitur mewah dan desain interior editorial dengan tipografi manifesto gelap, transisi kartu bertingkat, serta alur checkout terintegrasi WhatsApp.",
+    accent: "#e5c158",
+    webRank: 2,
+    opsRank: 6,
+    xray: {
+      problem:
+        "Katalog furnitur bergaya atelier membutuhkan presentasi visual gelap yang berkarakter namun tetap memudahkan pelanggan memilih item hingga menyelesaikan pesanan secara langsung.",
+      architecture:
+        "Dibangun menggunakan React, Vite, dan Tailwind CSS dengan tata letak editorial gelap, transisi kartu bertingkat, serta alur keranjang dan checkout (#/checkout) yang terhubung ke WhatsApp.",
+      impact:
+        "Menyajikan pengalaman eksplorasi koleksi yang kuratorial dan mempercepat proses pemesanan langsung ke admin penjualan.",
+    },
+  },
+  {
+    id: "07",
+    code: "MGT // 07",
+    title: "FLOW MANAGEMENT",
+    category: "OPERATIONAL CONTROL & DASHBOARD",
+    year: "2026",
+    domain: "fqh-management.vercel.app",
+    url: "https://fqh-management.vercel.app/",
+    image: "assets/img/fqh-management.png",
+    stack: ["React", "Vite", "Control System", "Vercel"],
+    summary:
+      "Sistem kontrol manajemen dan pemantauan operasional berbasis web dengan antarmuka dashboard terstruktur, pelacakan aktivitas, dan manajemen alur kerja terpusat.",
+    accent: "#34d399",
+    webRank: 5,
+    opsRank: 2,
+    xray: {
+      problem:
+        "Pengelolaan kontrol operasional, monitoring tugas, dan dokumentasi alur kerja membutuhkan antarmuka web terpusat yang cepat diakses dan mudah dipantau.",
+      architecture:
+        "Mengembangkan aplikasi front-end modern berbasis Vite dengan struktur modul kontrol manajemen, ringkasan metrik operasional, dan tata letak responsif di Vercel.",
+      impact:
+        "Mempermudah pengawasan status operasional harian serta menjaga konsistensi kontrol data dalam satu dashboard terpadu.",
+    },
+  },
 ];
+
+// ============================================================================
+// GLOBAL SNAPSHOT PRELOADER & IN-MEMORY CACHE (INSTANT DISPLAY ACROSS VIEWS)
+// ============================================================================
+const SNAPSHOT_CACHE = new Map();
+const SNAPSHOT_LISTENERS = new Map();
+
+function getProjectCandidateSources(project) {
+  const candidates = [];
+  if (project.image) {
+    const normalized =
+      project.image.startsWith("http") || project.image.startsWith(BASE_PATH)
+        ? project.image
+        : `${BASE_PATH}${project.image.replace(/^\/+/, "")}`;
+    const base = normalized.replace(/\.(png|jpe?g|webp)$/i, "");
+    candidates.push(
+      { src: `${base}.png`, isCustom: true },
+      { src: `${base}.jpg`, isCustom: true },
+      { src: `${base}.webp`, isCustom: true }
+    );
+  }
+  candidates.push(
+    {
+      src: `https://s0.wp.com/mshots/v1/${encodeURIComponent(project.url)}?w=1200&h=900`,
+      isCustom: false,
+    },
+    {
+      src: `https://image.thum.io/get/width/1000/crop/750/${project.url}`,
+      isCustom: false,
+    }
+  );
+  return candidates;
+}
+
+function notifySnapshotListeners(projectId, state) {
+  SNAPSHOT_CACHE.set(projectId, state);
+  const subs = SNAPSHOT_LISTENERS.get(projectId);
+  if (subs) subs.forEach((cb) => cb(state));
+}
+
+function resolveProjectSnapshot(project) {
+  const existing = SNAPSHOT_CACHE.get(project.id);
+  if (existing && (existing.status === "loaded" || existing.status === "loading")) {
+    return;
+  }
+
+  const candidates = getProjectCandidateSources(project);
+  let idx = 0;
+
+  notifySnapshotListeners(project.id, {
+    status: "loading",
+    src: candidates[0].src,
+    isCustom: candidates[0].isCustom,
+  });
+
+  const tryNext = () => {
+    if (idx >= candidates.length) {
+      notifySnapshotListeners(project.id, {
+        status: "failed",
+        src: null,
+        isCustom: false,
+      });
+      return;
+    }
+
+    const current = candidates[idx];
+    const probe = new Image();
+    probe.decoding = "async";
+    let settled = false;
+
+    const timeoutId = !current.isCustom
+      ? setTimeout(() => {
+          if (settled) return;
+          settled = true;
+          probe.onload = null;
+          probe.onerror = null;
+          idx += 1;
+          tryNext();
+        }, 3000)
+      : null;
+
+    probe.onload = () => {
+      if (settled) return;
+      settled = true;
+      if (timeoutId) clearTimeout(timeoutId);
+      notifySnapshotListeners(project.id, {
+        status: "loaded",
+        src: current.src,
+        isCustom: current.isCustom,
+      });
+    };
+
+    probe.onerror = () => {
+      if (settled) return;
+      settled = true;
+      if (timeoutId) clearTimeout(timeoutId);
+      idx += 1;
+      tryNext();
+    };
+
+    probe.src = current.src;
+  };
+
+  tryNext();
+}
 
 const ABOUT_CLI_CARDS = [
   {
@@ -1226,7 +1378,7 @@ function HeroArchitecturalSection({
               href="#work"
               className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-white text-[#050507] font-mono-tech text-[10.5px] font-bold tracking-[0.15em] uppercase hover:bg-slate-200 transition-colors"
             >
-              05 WORKS <ArrowUpRight size={14} />
+              {String(PROJECTS.length).padStart(2, "0")} WORKS <ArrowUpRight size={14} />
             </a>
 
             <button
@@ -1272,26 +1424,39 @@ function HeroArchitecturalSection({
 
 // WEBSITE LIVE SNAPSHOT FOR SECTION (01) WORK
 function WebsiteScreenshot({ project }) {
-  const primaryShot = `https://s0.wp.com/mshots/v1/${encodeURIComponent(
-    project.url
-  )}?w=1000&h=720`;
-  const secondaryShot = `https://image.thum.io/get/width/1000/crop/720/${project.url}`;
+  const [shotState, setShotState] = useState(
+    () =>
+      SNAPSHOT_CACHE.get(project.id) || {
+        status: "loading",
+        src: null,
+        isCustom: Boolean(project.image),
+      }
+  );
 
-  const [imgSrc, setImgSrc] = useState(primaryShot);
-  const [imgLoaded, setImgLoaded] = useState(false);
-  const [failedAll, setFailedAll] = useState(false);
+  useEffect(() => {
+    const subs = SNAPSHOT_LISTENERS.get(project.id) || new Set();
+    const listener = (nextState) => setShotState(nextState);
+    subs.add(listener);
+    SNAPSHOT_LISTENERS.set(project.id, subs);
 
-  const handleImgError = () => {
-    if (imgSrc === primaryShot) {
-      setImgSrc(secondaryShot);
+    const cached = SNAPSHOT_CACHE.get(project.id);
+    if (cached) {
+      setShotState(cached);
     } else {
-      setFailedAll(true);
+      resolveProjectSnapshot(project);
     }
-  };
+
+    return () => {
+      subs.delete(listener);
+    };
+  }, [project]);
+
+  const isLoaded = shotState.status === "loaded" && Boolean(shotState.src);
+  const isFailed = shotState.status === "failed";
 
   return (
     <div className="relative w-full h-full bg-[#0a0b0e] overflow-hidden select-none">
-      {!imgLoaded && !failedAll && (
+      {!isLoaded && !isFailed && (
         <div className="absolute inset-0 flex flex-col items-center justify-center bg-[#0c0d11] animate-pulse">
           <Globe size={24} style={{ color: project.accent }} className="mb-2 opacity-80" />
           <span className="font-mono-tech text-[10px] tracking-[0.2em] text-white/50 uppercase">
@@ -1300,57 +1465,87 @@ function WebsiteScreenshot({ project }) {
         </div>
       )}
 
-      {!failedAll ? (
-        <img
-          src={imgSrc}
-          alt={`Preview ${project.title}`}
-          onLoad={() => setImgLoaded(true)}
-          onError={handleImgError}
-          draggable={false}
-          className={`w-full h-full object-cover object-top transition-all duration-700 ${
-            imgLoaded ? "opacity-100 scale-100" : "opacity-0 scale-105"
-          }`}
-        />
-      ) : (
+      {!isFailed && shotState.src ? (
+        shotState.isCustom ? (
+          <>
+            <img
+              src={shotState.src}
+              alt=""
+              aria-hidden="true"
+              draggable={false}
+              className="pointer-events-none absolute inset-0 w-full h-full object-cover scale-110 blur-2xl opacity-45"
+            />
+            <img
+              src={shotState.src}
+              alt={`Preview ${project.title}`}
+              draggable={false}
+              className="relative z-10 w-full h-full object-contain object-center transition-opacity duration-500 opacity-100"
+            />
+          </>
+        ) : (
+          <img
+            src={shotState.src}
+            alt={`Preview ${project.title}`}
+            draggable={false}
+            className="w-full h-full object-cover object-top transition-opacity duration-500 opacity-100"
+          />
+        )
+      ) : isFailed ? (
         <div className="w-full h-full flex flex-col items-center justify-center p-6 text-center bg-[#0c0d11]">
           <Globe size={28} style={{ color: project.accent }} className="mb-3" />
           <p className="font-brutal font-bold text-xl text-white uppercase">{project.title}</p>
           <p className="font-mono-tech text-xs text-white/50 mt-1">{project.domain}</p>
         </div>
-      )}
+      ) : null}
 
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#050507] via-[#050507]/35 to-black/45" />
+      <div className="pointer-events-none absolute inset-0 z-20 bg-gradient-to-t from-[#050507] via-[#050507]/35 to-black/45" />
     </div>
   );
 }
 
-// 01. WORK — ORIGINAL 3D SCROLL DECK
+// 01. WORK — 3D SCROLL DECK (SUPPORTS N CARDS DYNAMICALLY)
 function DeckCard({ project, index, total, progress, onOpenXray }) {
   const [flipped, setFlipped] = useState(false);
   const [isInteractable, setIsInteractable] = useState(index === 0);
   const touchStartX = useRef(0);
   const touchStartY = useRef(0);
 
-  const windows = [
-    { enterStart: 0.0, enterEnd: 0.0, exitStart: 0.06, exitEnd: 0.24 },
-    { enterStart: 0.08, enterEnd: 0.25, exitStart: 0.29, exitEnd: 0.46 },
-    { enterStart: 0.30, enterEnd: 0.47, exitStart: 0.51, exitEnd: 0.67 },
-    { enterStart: 0.52, enterEnd: 0.68, exitStart: 0.72, exitEnd: 0.85 },
-    { enterStart: 0.73, enterEnd: 0.86, exitStart: 0.89, exitEnd: 1.0 },
-  ];
-  const w = windows[index] || {
-    enterStart: 0.73,
-    enterEnd: 0.86,
-    exitStart: 0.89,
-    exitEnd: 1.0,
-  };
+  const step = 1 / Math.max(1, total);
+  const w = useMemo(() => {
+    if (index === 0) {
+      return {
+        enterStart: 0.0,
+        enterEnd: 0.0,
+        exitStart: Number((step * 0.3).toFixed(4)),
+        exitEnd: Number((step * 1.18).toFixed(4)),
+      };
+    }
+    const enterStart = Number(Math.max(0.01, index * step - step * 0.58).toFixed(4));
+    const enterEnd = Number(Math.max(enterStart + 0.02, index * step + step * 0.22).toFixed(4));
+    if (index === total - 1) {
+      const exitStart = Number(Math.max(enterEnd + 0.02, 1 - step * 0.45).toFixed(4));
+      return {
+        enterStart,
+        enterEnd,
+        exitStart,
+        exitEnd: 1.0,
+      };
+    }
+    const exitStart = Number(
+      Math.max(enterEnd + 0.02, (index + 1) * step - step * 0.52).toFixed(4)
+    );
+    const exitEnd = Number(
+      Math.min(0.99, Math.max(exitStart + 0.02, (index + 1) * step + step * 0.18)).toFixed(4)
+    );
+    return { enterStart, enterEnd, exitStart, exitEnd };
+  }, [index, total, step]);
 
   useEffect(() => {
-    const thresholds = [0.22, 0.44, 0.66, 0.83, 1.01];
     const unsubscribe = progress.on("change", (latest) => {
       let activeIdx = 0;
-      for (let i = 0; i < thresholds.length; i++) {
-        if (latest < thresholds[i]) {
+      for (let i = 0; i < total; i++) {
+        const cutoff = i === total - 1 ? 1.01 : (i + 1) * step - step * 0.15;
+        if (latest < cutoff) {
           activeIdx = i;
           break;
         }
@@ -1358,7 +1553,7 @@ function DeckCard({ project, index, total, progress, onOpenXray }) {
       setIsInteractable(activeIdx === index);
     });
     return () => unsubscribe();
-  }, [progress, index]);
+  }, [progress, index, total, step]);
 
   const y = useTransform(
     progress,
@@ -1367,7 +1562,7 @@ function DeckCard({ project, index, total, progress, onOpenXray }) {
       : [0, w.enterStart, w.enterEnd, w.exitStart, w.exitEnd, 1],
     index === 0
       ? [0, 0, -430, -560]
-      : [290, 290, index * 4, index * 4, -430, -560]
+      : [290, 290, index * 3, index * 3, -430, -560]
   );
 
   const scale = useTransform(
@@ -1377,7 +1572,7 @@ function DeckCard({ project, index, total, progress, onOpenXray }) {
       : [0, w.enterStart, w.enterEnd, w.exitStart, w.exitEnd, 1],
     index === 0
       ? [1, 1, 0.88, 0.86]
-      : [0.9, 0.9, 1 - index * 0.008, 1 - index * 0.008, 0.88, 0.86]
+      : [0.9, 0.9, 1 - index * 0.006, 1 - index * 0.006, 0.88, 0.86]
   );
 
   const rotateZ = useTransform(
@@ -1410,8 +1605,8 @@ function DeckCard({ project, index, total, progress, onOpenXray }) {
   const opacity = useTransform(
     progress,
     index === 0
-      ? [0, w.exitStart, w.exitEnd - 0.02, w.exitEnd, 1]
-      : [0, w.enterStart - 0.02, w.enterEnd, w.exitStart, w.exitEnd - 0.02, w.exitEnd, 1],
+      ? [0, w.exitStart, w.exitEnd - 0.015, w.exitEnd, 1]
+      : [0, w.enterStart - 0.015, w.enterEnd, w.exitStart, w.exitEnd - 0.015, w.exitEnd, 1],
     index === 0
       ? [1, 1, 1, 0, 0]
       : [0, 0, 1, 1, 1, 0, 0]
@@ -1466,7 +1661,7 @@ function DeckCard({ project, index, total, progress, onOpenXray }) {
         >
           <WebsiteScreenshot project={project} />
 
-          <div className="absolute top-4 inset-x-4 flex items-center justify-between gap-2">
+          <div className="absolute top-4 inset-x-4 z-30 flex items-center justify-between gap-2">
             <span className="px-3 py-1 rounded-full bg-white text-[#050507] font-mono-tech text-[10px] font-bold tracking-[0.16em] uppercase">
               {project.code}
             </span>
@@ -1475,7 +1670,7 @@ function DeckCard({ project, index, total, progress, onOpenXray }) {
             </span>
           </div>
 
-          <div className="absolute bottom-0 inset-x-0 p-5 sm:p-6 flex flex-col justify-end">
+          <div className="absolute bottom-0 inset-x-0 z-30 p-5 sm:p-6 flex flex-col justify-end">
             <span
               style={{ color: project.accent }}
               className="font-mono-tech text-[10px] sm:text-[11px] tracking-[0.2em] uppercase mb-1"
@@ -1490,7 +1685,9 @@ function DeckCard({ project, index, total, progress, onOpenXray }) {
               <span className="inline-flex items-center gap-1.5 text-white font-bold">
                 <RotateCw size={13} style={{ color: project.accent }} /> TAP / SWIPE TO FLIP
               </span>
-              <span className="text-white/60">0{index + 1} / 05</span>
+              <span className="text-white/60">
+                {String(index + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}
+              </span>
             </div>
           </div>
         </motion.div>
@@ -3264,6 +3461,8 @@ export default function App() {
   }, [roleLens]);
 
   useEffect(() => {
+    PROJECTS.forEach((proj) => resolveProjectSnapshot(proj));
+
     document.body.style.overflow = "hidden";
     let current = 0;
     const timer = setInterval(() => {
@@ -3426,7 +3625,7 @@ export default function App() {
       />
 
       {/* 01. WORK */}
-      <section ref={deckRef} id="work" className="relative w-full h-[430svh] bg-[#050507]">
+      <section ref={deckRef} id="work" className="relative w-full h-[560svh] bg-[#050507]">
         <div className="sticky top-0 w-full h-[100svh] overflow-hidden obsidian-mesh flex flex-col justify-between pt-20 pb-6 sm:pt-20 sm:pb-7">
           <div className="relative z-30 pointer-events-none max-w-5xl w-full mx-auto px-4 sm:px-8 flex items-end justify-between gap-2">
             <div data-cursor="lens" className="pointer-events-auto inline-block py-0.5 pr-2">
@@ -3442,7 +3641,7 @@ export default function App() {
               </SlitRevealHeading>
             </div>
             <span className="px-2.5 py-1 rounded-full bg-white/[0.06] border border-white/15 font-mono-tech text-[9.5px] sm:text-[10px] text-white/80 uppercase shrink-0">
-              05 LIVE URLS
+              {String(sortedProjects.length).padStart(2, "0")} LIVE URLS
             </span>
           </div>
 
@@ -3452,7 +3651,7 @@ export default function App() {
           >
             {sortedProjects.map((project, idx) => (
               <DeckCard
-                key={`${roleLens}-${project.id}`}
+                key={project.id}
                 project={project}
                 index={idx}
                 total={sortedProjects.length}
